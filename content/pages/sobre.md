@@ -18,6 +18,11 @@ No meu acompanhamento, o **Protocolo Prime**, eu organizo sono, alimentação, t
 - YouTube: [@luisotavioprime](https://www.youtube.com/@luisotavioprime) — vídeos longos toda segunda, quarta e sexta
 - Newsletter: Caverna Biohacker, no Substack
 
-## Transparência
+## Formação e transparência
 
-Não sou médico, nutricionista nem educador físico registrado. Meu papel é educar e organizar a sua rotina; diagnóstico e prescrição são papel do seu médico. Leia o [aviso médico](/aviso-medico/).
+- **Graduado em Nutrição** pela Universidade Federal de Viçosa (UFV).
+- **Treinador esportivo** pela CBMF.
+
+Hoje atuo como **empresário do ramo fitness**, à frente da minha consultoria, a **LC TEAM**.
+
+Não tenho registro ativo no CRN nem no CREF e não sou médico: diagnóstico e prescrição de medicamentos e hormônios são papel do seu médico. Leia o [aviso médico](/aviso-medico/).
