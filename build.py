@@ -119,9 +119,9 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False):
 <meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
 <style>{CSS}</style>{AD_HEAD}{lds}</head><body>
-<header><div class="w"><a class="logo" href="/">Caverna <b>Biohacker</b></a><nav><a href="/biblioteca/">Biblioteca</a>{nav}<a href="/sobre/">Sobre</a><a href="/busca/">Buscar</a></nav></div></header>
+<header><div class="w"><a class="logo" href="/">Caverna <b>Biohacker</b></a><nav><a href="/biblioteca/">Biblioteca</a>{nav}<a href="/canais/">Canais</a><a href="/sobre/">Sobre</a><a href="/busca/">Buscar</a></nav></div></header>
 <main>{body}</main>
-<footer><div class="w"><p><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
+<footer><div class="w"><p><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
 <p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
 </body></html>"""
     dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
@@ -147,6 +147,9 @@ def build():
     posts = sorted((parse(p) for p in (ROOT / "content/posts").glob("*.md")), key=lambda p: (p["updated"], p["date"]), reverse=True)
     slugs = [p["slug"] for p in posts]
     assert len(slugs) == len(set(slugs)), "slug duplicado"
+    # link para verbete ainda não publicado vira texto; vira link sozinho quando o verbete sair
+    for p in posts:
+        p["html"] = re.sub(r'<a href="/biblioteca/([^/"]+)/">(.*?)</a>', lambda m: m.group(0) if m.group(1) in slugs else m.group(2), p["html"])
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
@@ -209,10 +212,11 @@ def build():
           {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "founder": PERSON}])
 
     # páginas fixas
-    for slug, title, desc in (("sobre", "Sobre Luis Otávio", "Quem é Luis Otávio, mentor de performance humana por trás da Caverna Biohacker e do Protocolo Prime."),
+    for slug, title, desc in (("canais", "Canais e consultoria", "YouTube, Instagram e consultoria Protocolo Prime de Luis Otávio, autor da Caverna Biohacker."),
+                              ("sobre", "Sobre Luis Otávio", "Quem é Luis Otávio, mentor de performance humana por trás da Caverna Biohacker e do Protocolo Prime."),
                               ("aviso-medico", "Aviso médico", "Limites do conteúdo da Caverna Biohacker: informação educativa, não prescrição."),
                               ("privacidade", "Política de privacidade", "Como a Caverna Biohacker trata dados, cookies e anúncios.")):
-        md = markdown.markdown((ROOT / f"content/pages/{slug}.md").read_text(encoding="utf-8"))
+        md = markdown.markdown((ROOT / f"content/pages/{slug}.md").read_text(encoding="utf-8"), extensions=["attr_list"])
         cr, cr_ld = crumbs(("Início", "/"), (title, None))
         lds = [cr_ld] + ([{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": PERSON}] if slug == "sobre" else [])
         page(f"/{slug}/", title, desc, f'<div class="w r">{cr}<article><h1>{title}</h1>{md}</article></div>', lds)
@@ -229,7 +233,7 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
 
     # sitemap, feed, robots
     today = date.today().isoformat()
-    urls = [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today)]
+    urls = [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today), ("/canais/", today)]
     urls += [(f"/categoria/{k}/", max([p["updated"] for p in posts if p["category"] == k], default=today)) for k in CATS]
     urls += [(p["url"], p["updated"]) for p in posts]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

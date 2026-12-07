@@ -1,0 +1,40 @@
+# Guia editorial — Caverna Biohacker
+
+## Arquivo
+`content/posts/<slug>.md` com o cabeçalho:
+
+```
+---
+title: Retatrutida: o que é, como age, estudos e riscos
+slug: retatrutida
+description: 140 a 160 caracteres, palavra-chave no começo.
+category: peptideos | farmacos | nootropicos | hormonios | aprimoramento
+tags: tag1, tag2, tag3
+date: AAAA-MM-DD
+updated: AAAA-MM-DD
+faq: Pergunta? | Resposta direta.
+source: Autor et al. Título. Revista. Ano;vol:págs. | https://link-opcional
+---
+```
+`faq:` e `source:` repetem. Mínimo 3 FAQs e 3 referências reais e conferidas (PubMed, bula, Anvisa, FDA). Referência que não deu para confirmar não entra.
+
+## Estrutura (h2)
+O que é · Como funciona · O que a ciência mostra (números: população, duração, resultado) · Riscos e efeitos colaterais · Status no Brasil · Veredito da Caverna.
+800 a 1.200 palavras, português do Brasil, frases curtas, tom direto. Linkar 2 ou mais verbetes existentes (`/biblioteca/<slug>/`). Pode usar tabela.
+
+## SEO
+Palavra-chave no title, description, primeiro parágrafo e num h2. Slug curto sem acento. Não repetir tema já publicado (checar `content/posts/`).
+
+## Limites
+- Não publicar sobre esteroides anabolizantes, SARMs nem drogas ilícitas.
+- Não informar dose, ciclo, protocolo de uso, combinação, diluição ou onde comprar de nada sem registro na Anvisa. Doses de ensaio clínico só como dado do estudo.
+- Sempre trazer riscos e dizer que uso de medicamento ou hormônio exige médico.
+- Nunca apresentar o autor como médico, nutricionista ou educador físico.
+- Fato que muda (aprovação, status regulatório): conferir na web no dia.
+
+## Pauta (pegar o próximo item não publicado, alternando categorias)
+- Fármacos: tirzepatida, semaglutida, orforglipron, liraglutida, metformina e longevidade, rapamicina, acarbose, empagliflozina, naltrexona em dose baixa, finasterida, tadalafila diária, estatinas
+- Peptídeos: GLP-1 explicado, GIP e glucagon, cagrilintida, survodutida, mazdutida, efeitos gastrointestinais das canetas, perda de massa magra com canetas, efeito rebote ao parar, BPC-157 (o que se sabe e o que não), GHK-Cu na pele, tesamorelina, colágeno peptídico
+- Nootrópicos: cafeína + L-teanina, creatina no cérebro, piracetam e racetams, semax e selank (o que dizem os estudos), citicolina, alfa-GPC, ômega-3 DHA, magnésio L-treonato, Lion's Mane, bacopa, rodiola, ginkgo, ashwagandha, ginseng, dieta MIND, dieta cetogênica e cérebro, vitamina B12, vitamina D e cognição, ferro e foco, colina, modafinil, metilfenidato sem TDAH (riscos)
+- Hormônios: testosterona baixa (diagnóstico), reposição de testosterona (TRAVERSE), estradiol no homem, tireoide subclínica, cortisol, melatonina, DHEA, GH e envelhecimento, IGF-1, insulina e resistência, menopausa e reposição, exames hormonais essenciais
+- Aprimoramento: sono profundo, VO2máx, ApoB, sauna, exposição ao frio, jejum intermitente, NAD+ e NMN, urolitina A, espermidina, HRV, monitor contínuo de glicose, luz da manhã, cafeína e sono, treino de força e longevidade, proteína após os 40
