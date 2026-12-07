@@ -83,9 +83,20 @@ body{margin:0;background:#000 radial-gradient(ellipse 90% 700px at 50% 0,#2b1d06
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
 .w{max-width:1100px;margin:0 auto;padding:0 20px}.r{max-width:740px}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#000;z-index:9}
-header .w{display:flex;align-items:center;gap:18px;height:62px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}header .w::-webkit-scrollbar{display:none}
-.logo{display:flex;align-items:center;gap:9px;flex:none;font-weight:700;letter-spacing:.04em;color:#fff;text-transform:uppercase;font-size:15px}.logo b{color:var(--ac)}
-nav a{color:var(--mut);font-size:15px;padding:12px 7px;display:inline-block}nav a:hover{color:#fff}
+header .w{display:flex;align-items:center;gap:6px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;flex:none;font-weight:700;letter-spacing:.04em;color:#fff;text-transform:uppercase;font-size:15px;margin-right:18px}.logo b{color:var(--ac)}.logo:hover{text-decoration:none}
+.nv{display:flex;align-items:center;gap:2px;flex:1}.nv>a,.dd>summary{color:#cfcfcf;font-size:15px;padding:9px 12px;border-radius:9px;cursor:pointer;list-style:none;white-space:nowrap}
+.nv>a:hover,.dd>summary:hover,.dd[open]>summary{color:#fff;background:#ffffff10;text-decoration:none}.dd>summary::-webkit-details-marker{display:none}
+.dd{position:relative}.dd>summary::after{content:" ▾";font-size:11px;color:var(--mut)}
+.dd>div{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;background:#0b0904;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px #000a}
+.dd>div a{display:block;color:#ddd;padding:10px 12px;border-radius:8px;font-size:15px}.dd>div a:hover{background:#ffffff10;color:var(--ac);text-decoration:none}
+.hr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ib{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;color:#ddd;border:1px solid var(--line)}.ib:hover{color:var(--ac);border-color:var(--ac)}
+.btn.sm{padding:9px 16px;margin:0;font-size:14px;box-shadow:none}
+.mn{display:none}.mn>summary{list-style:none;cursor:pointer}.mn>summary::-webkit-details-marker{display:none}
+.mn>div{position:absolute;left:0;right:0;top:64px;background:#000;border-bottom:1px solid var(--line);padding:10px 16px 18px;max-height:calc(100vh - 64px);overflow:auto}
+.mn>div a{display:block;color:#ddd;padding:12px 4px;border-bottom:1px solid #ffffff0d;font-size:16px}.mn>div small{display:block;color:var(--ac);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:14px 4px 2px}
+@media(max-width:900px){.nv,.hr .btn{display:none}.mn{display:block}}
 h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;color:var(--ac);text-transform:uppercase;letter-spacing:.01em}
 h1{font-size:clamp(38px,6vw,60px);line-height:1.02;margin:.3em 0 .4em}
 h2{font-size:34px;line-height:1.25;margin:1.8em 0 .5em;scroll-margin-top:80px}h3{font-size:20px;margin:1.5em 0 .4em;scroll-margin-top:80px}
@@ -134,6 +145,9 @@ NEWS_BOX = (f'<div class="box cta"><strong>Receba a Caverna Biohacker no seu e-m
             f'<iframe src="{NEWSLETTER}/embed" title="Assinar a newsletter" loading="lazy" style="width:100%;height:150px;border:0;background:transparent" scrolling="no"></iframe></div>') if NEWSLETTER else ""
 
 
+HUBS = []  # (url, título curto) dos guias, preenchido no build para o menu
+
+
 def page(path, title, desc, body, ld=None, og_type="website", noindex=False, image=None):
     canon = SITE + path
     full_title = title if title == NAME else f"{title} | {NAME}"
@@ -150,7 +164,7 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
 <link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{AD_HEAD}{lds}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
-<header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav><a href="/biblioteca/">Biblioteca</a><a href="/ferramentas/">Ferramentas</a>{nav}<a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a href="/busca/">Buscar</a></nav></div></header>
+<header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav class="nv" aria-label="Menu principal"><a href="/biblioteca/">Biblioteca</a><details class="dd"><summary>Categorias</summary><div>{nav}</div></details><details class="dd"><summary>Guias</summary><div>{"".join(f'<a href="{u}">{e(t)}</a>' for u, t in HUBS)}<a href="/glossario/">Glossário</a></div></details><a href="/ferramentas/">Ferramentas</a><a href="/sobre/">Sobre o autor</a></nav><div class="hr"><a class="ib" href="/busca/" aria-label="Buscar na biblioteca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn sm" href="{CTA_URL}" target="_blank" rel="noopener">Consultoria</a><details class="mn"><summary class="ib" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/biblioteca/">Biblioteca de A a Z</a><small>Categorias</small>{nav}<small>Mais</small>{"".join(f'<a href="{u}">Guia: {e(t.split(":")[0].lower())}</a>' for u, t in HUBS)}<a href="/ferramentas/">Ferramentas</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a class="btn" href="{CTA_URL}" target="_blank" rel="noopener" style="text-align:center;margin-top:14px">Consultoria LC TEAM</a></div></details></div></div></header><script>document.addEventListener("click",e=>document.querySelectorAll("header details[open]").forEach(d=>d.contains(e.target)||d.removeAttribute("open")))</script>
 <main>{body}</main>
 <footer><div class="w"><p><a href="/glossario/">Glossário</a><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
 <p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
@@ -244,6 +258,7 @@ def build():
         hubs.append(h)
     for p in posts:
         p["hubs"] = [h for h in hubs if p in h["posts"]]
+    HUBS[:] = [(h["url"], h["title"].split(":")[0]) for h in hubs]
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
