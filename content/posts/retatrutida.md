@@ -3,6 +3,7 @@ title: Retatrutida: o que é, como age, estudos de fase 3 e riscos
 slug: retatrutida
 description: Retatrutida, o agonista triplo GLP-1, GIP e glucagon da Lilly: como age, o que os estudos de fase 3 mostraram, riscos e status no Brasil.
 category: peptideos
+resumo: A retatrutida é um remédio injetável semanal da Lilly que age em três hormônios (GLP-1, GIP e glucagon) e levou a perdas médias de até 25% a 28% do peso em 80 semanas no estudo de fase 3 TRIUMPH-1. Ela ainda é experimental: não tem registro na Anvisa nem em nenhum outro país, e qualquer produto vendido hoje com esse nome é irregular.
 tags: retatrutida, canetas emagrecedoras, glp-1, obesidade, lilly
 date: 2026-12-07
 updated: 2026-12-07

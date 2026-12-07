@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
 SITE = os.environ.get("SITE_URL", "https://aprimoramentohumano.netlify.app").rstrip("/")
+INDEXNOW_KEY = "70ae5664119fc90f5a4bcf7cb5c205c0"  # chave pública do IndexNow (Bing/Yandex); o arquivo <chave>.txt vai na raiz
 ADSENSE = os.environ.get("ADSENSE_CLIENT", "ca-pub-4775506909572152").strip()  # ex.: ca-pub-123...; vazio = sem anúncios
 NAME = "Caverna Biohacker"
 TAGLINE = "A biblioteca brasileira de peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano"
@@ -275,6 +276,7 @@ def build():
         body = f"""<div class="w r">{cr}<article><span class="tag">{cname}</span><h1>{e(p['title'])}</h1>
 <p class="mut sm">Por <a href="/sobre/" rel="author">Luis Otávio</a> · Atualizado em <time datetime="{p['updated']}">{fmt_date(p['updated'])}</time> · {p['minutes']} min de leitura</p>
 <div class="box warn sm">Conteúdo educativo. Nada aqui é prescrição: qualquer substância deve ser avaliada por um médico com seus exames. <a href="/aviso-medico/">Leia o aviso médico</a>.</div>
+{f'<div class="box cta"><strong>Resposta rápida</strong><p style="margin:.4em 0 0">{e(p["resumo"])}</p></div>' if p.get("resumo") else ''}
 <nav class="toc" aria-label="Sumário"><strong>Neste artigo</strong>{p['toc']}</nav>
 <picture><source srcset="/img/{p['slug']}.webp" type="image/webp"><img src="/img/{p['slug']}.jpg" alt="{e(p['title'])}" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></picture>
 {''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{video_html(p)[0]}{faq_html}{EBOOK_BOX}{NEWS_BOX}
@@ -394,6 +396,25 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
     (OUT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{NAME}</title><link>{SITE}/</link><description>{e(TAGLINE)}</description><language>pt-BR</language>{items}</channel></rss>', encoding="utf-8")
     if ADSENSE:
         (OUT / "ads.txt").write_text(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    # llms.txt: mapa do site para ChatGPT, Gemini, Perplexity e afins
+    L = [f"# {NAME}", "", f"> {TAGLINE}. Conteúdo educativo em português do Brasil, escrito por Luis Otávio (graduado em Nutrição pela UFV, mentor de performance humana). Cada verbete traz mecanismo, estudos com referências, riscos e status na Anvisa. Não vende substâncias nem informa doses de produtos sem registro.", ""]
+    L += ["## Guias completos"] + [f"- [{h['title']}]({SITE}{h['url']}): {h['description']}" for h in hubs] + [""]
+    for k, (cname, _) in CATS.items():
+        items = [p for p in az if p["category"] == k]
+        if items:
+            L += [f"## {cname}"] + [f"- [{p['title']}]({SITE}{p['url']}): {p['description']}" for p in items] + [""]
+    L += ["## Ferramentas"] + [f"- [{t['title']}]({SITE}{t['url']}): {t['description']}" for t in tools] + [""]
+    L += ["## Sobre", f"- [Sobre o autor]({SITE}/sobre/)", f"- [Glossário]({SITE}/glossario/)", f"- [Aviso médico]({SITE}/aviso-medico/)"]
+    (OUT / "llms.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
+    if os.environ.get("CONTEXT") == "production":  # só no deploy da Netlify: avisa Bing/Yandex das URLs
+        import urllib.request
+        try:
+            body = json.dumps({"host": SITE.split("//")[1], "key": INDEXNOW_KEY, "urlList": [SITE + u for u, _ in urls]}).encode()
+            r = urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json"}), timeout=15)
+            print("IndexNow:", r.status)
+        except Exception as ex:  # aviso não pode derrubar o deploy
+            print("IndexNow falhou:", ex)
     print(f"ok: {len(posts)} verbetes, {len(urls)} URLs no sitemap -> {OUT}")
 
 

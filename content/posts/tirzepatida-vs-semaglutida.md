@@ -3,6 +3,7 @@ title: Tirzepatida ou semaglutida: qual emagrece mais? Comparação completa
 slug: tirzepatida-vs-semaglutida
 description: Tirzepatida ou semaglutida? Compare Mounjaro e Wegovy/Ozempic: mecanismo, perda de peso no estudo direto SURMOUNT-5, efeitos colaterais e status no Brasil.
 category: farmacos
+resumo: A tirzepatida emagrece mais: no estudo frente a frente SURMOUNT-5, a perda média foi de 20,2% contra 13,7% da semaglutida em 72 semanas. A semaglutida, por outro lado, tem benefício cardiovascular comprovado (estudo SELECT) e ficou mais barata no Brasil após a queda da patente em 2026. A escolha depende do caso e é do médico.
 tags: canetas emagrecedoras, glp-1, tirzepatida, semaglutida, comparação, obesidade
 date: 2026-12-07
 updated: 2026-12-07

@@ -9,6 +9,7 @@ title: Retatrutida: o que é, como age, estudos e riscos
 slug: retatrutida
 description: 140 a 160 caracteres, palavra-chave no começo.
 category: peptideos | farmacos | nootropicos | hormonios | aprimoramento
+resumo: 2 a 3 frases que respondem direto a pergunta do título, com o número principal e o status no Brasil.
 tags: tag1, tag2, tag3
 date: AAAA-MM-DD
 updated: AAAA-MM-DD
@@ -21,6 +22,10 @@ source: Autor et al. Título. Revista. Ano;vol:págs. | https://link-opcional
 ## Estrutura (h2)
 O que é · Como funciona · O que a ciência mostra (números: população, duração, resultado) · Riscos e efeitos colaterais · Status no Brasil · Veredito da Caverna.
 800 a 1.200 palavras, português do Brasil, frases curtas, tom direto. Linkar 2 ou mais verbetes existentes (`/biblioteca/<slug>/`). Pode usar tabela.
+
+## Respostas de IA (ChatGPT, Gemini, Perplexity)
+- O campo `resumo` é obrigatório: vira o bloco "Resposta rápida" no topo e é o trecho que as IAs costumam citar. Frases completas, com número, fonte e sem depender do resto do texto.
+- Cada h2 começa com uma frase que responde o próprio título da seção.
 
 ## SEO
 Palavra-chave no title, description, primeiro parágrafo e num h2. Slug curto sem acento. Não repetir tema já publicado (checar `content/posts/`).
