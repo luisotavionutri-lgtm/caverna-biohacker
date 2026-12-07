@@ -39,9 +39,14 @@ Um artigo entra num guia se tiver pelo menos uma tag do guia. Use estas tags sem
 Slugs já linkados pelos guias (use exatamente estes ao publicar): liraglutida, semaglutida, tirzepatida, creatina-no-cerebro, piracetam, semax-e-selank.
 Quando um tema acumular 5 ou mais artigos sem guia (ex.: testosterona, sono, longevidade), crie um guia novo em content/hubs/ no mesmo formato.
 
+## Comparações e glossário
+- Comparações "X ou Y" seguem o modelo de content/posts/tirzepatida-vs-semaglutida.md: tabela-resumo no topo, estudo direto se existir, onde cada um ganha, veredito. Tag `comparação`.
+- Ao usar um termo técnico que está em content/pages/glossario.md, linke a primeira ocorrência para /glossario/#<termo-sem-acento>. Termo novo e recorrente: acrescente ao glossário.
+
 ## Pauta (pegar o próximo item não publicado, alternando categorias)
 - Fármacos: tirzepatida, semaglutida, orforglipron, liraglutida, metformina e longevidade, rapamicina, acarbose, empagliflozina, naltrexona em dose baixa, finasterida, tadalafila diária, estatinas
 - Peptídeos: GLP-1 explicado, GIP e glucagon, cagrilintida, survodutida, mazdutida, efeitos gastrointestinais das canetas, perda de massa magra com canetas, efeito rebote ao parar, BPC-157 (o que se sabe e o que não), GHK-Cu na pele, tesamorelina, colágeno peptídico
 - Nootrópicos: cafeína + L-teanina, creatina no cérebro, piracetam e racetams, semax e selank (o que dizem os estudos), citicolina, alfa-GPC, ômega-3 DHA, magnésio L-treonato, Lion's Mane, bacopa, rodiola, ginkgo, ashwagandha, ginseng, dieta MIND, dieta cetogênica e cérebro, vitamina B12, vitamina D e cognição, ferro e foco, colina, modafinil, metilfenidato sem TDAH (riscos)
 - Hormônios: testosterona baixa (diagnóstico), reposição de testosterona (TRAVERSE), estradiol no homem, tireoide subclínica, cortisol, melatonina, DHEA, GH e envelhecimento, IGF-1, insulina e resistência, menopausa e reposição, exames hormonais essenciais
+- Comparações: semaglutida ou liraglutida, Mounjaro ou retatrutida, creatina ou beta-alanina, cafeína ou modafinil, testosterona injetável ou gel, NMN ou NR, bacopa ou ginkgo, whey ou proteína vegetal
 - Aprimoramento: sono profundo, VO2máx, ApoB, sauna, exposição ao frio, jejum intermitente, NAD+ e NMN, urolitina A, espermidina, HRV, monitor contínuo de glicose, luz da manhã, cafeína e sono, treino de força e longevidade, proteína após os 40

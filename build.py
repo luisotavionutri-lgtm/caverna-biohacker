@@ -145,7 +145,7 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
 <header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav><a href="/biblioteca/">Biblioteca</a><a href="/ferramentas/">Ferramentas</a>{nav}<a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a href="/busca/">Buscar</a></nav></div></header>
 <main>{body}</main>
-<footer><div class="w"><p><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
+<footer><div class="w"><p><a href="/glossario/">Glossário</a><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
 <p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
 </body></html>"""
     dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
@@ -307,7 +307,7 @@ def build():
     az = sorted(posts, key=lambda p: p["title"].lower())
     cr, cr_ld = crumbs(("Início", "/"), ("Biblioteca", None))
     page("/biblioteca/", "Biblioteca de A a Z", f"Todos os {len(posts)} verbetes da {NAME}: peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano.",
-         f'<div class="w">{cr}<h1>Biblioteca de A a Z</h1><p class="mut">{len(posts)} verbetes, atualizados continuamente.</p><div class="grid">{"".join(card(p) for p in az)}</div></div>', [cr_ld])
+         f'<div class="w">{cr}<h1>Biblioteca de A a Z</h1><p class="mut">{len(posts)} verbetes, atualizados continuamente. Dúvida num termo? Veja o <a href="/glossario/">glossário</a>.</p><div class="grid">{"".join(card(p) for p in az)}</div></div>', [cr_ld])
 
     # home
     cats_html = "".join(f'<a class="card" href="/categoria/{k}/"><h3>{v[0]}</h3><p>{v[1]}</p><p class="sm" style="margin-top:8px">{sum(p["category"] == k for p in posts)} verbetes →</p></a>' for k, v in CATS.items())
@@ -319,13 +319,18 @@ def build():
           {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "founder": PERSON}])
 
     # páginas fixas
-    for slug, title, desc in (("canais", "Canais e consultoria", "YouTube, Instagram e consultoria Protocolo Prime de Luis Otávio, autor da Caverna Biohacker."),
+    for slug, title, desc in (("glossario", "Glossário de aprimoramento humano", "Glossário com os termos de peptídeos, hormônios, nootrópicos e metabolismo explicados de forma simples: GLP-1, IGF-1, meia-vida, ApoB e mais."),
+                              ("canais", "Canais e consultoria", "YouTube, Instagram e consultoria Protocolo Prime de Luis Otávio, autor da Caverna Biohacker."),
                               ("sobre", "Sobre o autor", "Quem é Luis Otávio, mentor de performance humana por trás da Caverna Biohacker e do Protocolo Prime."),
                               ("aviso-medico", "Aviso médico", "Limites do conteúdo da Caverna Biohacker: informação educativa, não prescrição."),
                               ("privacidade", "Política de privacidade", "Como a Caverna Biohacker trata dados, cookies e anúncios.")):
-        md = markdown.markdown((ROOT / f"content/pages/{slug}.md").read_text(encoding="utf-8"), extensions=["attr_list"])
+        md = markdown.markdown((ROOT / f"content/pages/{slug}.md").read_text(encoding="utf-8"), extensions=["attr_list", "toc"])
         cr, cr_ld = crumbs(("Início", "/"), (title, None))
         lds = [cr_ld] + ([{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": PERSON}] if slug == "sobre" else [])
+        if slug == "glossario":
+            terms = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>\s*<p>(.*?)</p>', md, re.S)
+            lds.append({"@context": "https://schema.org", "@type": "DefinedTermSet", "name": title, "hasDefinedTerm": [
+                {"@type": "DefinedTerm", "name": html.unescape(n), "description": re.sub(r"<[^>]+>", "", html.unescape(d)), "url": f"{SITE}/glossario/#{i}"} for i, n, d in terms]})
         page(f"/{slug}/", title, desc, f'<div class="w r">{cr}<article><h1>{title}</h1>{md}</article></div>', lds)
 
     # busca
@@ -340,7 +345,7 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
 
     # sitemap, feed, robots
     today = date.today().isoformat()
-    urls = [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today), ("/canais/", today)]
+    urls = [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today), ("/canais/", today), ("/glossario/", today)]
     urls += [(f"/categoria/{k}/", max([p["updated"] for p in posts if p["category"] == k], default=today)) for k in CATS]
     urls += [(p["url"], p["updated"]) for p in posts]
     urls += [("/ferramentas/", today)] + [(t["url"], t["updated"]) for t in tools]
