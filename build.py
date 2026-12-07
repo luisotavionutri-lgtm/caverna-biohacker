@@ -5,6 +5,7 @@ from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 import markdown
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
@@ -16,7 +17,7 @@ AUTHOR = {"name": "Luis Otávio", "url": f"{SITE}/sobre/",
           "sameAs": ["https://www.instagram.com/luisotavioprime/", "https://www.youtube.com/@luisotavioprime",
                      "http://lattes.cnpq.br/5638906504138138", "https://orcid.org/0000-0002-9835-8566", "https://scholar.google.com.br/citations?user=7_TBw4sAAAAJ"]}
 CTA_URL = "https://lcteamconsultoria.netlify.app"
-NEWSLETTER = os.environ.get("NEWSLETTER_URL", "").rstrip("/")  # ex.: https://cavernabiohacker.substack.com; vazio = bloco escondido
+NEWSLETTER = os.environ.get("NEWSLETTER_URL", "https://biohackingbrasil.substack.com").rstrip("/")  # ex.: https://cavernabiohacker.substack.com; vazio = bloco escondido
 
 CATS = {
     "peptideos": ("Peptídeos", "Peptídeos terapêuticos e experimentais: mecanismo, evidência científica, riscos e status na Anvisa."),
@@ -29,7 +30,7 @@ CATS = {
 e = html.escape
 
 
-def parse(path, hub=False):
+def parse(path, hub=False, tool=False):
     raw = path.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
     if not m:
@@ -44,10 +45,10 @@ def parse(path, hub=False):
             meta[k].append([p.strip() for p in v.split(" | ", 1)])
         else:
             meta[k] = v
-    for req in ("title", "slug", "description", "date") + (() if hub else ("category",)):
+    for req in ("title", "slug", "description", "date") + (() if hub or tool else ("category",)):
         if not meta.get(req):
             sys.exit(f"{path.name}: campo obrigatório '{req}' vazio")
-    if not hub and meta["category"] not in CATS:
+    if not (hub or tool) and meta["category"] not in CATS:
         sys.exit(f"{path.name}: categoria '{meta['category']}' não existe ({', '.join(CATS)})")
     if len(meta["description"]) > 165:
         print(f"aviso: {path.name}: description com {len(meta['description'])} caracteres (ideal ≤ 160)")
@@ -58,7 +59,7 @@ def parse(path, hub=False):
     meta["toc"] = md.toc
     words = len(re.findall(r"\w+", m.group(2)))
     meta["minutes"] = max(1, math.ceil(words / 220))
-    meta["url"] = f"/guia/{meta['slug']}/" if hub else f"/biblioteca/{meta['slug']}/"
+    meta["url"] = f"/guia/{meta['slug']}/" if hub else f"/ferramentas/{meta['slug']}/" if tool else f"/biblioteca/{meta['slug']}/"
     return meta
 
 
@@ -102,6 +103,10 @@ blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color
 .warn{border-left:3px solid #ff5a3a}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}
 .src li{font-size:14px;color:var(--mut);margin-bottom:6px;word-break:break-word}
 .ad{margin:28px 0;min-height:280px}
+.calc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--mut)}
+.calc input,.calc select{font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#000;color:#fff;min-height:48px}
+.out{border:1px solid var(--ac);border-radius:14px;padding:20px;margin:20px 0;background:var(--card)}.out b{color:var(--ac);font-size:28px;font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em}
 .grid,.src,.faq,footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
 @media(max-width:640px){body{font-size:16.5px}.w{padding:0 16px}.hero{padding:44px 0 30px}.hero p{font-size:18px}h2{font-size:30px}.box{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -119,7 +124,7 @@ NEWS_BOX = (f'<div class="box cta"><strong>Receba a Caverna Biohacker no seu e-m
             f'<iframe src="{NEWSLETTER}/embed" title="Assinar a newsletter" loading="lazy" style="width:100%;height:150px;border:0;background:transparent" scrolling="no"></iframe></div>') if NEWSLETTER else ""
 
 
-def page(path, title, desc, body, ld=None, og_type="website", noindex=False):
+def page(path, title, desc, body, ld=None, og_type="website", noindex=False, image=None):
     canon = SITE + path
     full_title = title if title == NAME else f"{title} | {NAME}"
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
@@ -130,12 +135,12 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False):
 <link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta property="og:site_name" content="{NAME}"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{image or SITE + "/og.png"}"><meta property="og:image:width" content="{1200 if image else 1200}"><meta property="og:image:height" content="{675 if image else 630}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
 <link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{AD_HEAD}{lds}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
-<header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav><a href="/biblioteca/">Biblioteca</a>{nav}<a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a href="/busca/">Buscar</a></nav></div></header>
+<header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav><a href="/biblioteca/">Biblioteca</a><a href="/ferramentas/">Ferramentas</a>{nav}<a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a href="/busca/">Buscar</a></nav></div></header>
 <main>{body}</main>
 <footer><div class="w"><p><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
 <p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
@@ -154,6 +159,46 @@ def crumbs(*items):
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, **({"item": SITE + u} if u else {})} for i, (n, u) in enumerate(items)]}
     return f'<div class="crumbs">{links}</div>', ld
+
+
+def cover(p):
+    """Capa 1200x675 (Google Discover/Imagens e compartilhamento) em JPG e WebP."""
+    W, H = 1200, 675
+    g = Image.new("L", (60, 34))
+    g.putdata([max(0, int(255 * (1 - ((x - 30) / 33) ** 2 - (y / 30) ** 2))) for y in range(34) for x in range(60)])
+    glow = g.resize((W, H), Image.BICUBIC)
+    im = Image.composite(Image.new("RGB", (W, H), (52, 35, 6)), Image.new("RGB", (W, H), (0, 0, 0)), glow)
+    d = ImageDraw.Draw(im)
+    F = lambda f, n: ImageFont.truetype(str(ROOT / "assets" / f), n)
+    gold, mut = (255, 194, 26), (168, 159, 140)
+    # marca: montanha, caverna e raio (mesmo desenho do favicon, escala 1)
+    ox, oy, k = 70, 52, 0.95
+    P = lambda pts: [(ox + x * k, oy + y * k) for x, y in pts]
+    d.rounded_rectangle([ox, oy, ox + 64 * k, oy + 64 * k], 13, fill=(11, 9, 4))
+    d.polygon(P([(5, 55), (23, 17), (31, 28), (40, 12), (59, 55)]), fill=gold)
+    d.rectangle([ox + 21 * k, oy + 45 * k, ox + 43 * k, oy + 55 * k], fill=(11, 9, 4))
+    d.ellipse([ox + 21 * k, oy + 34 * k, ox + 43 * k, oy + 56 * k], fill=(11, 9, 4))
+    d.polygon(P([(34.5, 36), (26, 47.5), (31.5, 47.5), (29, 56), (38.5, 43.5), (33, 43.5)]), fill=(255, 216, 77))
+    d.text((ox + 82, oy + 14), "CAVERNA", font=F("Barlow-Bold.ttf", 30), fill="white")
+    d.text((ox + 82 + d.textlength("CAVERNA ", font=F("Barlow-Bold.ttf", 30)), oy + 14), "BIOHACKER", font=F("Barlow-Bold.ttf", 30), fill=gold)
+    d.text((70, 170), p["kicker"].upper(), font=F("Barlow-Bold.ttf", 28), fill=gold)
+    words = p["title"].upper().split()
+    for size in (118, 104, 92, 80, 70, 62):
+        f = F("BebasNeue.ttf", size); lines = [""]
+        for w_ in words:
+            t = (lines[-1] + " " + w_).strip()
+            if d.textlength(t, font=f) <= W - 140: lines[-1] = t
+            else: lines.append(w_)
+        if len(lines) * size * 0.98 <= 390: break
+    y = 215
+    for ln in lines:
+        d.text((70, y), ln, font=f, fill="white"); y += int(size * 0.98)
+    d.text((70, H - 62), "Por Luis Otávio · Referências científicas no artigo", font=F("Barlow-Bold.ttf", 24), fill=mut)
+    d.rectangle([0, H - 8, W, H], fill=gold)
+    out = OUT / "img"; out.mkdir(exist_ok=True)
+    im.save(out / f"{p['slug']}.jpg", quality=82, optimize=True, progressive=True)
+    im.resize((800, 450), Image.LANCZOS).save(out / f"{p['slug']}.webp", quality=78)
+    return f"{SITE}/img/{p['slug']}.jpg"
 
 
 PERSON = {"@type": "Person", **AUTHOR, "jobTitle": "Mentor de performance humana"}
@@ -181,6 +226,8 @@ def build():
     # artigos
     for p in posts:
         cname = CATS[p["category"]][0]
+        p["kicker"] = cname
+        img = cover(p)
         cr, cr_ld = crumbs(("Início", "/"), (cname, f"/categoria/{p['category']}/"), (p["title"], None))
         rel = sorted((q for q in posts if q is not p),
                      key=lambda q: (q["category"] == p["category"]) * 2 + len(set(q["tags"]) & set(p["tags"])), reverse=True)[:4]
@@ -188,7 +235,7 @@ def build():
         lds = [cr_ld, {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["description"],
                        "datePublished": p["date"], "dateModified": p["updated"], "inLanguage": "pt-BR", "author": PERSON,
                        "publisher": {"@type": "Organization", "name": NAME, "logo": {"@type": "ImageObject", "url": f"{SITE}/favicon.svg"}},
-                       "mainEntityOfPage": SITE + p["url"], "image": f"{SITE}/og.png", "articleSection": cname, "keywords": ", ".join(p["tags"])}]
+                       "mainEntityOfPage": SITE + p["url"], "image": [img], "articleSection": cname, "keywords": ", ".join(p["tags"])}]
         if p["faq"]:
             faq_html = '<h2 id="perguntas-frequentes">Perguntas frequentes</h2><dl class="faq">' + "".join(
                 f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in p["faq"]) + "</dl>"
@@ -205,13 +252,16 @@ def build():
 <p class="mut sm">Por <a href="/sobre/" rel="author">Luis Otávio</a> · Atualizado em <time datetime="{p['updated']}">{fmt_date(p['updated'])}</time> · {p['minutes']} min de leitura</p>
 <div class="box warn sm">Conteúdo educativo. Nada aqui é prescrição: qualquer substância deve ser avaliada por um médico com seus exames. <a href="/aviso-medico/">Leia o aviso médico</a>.</div>
 <nav class="toc" aria-label="Sumário"><strong>Neste artigo</strong>{p['toc']}</nav>
+<picture><source srcset="/img/{p['slug']}.webp" type="image/webp"><img src="/img/{p['slug']}.jpg" alt="{e(p['title'])}" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></picture>
 {''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{faq_html}{NEWS_BOX}
 <div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
 {src_html}</article>
 {'<h2>Continue na biblioteca</h2><div class="grid">' + ''.join(card(q) for q in rel) + '</div>' if rel else ''}</div>"""
-        page(p["url"], p["title"], p["description"], body, lds, og_type="article")
+        page(p["url"], p["title"], p["description"], body, lds, og_type="article", image=img)
 
     for h in hubs:
+        h["kicker"] = "Guia completo"
+        himg = cover(h)
         cr, cr_ld = crumbs(("Início", "/"), ("Guias", None), (h["title"], None))
         inner = "".join(card(p) for p in sorted(h["posts"], key=lambda p: p["title"].lower())) or '<p class="mut">Os primeiros artigos deste guia estão chegando.</p>'
         page(h["url"], h["title"], h["description"], f"""<div class="w r">{cr}<article><span class="tag">Guia completo</span><h1>{e(h['title'])}</h1>
@@ -219,9 +269,27 @@ def build():
 <nav class="toc" aria-label="Sumário"><strong>Neste guia</strong>{h['toc']}</nav>{h['html']}</article></div>
 <div class="w"><h2 id="todos-os-artigos">Todos os artigos do guia ({len(h['posts'])})</h2><div class="grid">{inner}</div>{NEWS_BOX}</div>""",
              [cr_ld, {"@context": "https://schema.org", "@type": "Article", "headline": h["title"], "description": h["description"], "datePublished": h["date"],
-                      "dateModified": h["updated"], "inLanguage": "pt-BR", "author": PERSON, "mainEntityOfPage": SITE + h["url"], "image": f"{SITE}/og.png"},
+                      "dateModified": h["updated"], "inLanguage": "pt-BR", "author": PERSON, "mainEntityOfPage": SITE + h["url"], "image": [himg]},
               {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + p["url"]} for i, p in enumerate(h["posts"])]}],
-             og_type="article")
+             og_type="article", image=himg)
+
+    tools = [parse(f, tool=True) for f in sorted((ROOT / "content/tools").glob("*.md"))]
+    for t in tools:
+        cr, cr_ld = crumbs(("Início", "/"), ("Ferramentas", "/ferramentas/"), (t["title"], None))
+        lds = [cr_ld, {"@context": "https://schema.org", "@type": "WebApplication", "name": t["title"], "description": t["description"], "url": SITE + t["url"],
+                       "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "author": PERSON}]
+        faq_html = ""
+        if t["faq"]:
+            faq_html = '<h2 id="perguntas-frequentes">Perguntas frequentes</h2><dl class="faq">' + "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in t["faq"]) + "</dl>"
+            lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]})
+        src = "".join(f"<li>{e(x[0])}</li>" for x in t["source"])
+        page(t["url"], t["title"], t["description"], f"""<div class="w r">{cr}<article><span class="tag">Ferramenta grátis</span><h1>{e(t['title'])}</h1>{t['html']}{faq_html}
+<div class="box cta"><strong>Quer o plano montado para você?</strong><p class="mut">Na consultoria LC TEAM eu ajusto calorias, proteína, treino e suplementação a partir dos seus exames e da sua rotina.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
+{f'<h2 id="referencias">Referências</h2><ol class="src">{src}</ol>' if src else ''}{NEWS_BOX}</article></div>""", lds)
+    cr, cr_ld = crumbs(("Início", "/"), ("Ferramentas", None))
+    page("/ferramentas/", "Ferramentas e calculadoras grátis", "Calculadoras grátis de proteína e gasto calórico, baseadas em equações validadas.",
+         f'<div class="w">{cr}<h1>Ferramentas grátis</h1><p class="mut">Calculadoras rápidas, baseadas nas equações usadas em estudos.</p><div class="grid">'
+         + "".join(f'<a class="card" href="{t["url"]}"><span class="tag">Ferramenta</span><h3>{e(t["title"])}</h3><p>{e(t["description"])}</p></a>' for t in tools) + "</div></div>", [cr_ld])
 
     # categorias
     for k, (cname, cdesc) in CATS.items():
@@ -272,6 +340,7 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
     urls = [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today), ("/canais/", today)]
     urls += [(f"/categoria/{k}/", max([p["updated"] for p in posts if p["category"] == k], default=today)) for k in CATS]
     urls += [(p["url"], p["updated"]) for p in posts]
+    urls += [("/ferramentas/", today)] + [(t["url"], t["updated"]) for t in tools]
     urls += [(h["url"], max([h["updated"]] + [p["updated"] for p in h["posts"]])) for h in hubs]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "</urlset>", encoding="utf-8")

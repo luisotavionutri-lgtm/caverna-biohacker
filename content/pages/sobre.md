@@ -16,7 +16,7 @@ No meu acompanhamento, o **Protocolo Prime**, eu organizo sono, alimentação, t
 
 - Instagram: [@luisotavioprime](https://www.instagram.com/luisotavioprime/)
 - YouTube: [@luisotavioprime](https://www.youtube.com/@luisotavioprime) — vídeos longos toda segunda, quarta e sexta
-- Newsletter: Caverna Biohacker, no Substack
+- Newsletter: [Caverna Biohacker, no Substack](https://biohackingbrasil.substack.com)
 
 ## Formação e transparência
 
