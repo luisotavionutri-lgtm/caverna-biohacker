@@ -20,8 +20,10 @@ No meu acompanhamento, o **Protocolo Prime**, eu organizo sono, alimentação, t
 
 ## Formação e transparência
 
-- **Graduado em Nutrição** pela Universidade Federal de Viçosa (UFV).
-- **Treinador esportivo** pela CBMF.
+- **Graduação em Nutrição** — Universidade Federal de Viçosa, campus Rio Paranaíba (UFV/CRP), 2019–2024. Durante a graduação, fiz parte por 4 anos do Grupo de Estudos sobre Nutrição Esportiva e Clínica (GENEC), fui bolsista do projeto de extensão "Nutrição nas Ondas de Rádio" (PIBEX) e monitor de Bioquímica da Nutrição, Nutrição e Metabolismo I e Nutrição Experimental.
+- **Especialização em Treinador Esportivo de Musculação e Fisiculturismo** (480 h) — Confederação Brasileira de Musculação e Fisiculturismo (CBMF), 2024–2025.
+
+Currículo Lattes completo: [lattes.cnpq.br/5638906504138138](http://lattes.cnpq.br/5638906504138138){: target="_blank" rel="noopener" } · ORCID [0000-0002-9835-8566](https://orcid.org/0000-0002-9835-8566){: target="_blank" rel="noopener" }
 
 Hoje atuo como **empresário do ramo fitness**, à frente da minha consultoria, a **LC TEAM**.
 

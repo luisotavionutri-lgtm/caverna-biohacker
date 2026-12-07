@@ -13,7 +13,8 @@ ADSENSE = os.environ.get("ADSENSE_CLIENT", "ca-pub-4775506909572152").strip()  #
 NAME = "Caverna Biohacker"
 TAGLINE = "A biblioteca brasileira de peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano"
 AUTHOR = {"name": "Luis Otávio", "url": f"{SITE}/sobre/",
-          "sameAs": ["https://www.instagram.com/luisotavioprime/", "https://www.youtube.com/@luisotavioprime"]}
+          "sameAs": ["https://www.instagram.com/luisotavioprime/", "https://www.youtube.com/@luisotavioprime",
+                     "http://lattes.cnpq.br/5638906504138138", "https://orcid.org/0000-0002-9835-8566"]}
 CTA_URL = "https://lcteamconsultoria.netlify.app"
 
 CATS = {
