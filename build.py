@@ -14,7 +14,7 @@ NAME = "Caverna Biohacker"
 TAGLINE = "A biblioteca brasileira de peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano"
 AUTHOR = {"name": "Luis Otávio", "url": f"{SITE}/sobre/",
           "sameAs": ["https://www.instagram.com/luisotavioprime/", "https://www.youtube.com/@luisotavioprime",
-                     "http://lattes.cnpq.br/5638906504138138", "https://orcid.org/0000-0002-9835-8566"]}
+                     "http://lattes.cnpq.br/5638906504138138", "https://orcid.org/0000-0002-9835-8566", "https://scholar.google.com.br/citations?user=7_TBw4sAAAAJ"]}
 CTA_URL = "https://lcteamconsultoria.netlify.app"
 
 CATS = {
@@ -68,15 +68,18 @@ def fmt_date(iso):
 
 
 CSS = """
+@font-face{font-family:"Bebas Neue";src:url(/fonts/bebas-neue.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;src:url(/fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(/fonts/barlow-700.woff2) format("woff2");font-weight:600 900;font-display:swap}
 :root{--bg:#000;--card:#0e0b06;--line:#3a2c10;--tx:#ececec;--mut:#a89f8c;--ac:#ffc21a}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(ellipse 90% 60% at 50% 0,#2b1d06 0,#000 70%) fixed #000;color:var(--tx);font:17px/1.7 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#000 radial-gradient(ellipse 90% 700px at 50% 0,#2b1d06 0,#000 100%) no-repeat;color:var(--tx);font:17px/1.7 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
 .w{max-width:1100px;margin:0 auto;padding:0 20px}.r{max-width:740px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#000d;backdrop-filter:blur(8px);z-index:9}
-header .w{display:flex;align-items:center;gap:18px;height:62px;overflow-x:auto;white-space:nowrap}
-.logo{font-weight:900;letter-spacing:.04em;color:#fff;text-transform:uppercase;font-size:15px}.logo b{color:var(--ac)}
-nav a{color:var(--mut);font-size:14px;margin-right:14px}nav a:hover{color:#fff}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#000;z-index:9}
+header .w{display:flex;align-items:center;gap:18px;height:62px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}header .w::-webkit-scrollbar{display:none}
+.logo{display:flex;align-items:center;gap:9px;flex:none;font-weight:700;letter-spacing:.04em;color:#fff;text-transform:uppercase;font-size:15px}.logo b{color:var(--ac)}
+nav a{color:var(--mut);font-size:15px;padding:12px 7px;display:inline-block}nav a:hover{color:#fff}
 h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;color:var(--ac);text-transform:uppercase;letter-spacing:.01em}
 h1{font-size:clamp(38px,6vw,60px);line-height:1.02;margin:.3em 0 .4em}
 h2{font-size:34px;line-height:1.25;margin:1.8em 0 .5em;scroll-margin-top:80px}h3{font-size:20px;margin:1.5em 0 .4em;scroll-margin-top:80px}
@@ -97,12 +100,17 @@ blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color
 .btn:hover{text-decoration:none;filter:brightness(1.1)}
 .warn{border-left:3px solid #ff5a3a}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}
 .src li{font-size:14px;color:var(--mut);margin-bottom:6px;word-break:break-word}
-.ad{margin:28px 0;min-height:100px}
+.ad{margin:28px 0;min-height:280px}
+.grid,.src,.faq,footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
+@media(max-width:640px){body{font-size:16.5px}.w{padding:0 16px}.hero{padding:44px 0 30px}.hero p{font-size:18px}h2{font-size:30px}.box{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 input[type=search]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:17px}
-footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var(--mut);font-size:14px}footer a{color:var(--mut);margin-right:14px}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var(--mut);font-size:14px}footer a{color:var(--mut);margin-right:14px;display:inline-block;padding:8px 0}
 """
 
-AD_HEAD = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(ADSENSE)}" crossorigin="anonymous"></script>' if ADSENSE else ""
+AD_HEAD = ("<script>(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';"
+           f"s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(ADSENSE)}';document.head.appendChild(s)}}"
+           "['scroll','touchstart','mousemove','keydown'].forEach(function(t){addEventListener(t,l,{once:1,passive:1})});setTimeout(l,3500)})()</script>") if ADSENSE else ""
 AD_SLOT = f'<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="{e(ADSENSE)}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>' if ADSENSE else ""
 
 
@@ -118,10 +126,11 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False):
 <meta property="og:site_name" content="{NAME}"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"><style>{CSS}</style>{AD_HEAD}{lds}</head><body>
-<header><div class="w"><a class="logo" href="/">Caverna <b>Biohacker</b></a><nav><a href="/biblioteca/">Biblioteca</a>{nav}<a href="/canais/">Canais</a><a href="/sobre/">Sobre</a><a href="/busca/">Buscar</a></nav></div></header>
+<link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{AD_HEAD}{lds}</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
+<header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav><a href="/biblioteca/">Biblioteca</a>{nav}<a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a href="/busca/">Buscar</a></nav></div></header>
 <main>{body}</main>
 <footer><div class="w"><p><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
 <p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
@@ -215,7 +224,7 @@ def build():
 
     # páginas fixas
     for slug, title, desc in (("canais", "Canais e consultoria", "YouTube, Instagram e consultoria Protocolo Prime de Luis Otávio, autor da Caverna Biohacker."),
-                              ("sobre", "Sobre Luis Otávio", "Quem é Luis Otávio, mentor de performance humana por trás da Caverna Biohacker e do Protocolo Prime."),
+                              ("sobre", "Sobre o autor", "Quem é Luis Otávio, mentor de performance humana por trás da Caverna Biohacker e do Protocolo Prime."),
                               ("aviso-medico", "Aviso médico", "Limites do conteúdo da Caverna Biohacker: informação educativa, não prescrição."),
                               ("privacidade", "Política de privacidade", "Como a Caverna Biohacker trata dados, cookies e anúncios.")):
         md = markdown.markdown((ROOT / f"content/pages/{slug}.md").read_text(encoding="utf-8"), extensions=["attr_list"])
