@@ -5,6 +5,7 @@ description: Guia completo das canetas emagrecedoras: semaglutida, tirzepatida, 
 tags: canetas emagrecedoras, glp-1, semaglutida, tirzepatida, retatrutida, liraglutida, obesidade
 date: 2026-12-07
 updated: 2026-12-07
+video: i1_udYy0W14 | Como não perder músculos usando as canetinhas (tirzepatida e retatrutida) | 2026-11-17
 ---
 
 "Canetas emagrecedoras" é o nome popular de uma família de remédios injetáveis que imitam hormônios do intestino ligados à fome e à glicose. Elas mudaram o tratamento da obesidade nos últimos anos. Este guia reúne tudo o que a Caverna Biohacker publica sobre o tema, do básico ao que ainda está em estudo.

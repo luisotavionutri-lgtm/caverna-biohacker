@@ -16,6 +16,7 @@ source: Jastreboff AM et al. Retatrutide, a Triple Hormone Receptor Agonist, for
 source: Eli Lilly and Company. Resultados de TRIUMPH-1, comunicado de 21 mai. 2026. | https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss
 source: Eli Lilly. TRIUMPH-5: retatrutida comparada à tirzepatida (NCT06662383). | https://trials.lilly.com/en-US/trial/549215
 source: Anvisa. Anvisa proíbe canetas de tirzepatida e de retatrutida sem registro. 14 out. 2026. | https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-proibe-canetas-de-tirzepatida-e-de-retatrutida-sem-registro
+video: i1_udYy0W14 | Como não perder músculos usando as canetinhas (tirzepatida e retatrutida) | 2026-11-17
 ---
 
 **Retatrutida ou tirzepatida**: qual emagrece mais? É a pergunta do momento, e a resposta rápida que circula nas redes ("a retatrutida, porque deu 28%") está mal feita. As duas são da Lilly, compartilham boa parte do mecanismo e tiveram resultados fortes, mas em estudos diferentes, com pessoas, durações e formas de análise diferentes. Aqui está o que dá para afirmar e o que ainda não dá.

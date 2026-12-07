@@ -14,6 +14,7 @@ source: Jastreboff AM et al. Triple-Hormone-Receptor Agonist Retatrutide for Obe
 source: Eli Lilly and Company. Lilly's triple agonist retatrutide successful in two additional Phase 3 trials (TRIUMPH-2 e TRIUMPH-3). Comunicado de 23 jul. 2026. | https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-successful-two-additional
 source: Sanyal AJ et al. Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial. Nat Med. 2024.
 source: ClinicalTrials.gov. TRIUMPH-2 (NCT05929079) e TRIUMPH-3 (NCT05882045). | https://clinicaltrials.gov/study/NCT05929079
+video: J_6tK24O8m4 | RETATRUTIDA: A Super Caneta Emagrecedora! | 2026-06-23
 ---
 
 A **retatrutida** é a molécula mais comentada do mundo das canetas emagrecedoras. Ela é um peptídeo injetável semanal da Eli Lilly que ativa ao mesmo tempo três receptores hormonais: GLP-1, GIP e glucagon. Por isso é chamada de agonista triplo, e por isso os números de perda de peso nos estudos chegaram perto dos da cirurgia bariátrica.

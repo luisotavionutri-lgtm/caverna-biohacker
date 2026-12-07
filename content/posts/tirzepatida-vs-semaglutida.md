@@ -14,6 +14,7 @@ source: Aronne LJ et al. Tirzepatide as Compared with Semaglutide for the Treatm
 source: Jastreboff AM et al. Tirzepatide Once Weekly for the Treatment of Obesity (SURMOUNT-1). N Engl J Med. 2022;387:205-216. | https://pubmed.ncbi.nlm.nih.gov/35658024/
 source: Wilding JPH et al. Once-Weekly Semaglutide in Adults with Overweight or Obesity (STEP 1). N Engl J Med. 2021;384:989-1002. | https://pubmed.ncbi.nlm.nih.gov/33567185/
 source: Lincoff AM et al. Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes (SELECT). N Engl J Med. 2023;389:2221-2232.
+video: fl5XBGU-Dmk | Bimagrumabe: derrete gordura e constrói músculos (com tirzepatida, semaglutida e/ou retatrutida) | 2026-11-24
 ---
 
 **Tirzepatida ou semaglutida** é a dúvida mais comum de quem pensa em usar uma caneta para emagrecer. A tirzepatida é o princípio ativo do Mounjaro. A semaglutida está no Ozempic, no Wegovy e, desde 2026, em versões nacionais. As duas funcionam, mas não são iguais. Aqui está a comparação com base nos estudos, inclusive o único que colocou as duas frente a frente.

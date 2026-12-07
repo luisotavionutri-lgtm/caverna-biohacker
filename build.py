@@ -52,6 +52,9 @@ def parse(path, hub=False, tool=False):
         sys.exit(f"{path.name}: categoria '{meta['category']}' não existe ({', '.join(CATS)})")
     if len(meta["description"]) > 165:
         print(f"aviso: {path.name}: description com {len(meta['description'])} caracteres (ideal ≤ 160)")
+    if meta.get("video"):  # video: <id do YouTube> | <título> | <AAAA-MM-DD>
+        vid, vt, vd = (meta["video"].split(" | ") + ["", ""])[:3]
+        meta["video"] = {"id": vid.strip(), "title": vt.strip() or meta["title"], "date": vd.strip() or meta["date"]}
     meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
     meta["updated"] = meta.get("updated") or meta["date"]
     md = markdown.Markdown(extensions=["toc", "tables", "attr_list"], extension_configs={"toc": {"toc_depth": "2-3"}})
@@ -103,6 +106,9 @@ blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color
 .warn{border-left:3px solid #ff5a3a}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}
 .src li{font-size:14px;color:var(--mut);margin-bottom:6px;word-break:break-word}
 .ad{margin:28px 0;min-height:280px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;padding:0;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.85}.yt span{position:absolute;inset:0;margin:auto;width:76px;height:54px;border-radius:14px;background:var(--ac);color:#1a1200;font-size:26px;display:grid;place-items:center}
+iframe.yt{border:0;cursor:auto}
 .calc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}
 .calc label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--mut)}
 .calc input,.calc select{font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#000;color:#fff;min-height:48px}
@@ -151,6 +157,21 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
     dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(doc, encoding="utf-8")
+
+
+def video_html(p):
+    """Player leve: só a miniatura carrega; o YouTube entra no clique (não pesa no celular)."""
+    v = p.get("video")
+    if not v:
+        return "", []
+    h = (f'<h2 id="video">Assista: {e(v["title"])}</h2><button class="yt" type="button" aria-label="Assistir ao vídeo: {e(v["title"])}" '
+         f'onclick="this.outerHTML=\'<iframe src=&quot;https://www.youtube-nocookie.com/embed/{v["id"]}?autoplay=1&quot; title=&quot;{e(v["title"])}&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen class=&quot;yt&quot;></iframe>\'">'
+         f'<img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span>▶</span></button>'
+         f'<p class="mut sm">Mais vídeos no <a href="https://www.youtube.com/@luisotavioprime" target="_blank" rel="noopener">canal @luisotavioprime</a>.</p>')
+    ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": p["description"],
+          "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["date"],
+          "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "contentUrl": f"https://www.youtube.com/watch?v={v['id']}"}
+    return h, [ld]
 
 
 def card(p):
@@ -256,11 +277,11 @@ def build():
 <div class="box warn sm">Conteúdo educativo. Nada aqui é prescrição: qualquer substância deve ser avaliada por um médico com seus exames. <a href="/aviso-medico/">Leia o aviso médico</a>.</div>
 <nav class="toc" aria-label="Sumário"><strong>Neste artigo</strong>{p['toc']}</nav>
 <picture><source srcset="/img/{p['slug']}.webp" type="image/webp"><img src="/img/{p['slug']}.jpg" alt="{e(p['title'])}" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></picture>
-{''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{faq_html}{EBOOK_BOX}{NEWS_BOX}
+{''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{video_html(p)[0]}{faq_html}{EBOOK_BOX}{NEWS_BOX}
 <div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
 {src_html}</article>
 {'<h2>Continue na biblioteca</h2><div class="grid">' + ''.join(card(q) for q in rel) + '</div>' if rel else ''}</div>"""
-        page(p["url"], p["title"], p["description"], body, lds, og_type="article", image=img)
+        page(p["url"], p["title"], p["description"], body, lds + video_html(p)[1], og_type="article", image=img)
 
     for h in hubs:
         h["kicker"] = "Guia completo"
@@ -269,11 +290,11 @@ def build():
         inner = "".join(card(p) for p in sorted(h["posts"], key=lambda p: p["title"].lower())) or '<p class="mut">Os primeiros artigos deste guia estão chegando.</p>'
         page(h["url"], h["title"], h["description"], f"""<div class="w r">{cr}<article><span class="tag">Guia completo</span><h1>{e(h['title'])}</h1>
 <p class="mut sm">Por <a href="/sobre/" rel="author">Luis Otávio</a> · Atualizado em <time datetime="{h['updated']}">{fmt_date(h['updated'])}</time></p>
-<nav class="toc" aria-label="Sumário"><strong>Neste guia</strong>{h['toc']}</nav>{h['html']}</article></div>
+<nav class="toc" aria-label="Sumário"><strong>Neste guia</strong>{h['toc']}</nav>{h['html']}{video_html(h)[0]}</article></div>
 <div class="w"><h2 id="todos-os-artigos">Todos os artigos do guia ({len(h['posts'])})</h2><div class="grid">{inner}</div>{NEWS_BOX}</div>""",
              [cr_ld, {"@context": "https://schema.org", "@type": "Article", "headline": h["title"], "description": h["description"], "datePublished": h["date"],
                       "dateModified": h["updated"], "inLanguage": "pt-BR", "author": PERSON, "mainEntityOfPage": SITE + h["url"], "image": [himg]},
-              {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + p["url"]} for i, p in enumerate(h["posts"])]}],
+              *video_html(h)[1], {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + p["url"]} for i, p in enumerate(h["posts"])]}],
              og_type="article", image=himg)
 
     tools = [parse(f, tool=True) for f in sorted((ROOT / "content/tools").glob("*.md"))]

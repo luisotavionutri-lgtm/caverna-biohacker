@@ -39,6 +39,11 @@ Um artigo entra num guia se tiver pelo menos uma tag do guia. Use estas tags sem
 Slugs já linkados pelos guias (use exatamente estes ao publicar): liraglutida, semaglutida, tirzepatida, creatina-no-cerebro, piracetam, semax-e-selank.
 Quando um tema acumular 5 ou mais artigos sem guia (ex.: testosterona, sono, longevidade), crie um guia novo em content/hubs/ no mesmo formato.
 
+## Vídeo do canal no artigo
+Se o Luis tiver vídeo no YouTube (@luisotavioprime, Windsor connector youtube, conta 117264, últimos 30 dias) sobre o mesmo tema, acrescente no cabeçalho:
+`video: <id> | <título do vídeo> | <AAAA-MM-DD da publicação>`
+Prefira vídeos explicativos; evite os que falam de dose, protocolo ou combinação de substância sem registro. Sem vídeo adequado, não ponha o campo.
+
 ## Comparações e glossário
 - Comparações "X ou Y" seguem o modelo de content/posts/tirzepatida-vs-semaglutida.md: tabela-resumo no topo, estudo direto se existir, onde cada um ganha, veredito. Tag `comparação`.
 - Ao usar um termo técnico que está em content/pages/glossario.md, linke a primeira ocorrência para /glossario/#<termo-sem-acento>. Termo novo e recorrente: acrescente ao glossário.

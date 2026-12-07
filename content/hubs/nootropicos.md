@@ -5,6 +5,7 @@ description: Guia completo de nootrópicos: cafeína, creatina, racetams, peptí
 tags: nootrópicos, cognição, foco, memória, cérebro, fitoterapia, micronutrientes
 date: 2026-12-07
 updated: 2026-12-07
+video: wtT5j8XROV4 | Masterclass Nootrópicos: a fronteira da performance cognitiva (parte 1) | 2026-08-27
 ---
 
 Nootrópico é qualquer substância ou estratégia usada para melhorar funções do cérebro como foco, memória, energia mental e humor. O termo junta coisas muito diferentes: um café, um remédio de receita, uma planta medicinal, uma vitamina. Este guia separa o que tem estudo sério do que é só promessa de rótulo.
