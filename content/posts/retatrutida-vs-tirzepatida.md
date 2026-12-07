@@ -1,7 +1,7 @@
 ---
 title: Retatrutida ou tirzepatida: qual emagrece mais? O que os estudos mostram
 slug: retatrutida-vs-tirzepatida
-description: Retatrutida ou tirzepatida (Mounjaro)? Compare mecanismo, resultados do TRIUMPH-1 e do SURMOUNT-1, efeitos colaterais e situação na Anvisa, sem cair na comparação errada.
+description: Retatrutida ou tirzepatida (Mounjaro)? Mecanismo, resultados do TRIUMPH-1 e do SURMOUNT-1, efeitos colaterais e situação na Anvisa, sem comparação errada.
 category: peptideos
 tags: canetas emagrecedoras, glp-1, retatrutida, tirzepatida, comparação, obesidade
 date: 2026-12-07
