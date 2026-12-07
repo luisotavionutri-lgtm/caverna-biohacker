@@ -120,6 +120,9 @@ AD_HEAD = ("<script>(function(){var d=0;function l(){if(d)return;d=1;var s=docum
 AD_SLOT = f'<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="{e(ADSENSE)}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>' if ADSENSE else ""
 
 
+EBOOK = (ROOT / "static/downloads/guia-peptideos.pdf").exists()  # isca só entra no ar quando o PDF estiver no repositório
+EBOOK_BOX = ('<div class="box cta"><strong>Baixe grátis o Guia de Peptídeos</strong><p class="mut">O e-book do Luis Otávio com o que a ciência mostra sobre os principais peptídeos. Grátis, direto no seu e-mail.</p>'
+             '<a class="btn" href="/guia-de-peptideos/">Quero o guia grátis</a></div>') if EBOOK else ""
 NEWS_BOX = (f'<div class="box cta"><strong>Receba a Caverna Biohacker no seu e-mail</strong><p class="mut">Um resumo semanal com os estudos que importam sobre peptídeos, hormônios, nootrópicos e longevidade. Grátis.</p>'
             f'<iframe src="{NEWSLETTER}/embed" title="Assinar a newsletter" loading="lazy" style="width:100%;height:150px;border:0;background:transparent" scrolling="no"></iframe></div>') if NEWSLETTER else ""
 
@@ -253,7 +256,7 @@ def build():
 <div class="box warn sm">Conteúdo educativo. Nada aqui é prescrição: qualquer substância deve ser avaliada por um médico com seus exames. <a href="/aviso-medico/">Leia o aviso médico</a>.</div>
 <nav class="toc" aria-label="Sumário"><strong>Neste artigo</strong>{p['toc']}</nav>
 <picture><source srcset="/img/{p['slug']}.webp" type="image/webp"><img src="/img/{p['slug']}.jpg" alt="{e(p['title'])}" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></picture>
-{''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{faq_html}{NEWS_BOX}
+{''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{faq_html}{EBOOK_BOX}{NEWS_BOX}
 <div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
 {src_html}</article>
 {'<h2>Continue na biblioteca</h2><div class="grid">' + ''.join(card(q) for q in rel) + '</div>' if rel else ''}</div>"""
@@ -342,6 +345,22 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
     urls += [(p["url"], p["updated"]) for p in posts]
     urls += [("/ferramentas/", today)] + [(t["url"], t["updated"]) for t in tools]
     urls += [(h["url"], max([h["updated"]] + [p["updated"] for p in h["posts"]])) for h in hubs]
+    if EBOOK:
+        page("/guia-de-peptideos/", "Guia de Peptídeos grátis", "Baixe grátis o Guia de Peptídeos do Luis Otávio: o que a ciência mostra sobre os principais peptídeos, em um e-book.", f"""<div class="w r"><span class="tag">E-book grátis</span><h1>Guia de Peptídeos</h1>
+<p>O que a ciência mostra sobre os principais peptídeos, organizado em um e-book direto ao ponto. Preencha seus dados e o download libera na hora.</p>
+<form class="calc" name="guia-peptideos" method="POST" action="/obrigado/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="guia-peptideos"><p hidden><label>Não preencha<input name="bot-field"></label></p>
+<label>Nome<input name="nome" autocomplete="given-name" required></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>WhatsApp (com DDD)<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9()+ -]{{10,20}}" required></label>
+<label style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px"><input type="checkbox" name="consentimento" value="sim" required style="min-height:auto;margin-top:5px"> Aceito receber o guia e contatos da consultoria LC TEAM por e-mail e WhatsApp. Posso cancelar quando quiser. <a href="/privacidade/">Privacidade</a></label>
+<button class="btn" type="submit" style="grid-column:1/-1;font:inherit;font-weight:700;cursor:pointer">Quero o guia grátis</button></form>
+<p class="mut sm">Conteúdo educativo. Não substitui consulta médica.</p></div>""")
+        page("/obrigado/", "Seu guia está pronto", "Download do Guia de Peptídeos.", f"""<div class="w r"><h1>Seu guia está pronto</h1><p>Obrigado! Clique abaixo para baixar. Em breve a equipe da LC TEAM entra em contato.</p>
+<a class="btn" href="/downloads/guia-peptideos.pdf" download>Baixar o Guia de Peptídeos (PDF)</a>
+<div class="box cta"><strong>Quer aplicar com acompanhamento?</strong><p class="mut">Conheça a consultoria LC TEAM.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria</a></div></div>""", noindex=True)
+        urls.append(("/guia-de-peptideos/", today))
+
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "</urlset>", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /busca/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")

@@ -2,7 +2,7 @@ Esta política explica como a Caverna Biohacker trata informações de quem visi
 
 ## Dados que coletamos
 
-O site não tem cadastro nem formulários. A hospedagem (Netlify) pode registrar dados técnicos de acesso, como endereço IP e navegador, para segurança e estatística.
+Quando você pede um material grátis, coletamos nome, e-mail e WhatsApp, com o seu consentimento, para enviar o material e para contatos da consultoria LC TEAM. Você pode pedir a exclusão a qualquer momento. A hospedagem (Netlify) pode registrar dados técnicos de acesso, como endereço IP e navegador, para segurança e estatística.
 
 ## Cookies e anúncios
 
