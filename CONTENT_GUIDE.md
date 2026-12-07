@@ -32,6 +32,13 @@ Palavra-chave no title, description, primeiro parágrafo e num h2. Slug curto se
 - Nunca apresentar o autor como médico, nutricionista ou educador físico.
 - Fato que muda (aprovação, status regulatório): conferir na web no dia.
 
+## Guias completos (content/hubs/)
+Um artigo entra num guia se tiver pelo menos uma tag do guia. Use estas tags sempre que o tema couber:
+- Canetas emagrecedoras: `canetas emagrecedoras`, `glp-1` (e o nome da molécula)
+- Nootrópicos: `nootrópicos` (mais `fitoterapia` ou `micronutrientes` quando for o caso)
+Slugs já linkados pelos guias (use exatamente estes ao publicar): liraglutida, semaglutida, tirzepatida, creatina-no-cerebro, piracetam, semax-e-selank.
+Quando um tema acumular 5 ou mais artigos sem guia (ex.: testosterona, sono, longevidade), crie um guia novo em content/hubs/ no mesmo formato.
+
 ## Pauta (pegar o próximo item não publicado, alternando categorias)
 - Fármacos: tirzepatida, semaglutida, orforglipron, liraglutida, metformina e longevidade, rapamicina, acarbose, empagliflozina, naltrexona em dose baixa, finasterida, tadalafila diária, estatinas
 - Peptídeos: GLP-1 explicado, GIP e glucagon, cagrilintida, survodutida, mazdutida, efeitos gastrointestinais das canetas, perda de massa magra com canetas, efeito rebote ao parar, BPC-157 (o que se sabe e o que não), GHK-Cu na pele, tesamorelina, colágeno peptídico

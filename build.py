@@ -16,6 +16,7 @@ AUTHOR = {"name": "Luis Otávio", "url": f"{SITE}/sobre/",
           "sameAs": ["https://www.instagram.com/luisotavioprime/", "https://www.youtube.com/@luisotavioprime",
                      "http://lattes.cnpq.br/5638906504138138", "https://orcid.org/0000-0002-9835-8566", "https://scholar.google.com.br/citations?user=7_TBw4sAAAAJ"]}
 CTA_URL = "https://lcteamconsultoria.netlify.app"
+NEWSLETTER = os.environ.get("NEWSLETTER_URL", "").rstrip("/")  # ex.: https://cavernabiohacker.substack.com; vazio = bloco escondido
 
 CATS = {
     "peptideos": ("Peptídeos", "Peptídeos terapêuticos e experimentais: mecanismo, evidência científica, riscos e status na Anvisa."),
@@ -28,7 +29,7 @@ CATS = {
 e = html.escape
 
 
-def parse(path):
+def parse(path, hub=False):
     raw = path.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
     if not m:
@@ -43,10 +44,10 @@ def parse(path):
             meta[k].append([p.strip() for p in v.split(" | ", 1)])
         else:
             meta[k] = v
-    for req in ("title", "slug", "description", "category", "date"):
+    for req in ("title", "slug", "description", "date") + (() if hub else ("category",)):
         if not meta.get(req):
             sys.exit(f"{path.name}: campo obrigatório '{req}' vazio")
-    if meta["category"] not in CATS:
+    if not hub and meta["category"] not in CATS:
         sys.exit(f"{path.name}: categoria '{meta['category']}' não existe ({', '.join(CATS)})")
     if len(meta["description"]) > 165:
         print(f"aviso: {path.name}: description com {len(meta['description'])} caracteres (ideal ≤ 160)")
@@ -57,7 +58,7 @@ def parse(path):
     meta["toc"] = md.toc
     words = len(re.findall(r"\w+", m.group(2)))
     meta["minutes"] = max(1, math.ceil(words / 220))
-    meta["url"] = f"/biblioteca/{meta['slug']}/"
+    meta["url"] = f"/guia/{meta['slug']}/" if hub else f"/biblioteca/{meta['slug']}/"
     return meta
 
 
@@ -114,6 +115,10 @@ AD_HEAD = ("<script>(function(){var d=0;function l(){if(d)return;d=1;var s=docum
 AD_SLOT = f'<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="{e(ADSENSE)}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>' if ADSENSE else ""
 
 
+NEWS_BOX = (f'<div class="box cta"><strong>Receba a Caverna Biohacker no seu e-mail</strong><p class="mut">Um resumo semanal com os estudos que importam sobre peptídeos, hormônios, nootrópicos e longevidade. Grátis.</p>'
+            f'<iframe src="{NEWSLETTER}/embed" title="Assinar a newsletter" loading="lazy" style="width:100%;height:150px;border:0;background:transparent" scrolling="no"></iframe></div>') if NEWSLETTER else ""
+
+
 def page(path, title, desc, body, ld=None, og_type="website", noindex=False):
     canon = SITE + path
     full_title = title if title == NAME else f"{title} | {NAME}"
@@ -161,6 +166,14 @@ def build():
     # link para verbete ainda não publicado vira texto; vira link sozinho quando o verbete sair
     for p in posts:
         p["html"] = re.sub(r'<a href="/biblioteca/([^/"]+)/">(.*?)</a>', lambda m: m.group(0) if m.group(1) in slugs else m.group(2), p["html"])
+    hubs = []
+    for f in sorted((ROOT / "content/hubs").glob("*.md")):
+        h = parse(f, hub=True)
+        h["posts"] = [p for p in posts if set(p["tags"]) & set(h["tags"])]
+        h["html"] = re.sub(r'<a href="/biblioteca/([^/"]+)/">(.*?)</a>', lambda m: m.group(0) if m.group(1) in slugs else m.group(2), h["html"])
+        hubs.append(h)
+    for p in posts:
+        p["hubs"] = [h for h in hubs if p in h["posts"]]
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
@@ -192,11 +205,23 @@ def build():
 <p class="mut sm">Por <a href="/sobre/" rel="author">Luis Otávio</a> · Atualizado em <time datetime="{p['updated']}">{fmt_date(p['updated'])}</time> · {p['minutes']} min de leitura</p>
 <div class="box warn sm">Conteúdo educativo. Nada aqui é prescrição: qualquer substância deve ser avaliada por um médico com seus exames. <a href="/aviso-medico/">Leia o aviso médico</a>.</div>
 <nav class="toc" aria-label="Sumário"><strong>Neste artigo</strong>{p['toc']}</nav>
-{body_html}{faq_html}
+{''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{faq_html}{NEWS_BOX}
 <div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
 {src_html}</article>
 {'<h2>Continue na biblioteca</h2><div class="grid">' + ''.join(card(q) for q in rel) + '</div>' if rel else ''}</div>"""
         page(p["url"], p["title"], p["description"], body, lds, og_type="article")
+
+    for h in hubs:
+        cr, cr_ld = crumbs(("Início", "/"), ("Guias", None), (h["title"], None))
+        inner = "".join(card(p) for p in sorted(h["posts"], key=lambda p: p["title"].lower())) or '<p class="mut">Os primeiros artigos deste guia estão chegando.</p>'
+        page(h["url"], h["title"], h["description"], f"""<div class="w r">{cr}<article><span class="tag">Guia completo</span><h1>{e(h['title'])}</h1>
+<p class="mut sm">Por <a href="/sobre/" rel="author">Luis Otávio</a> · Atualizado em <time datetime="{h['updated']}">{fmt_date(h['updated'])}</time></p>
+<nav class="toc" aria-label="Sumário"><strong>Neste guia</strong>{h['toc']}</nav>{h['html']}</article></div>
+<div class="w"><h2 id="todos-os-artigos">Todos os artigos do guia ({len(h['posts'])})</h2><div class="grid">{inner}</div>{NEWS_BOX}</div>""",
+             [cr_ld, {"@context": "https://schema.org", "@type": "Article", "headline": h["title"], "description": h["description"], "datePublished": h["date"],
+                      "dateModified": h["updated"], "inLanguage": "pt-BR", "author": PERSON, "mainEntityOfPage": SITE + h["url"], "image": f"{SITE}/og.png"},
+              {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + p["url"]} for i, p in enumerate(h["posts"])]}],
+             og_type="article")
 
     # categorias
     for k, (cname, cdesc) in CATS.items():
@@ -217,7 +242,7 @@ def build():
     cats_html = "".join(f'<a class="card" href="/categoria/{k}/"><h3>{v[0]}</h3><p>{v[1]}</p><p class="sm" style="margin-top:8px">{sum(p["category"] == k for p in posts)} verbetes →</p></a>' for k, v in CATS.items())
     page("/", NAME, f"{TAGLINE}. Mecanismos, estudos, riscos e status na Anvisa, explicados sem enrolação.",
          f'<section class="hero"><div class="w"><span class="tag">Biblioteca de aprimoramento humano</span><h1>{TAGLINE}.</h1><p>Mecanismo, evidência científica, riscos e status legal no Brasil — sem hype e sem enrolação.</p><a class="btn" href="/biblioteca/">Abrir a biblioteca</a></div></section>'
-         f'<div class="w"><h2>Categorias</h2><div class="grid">{cats_html}</div><h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div></div>',
+         f'<div class="w"><h2>Categorias</h2><div class="grid">{cats_html}</div>{('<h2>Guias completos</h2><div class="grid">' + ''.join(f'<a class="card" href="{h["url"]}"><span class="tag">Guia completo</span><h3>{e(h["title"])}</h3><p>{e(h["description"])}</p></a>' for h in hubs) + '</div>') if hubs else ''}<h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div></div>',
          [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "pt-BR",
            "potentialAction": {"@type": "SearchAction", "target": f"{SITE}/busca/?q={{q}}", "query-input": "required name=q"}},
           {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "founder": PERSON}])
@@ -247,6 +272,7 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
     urls = [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today), ("/canais/", today)]
     urls += [(f"/categoria/{k}/", max([p["updated"] for p in posts if p["category"] == k], default=today)) for k in CATS]
     urls += [(p["url"], p["updated"]) for p in posts]
+    urls += [(h["url"], max([h["updated"]] + [p["updated"] for p in h["posts"]])) for h in hubs]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "</urlset>", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /busca/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
