@@ -121,6 +121,11 @@ blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;padding:0;cursor:pointer}
 .yt img{width:100%;height:100%;object-fit:cover;opacity:.85}.yt span{position:absolute;inset:0;margin:auto;width:76px;height:54px;border-radius:14px;background:var(--ac);color:#1a1200;font-size:26px;display:grid;place-items:center}
 iframe.yt{border:0;cursor:auto}
+.ebk{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px;transform:translateY(110%);transition:transform .25s}.ebk.on{transform:none}
+.ebkc{position:relative;max-width:560px;margin:0 auto;background:#0e0b06;border:1px solid var(--ac);border-radius:14px;padding:14px 44px 14px 16px;box-shadow:0 -8px 30px #000c;display:grid;gap:4px}
+.ebkc strong{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:26px;color:var(--ac);line-height:1}.ebkc p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}.ebkc .btn{margin-top:6px;text-align:center}
+.ebkx{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:#aaa;font-size:24px;cursor:pointer}
+@media(min-width:901px) and (pointer:fine){.ebk{inset:0;display:grid;place-items:center;background:#000b;padding:20px;transform:none;opacity:0;transition:opacity .25s}.ebk.on{opacity:1}.ebkc{padding:30px 34px;gap:8px}.ebkc strong{font-size:40px}.ebkc p{font-size:16px}}
 .calc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}
 .calc label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--mut)}
 .calc input,.calc select{font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#000;color:#fff;min-height:48px}
@@ -141,6 +146,16 @@ AD_SLOT = f'<div class="ad"><ins class="adsbygoogle" style="display:block" data-
 EBOOK = (ROOT / "static/downloads/guia-peptideos.pdf").exists()  # isca só entra no ar quando o PDF estiver no repositório
 EBOOK_BOX = ('<div class="box cta"><strong>Baixe grátis o Guia de Peptídeos</strong><p class="mut">O e-book do Luis Otávio com o que a ciência mostra sobre os principais peptídeos. Grátis, direto no seu e-mail.</p>'
              '<a class="btn" href="/guia-de-peptideos/">Quero o guia grátis</a></div>') if EBOOK else ""
+# aviso do e-book: faixa no rodapé no celular (após metade da leitura), janela ao sair no computador; some por 7 dias ao fechar
+EBOOK_POP = """<div id="ebk" class="ebk" hidden role="dialog" aria-modal="false" aria-labelledby="ebkt"><div class="ebkc"><button type="button" class="ebkx" aria-label="Fechar">×</button>
+<span class="tag">E-book grátis</span><strong id="ebkt">Guia de Peptídeos</strong><p>O que a ciência mostra sobre 20 peptídeos e compostos, com referências. Direto no seu e-mail.</p>
+<a class="btn" href="/guia-de-peptideos/">Quero o guia grátis</a></div></div>
+<script>(function(){var K="ebk",b=document.getElementById(K),now=Date.now(),v;try{v=localStorage.getItem(K)}catch(x){}
+if(v==="done"||(v&&now-+v<6048e5))return;var shown=0;function show(){if(shown)return;shown=1;b.hidden=false;requestAnimationFrame(function(){b.classList.add("on")})}
+function hide(){b.classList.remove("on");setTimeout(function(){b.hidden=true},250);try{localStorage.setItem(K,String(Date.now()))}catch(x){}}
+b.querySelector(".ebkx").onclick=hide;b.onclick=function(e){if(e.target===b)hide()};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&shown)hide()});
+if(matchMedia("(min-width:901px) and (pointer:fine)").matches){setTimeout(function(){document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<12)show()})},5000)}
+else{addEventListener("scroll",function f(){var h=document.documentElement;if(h.scrollTop/(h.scrollHeight-h.clientHeight)>.5){show();removeEventListener("scroll",f)}},{passive:true})}})()</script>""" if EBOOK else ""
 NEWS_BOX = (f'<div class="box cta"><strong>Receba a Caverna Biohacker no seu e-mail</strong><p class="mut">Um resumo semanal com os estudos que importam sobre peptídeos, hormônios, nootrópicos e longevidade. Grátis.</p>'
             f'<iframe src="{NEWSLETTER}/embed" title="Assinar a newsletter" loading="lazy" style="width:100%;height:150px;border:0;background:transparent" scrolling="no"></iframe></div>') if NEWSLETTER else ""
 
@@ -165,7 +180,7 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 <link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{AD_HEAD}{lds}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
 <header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav class="nv" aria-label="Menu principal"><a href="/biblioteca/">Biblioteca</a><details class="dd"><summary>Categorias</summary><div>{nav}</div></details><details class="dd"><summary>Guias</summary><div>{"".join(f'<a href="{u}">{e(t)}</a>' for u, t in HUBS)}<a href="/glossario/">Glossário</a></div></details><a href="/ferramentas/">Ferramentas</a><a href="/sobre/">Sobre o autor</a></nav><div class="hr"><a class="ib" href="/busca/" aria-label="Buscar na biblioteca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn sm" href="{CTA_URL}" target="_blank" rel="noopener">Consultoria</a><details class="mn"><summary class="ib" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/biblioteca/">Biblioteca de A a Z</a><small>Categorias</small>{nav}<small>Mais</small>{"".join(f'<a href="{u}">Guia: {e(t.split(":")[0].lower())}</a>' for u, t in HUBS)}<a href="/ferramentas/">Ferramentas</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a class="btn" href="{CTA_URL}" target="_blank" rel="noopener" style="text-align:center;margin-top:14px">Consultoria LC TEAM</a></div></details></div></div></header><script>document.addEventListener("click",e=>document.querySelectorAll("header details[open]").forEach(d=>d.contains(e.target)||d.removeAttribute("open")))</script>
-<main>{body}</main>
+<main>{body}</main>{EBOOK_POP if path.startswith(("/biblioteca/", "/guia/")) and path != "/biblioteca/" else ""}
 <footer><div class="w"><p><a href="/glossario/">Glossário</a><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
 <p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
 </body></html>"""
@@ -400,7 +415,7 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
 <button class="btn" type="submit" style="grid-column:1/-1;font:inherit;font-weight:700;cursor:pointer">Quero o guia grátis</button></form>
 <p class="mut sm">Conteúdo educativo. Não substitui consulta médica.</p></div>""")
         page("/obrigado/", "Seu guia está pronto", "Download do Guia de Peptídeos.", f"""<div class="w r"><h1>Seu guia está pronto</h1><p>Obrigado! Clique abaixo para baixar. Em breve a equipe da LC TEAM entra em contato.</p>
-<a class="btn" href="/downloads/guia-peptideos.pdf" download>Baixar o Guia de Peptídeos (PDF)</a>
+<script>try{{localStorage.setItem("ebk","done")}}catch(x){{}}</script><a class="btn" href="/downloads/guia-peptideos.pdf" download>Baixar o Guia de Peptídeos (PDF)</a>
 <div class="box cta"><strong>Quer aplicar com acompanhamento?</strong><p class="mut">Conheça a consultoria LC TEAM.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria</a></div></div>""", noindex=True)
         urls.append(("/guia-de-peptideos/", today))
 
