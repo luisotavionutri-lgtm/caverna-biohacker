@@ -136,7 +136,7 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 <meta property="og:site_name" content="{NAME}"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{image or SITE + "/og.png"}"><meta property="og:image:width" content="{1200 if image else 1200}"><meta property="og:image:height" content="{675 if image else 630}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
 <link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{AD_HEAD}{lds}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
@@ -287,7 +287,7 @@ def build():
 <div class="box cta"><strong>Quer o plano montado para você?</strong><p class="mut">Na consultoria LC TEAM eu ajusto calorias, proteína, treino e suplementação a partir dos seus exames e da sua rotina.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
 {f'<h2 id="referencias">Referências</h2><ol class="src">{src}</ol>' if src else ''}{NEWS_BOX}</article></div>""", lds)
     cr, cr_ld = crumbs(("Início", "/"), ("Ferramentas", None))
-    page("/ferramentas/", "Ferramentas e calculadoras grátis", "Calculadoras grátis de proteína e gasto calórico, baseadas em equações validadas.",
+    page("/ferramentas/", "Ferramentas e calculadoras grátis", "Calculadoras grátis de proteína, gasto calórico, IMC, percentual de gordura e água, baseadas em equações validadas.",
          f'<div class="w">{cr}<h1>Ferramentas grátis</h1><p class="mut">Calculadoras rápidas, baseadas nas equações usadas em estudos.</p><div class="grid">'
          + "".join(f'<a class="card" href="{t["url"]}"><span class="tag">Ferramenta</span><h3>{e(t["title"])}</h3><p>{e(t["description"])}</p></a>' for t in tools) + "</div></div>", [cr_ld])
 
