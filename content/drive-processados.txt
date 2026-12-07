@@ -1,0 +1,1 @@
+# IDs de arquivos do Drive (pasta ARTIGOS GPT-CLAUDE) já transformados em artigo, um por linha: <id> <slug>
