@@ -14,7 +14,7 @@ NAME = "Caverna Biohacker"
 TAGLINE = "A biblioteca brasileira de peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano"
 AUTHOR = {"name": "Luis Otávio", "url": f"{SITE}/sobre/",
           "sameAs": ["https://www.instagram.com/luisotavioprime/", "https://www.youtube.com/@luisotavioprime"]}
-CTA_URL = "https://www.instagram.com/luisotavioprime/"
+CTA_URL = "https://lcteamconsultoria.netlify.app"
 
 CATS = {
     "peptideos": ("Peptídeos", "Peptídeos terapêuticos e experimentais: mecanismo, evidência científica, riscos e status na Anvisa."),
@@ -67,22 +67,23 @@ def fmt_date(iso):
 
 
 CSS = """
-:root{--bg:#000;--card:#0d0d0d;--line:#1f1f1f;--tx:#e9e9e9;--mut:#9a9a9a;--ac:#d4ff3a}
+:root{--bg:#000;--card:#0e0b06;--line:#3a2c10;--tx:#ececec;--mut:#a89f8c;--ac:#ffc21a}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:radial-gradient(ellipse 90% 60% at 50% 0,#2b1d06 0,#000 70%) fixed #000;color:var(--tx);font:17px/1.7 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
 .w{max-width:1100px;margin:0 auto;padding:0 20px}.r{max-width:740px}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#000d;backdrop-filter:blur(8px);z-index:9}
 header .w{display:flex;align-items:center;gap:18px;height:62px;overflow-x:auto;white-space:nowrap}
 .logo{font-weight:900;letter-spacing:.04em;color:#fff;text-transform:uppercase;font-size:15px}.logo b{color:var(--ac)}
 nav a{color:var(--mut);font-size:14px;margin-right:14px}nav a:hover{color:#fff}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:.3em 0 .4em;letter-spacing:-.02em}
-h2{font-size:26px;line-height:1.25;margin:1.8em 0 .5em;scroll-margin-top:80px}h3{font-size:20px;margin:1.5em 0 .4em;scroll-margin-top:80px}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;color:var(--ac);text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.02;margin:.3em 0 .4em}
+h2{font-size:34px;line-height:1.25;margin:1.8em 0 .5em;scroll-margin-top:80px}h3{font-size:20px;margin:1.5em 0 .4em;scroll-margin-top:80px}
 .mut{color:var(--mut)}.sm{font-size:14px}
 .hero{padding:70px 0 40px;border-bottom:1px solid var(--line)}.hero p{font-size:20px;color:var(--mut);max-width:700px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:24px 0}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--tx)}
-.card:hover{border-color:var(--ac);text-decoration:none}.card h3{margin:.2em 0 .3em;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s;padding:20px;color:var(--tx)}
+.card:hover{border-color:var(--ac);box-shadow:0 0 22px #ffc21a22;text-decoration:none}.card h3{margin:.2em 0 .3em;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
 .tag{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);font-weight:700}
 .crumbs{font-size:14px;color:var(--mut);margin-top:28px}.crumbs a{color:var(--mut)}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:24px 0;font-size:15px}
@@ -91,7 +92,7 @@ article table{width:100%;border-collapse:collapse;font-size:15px;margin:1em 0;di
 article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left}article th{background:var(--card)}
 blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color:#cfcfcf;background:var(--card)}
 .box{border:1px solid var(--line);border-radius:14px;padding:22px;margin:32px 0;background:var(--card)}
-.cta{border-color:var(--ac)}.btn{display:inline-block;background:var(--ac);color:#000;font-weight:800;padding:12px 20px;border-radius:10px;margin-top:6px}
+.cta{border-color:var(--ac);box-shadow:0 0 40px #ffc21a18}.btn{display:inline-block;background:linear-gradient(180deg,#ffd84d,#f5b301);color:#1a1200;font-weight:700;padding:13px 24px;border-radius:12px;margin-top:6px;border:1px solid #ffe28a;box-shadow:0 0 24px #f5b30155}
 .btn:hover{text-decoration:none;filter:brightness(1.1)}
 .warn{border-left:3px solid #ff5a3a}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}
 .src li{font-size:14px;color:var(--mut);margin-bottom:6px;word-break:break-word}
@@ -118,7 +119,7 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False):
 <meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
-<style>{CSS}</style>{AD_HEAD}{lds}</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"><style>{CSS}</style>{AD_HEAD}{lds}</head><body>
 <header><div class="w"><a class="logo" href="/">Caverna <b>Biohacker</b></a><nav><a href="/biblioteca/">Biblioteca</a>{nav}<a href="/canais/">Canais</a><a href="/sobre/">Sobre</a><a href="/busca/">Buscar</a></nav></div></header>
 <main>{body}</main>
 <footer><div class="w"><p><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
@@ -182,9 +183,9 @@ def build():
 <div class="box warn sm">Conteúdo educativo. Nada aqui é prescrição: qualquer substância deve ser avaliada por um médico com seus exames. <a href="/aviso-medico/">Leia o aviso médico</a>.</div>
 <nav class="toc" aria-label="Sumário"><strong>Neste artigo</strong>{p['toc']}</nav>
 {body_html}{faq_html}
-<div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Falar comigo no Instagram</a></div>
+<div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
 {src_html}</article>
-<h2>Continue na biblioteca</h2><div class="grid">{''.join(card(q) for q in rel)}</div></div>"""
+{'<h2>Continue na biblioteca</h2><div class="grid">' + ''.join(card(q) for q in rel) + '</div>' if rel else ''}</div>"""
         page(p["url"], p["title"], p["description"], body, lds, og_type="article")
 
     # categorias

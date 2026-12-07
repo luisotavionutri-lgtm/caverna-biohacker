@@ -16,4 +16,4 @@ Posts, carrosséis e resultados reais de alunos.
 
 Acompanhamento de dieta, treino, sono e suplementação montado a partir dos seus exames e da sua rotina, em três fases: **Mapa Completo, Ajuste Semanal e Novo Padrão**. Para quem tem de 35 a 50 anos e quer o melhor corpo e a melhor mente em até 90 dias.
 
-[Quero minha análise gratuita](https://www.instagram.com/luisotavioprime/){: .btn target="_blank" rel="noopener" }
+[Conhecer a consultoria LC TEAM](https://lcteamconsultoria.netlify.app){: .btn target="_blank" rel="noopener" }
