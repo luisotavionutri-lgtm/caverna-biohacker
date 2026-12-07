@@ -1,0 +1,246 @@
+"""Gera o site estático da Caverna Biohacker: content/posts/*.md -> dist/.
+Uso: python3 build.py   (SITE_URL e ADSENSE_CLIENT opcionais por variável de ambiente)"""
+import html, json, math, os, re, shutil, sys
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
+from pathlib import Path
+import markdown
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "dist"
+SITE = os.environ.get("SITE_URL", "https://cavernabiohacker.netlify.app").rstrip("/")
+ADSENSE = os.environ.get("ADSENSE_CLIENT", "").strip()  # ex.: ca-pub-123...; vazio = sem anúncios
+NAME = "Caverna Biohacker"
+TAGLINE = "A biblioteca brasileira de peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano"
+AUTHOR = {"name": "Luis Otávio", "url": f"{SITE}/sobre/",
+          "sameAs": ["https://www.instagram.com/luisotavioprime/", "https://www.youtube.com/@luisotavioprime"]}
+CTA_URL = "https://www.instagram.com/luisotavioprime/"
+
+CATS = {
+    "peptideos": ("Peptídeos", "Peptídeos terapêuticos e experimentais: mecanismo, evidência científica, riscos e status na Anvisa."),
+    "farmacos": ("Fármacos", "Medicamentos usados em emagrecimento, metabolismo e longevidade, explicados com base em estudos."),
+    "nootropicos": ("Nootrópicos", "Substâncias para foco, memória e desempenho cognitivo: o que funciona e o que é marketing."),
+    "hormonios": ("Hormônios", "Testosterona, GH, tireoide e outros hormônios: fisiologia, reposição e exames."),
+    "aprimoramento": ("Aprimoramento humano", "Biohacking, sono, longevidade e performance física e mental baseados em evidência."),
+}
+
+e = html.escape
+
+
+def parse(path):
+    raw = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    if not m:
+        sys.exit(f"{path.name}: falta o cabeçalho ---")
+    meta = {"faq": [], "source": []}
+    for line in m.group(1).splitlines():
+        if ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        k, v = k.strip(), v.strip()
+        if k in ("faq", "source"):
+            meta[k].append([p.strip() for p in v.split(" | ", 1)])
+        else:
+            meta[k] = v
+    for req in ("title", "slug", "description", "category", "date"):
+        if not meta.get(req):
+            sys.exit(f"{path.name}: campo obrigatório '{req}' vazio")
+    if meta["category"] not in CATS:
+        sys.exit(f"{path.name}: categoria '{meta['category']}' não existe ({', '.join(CATS)})")
+    if len(meta["description"]) > 165:
+        print(f"aviso: {path.name}: description com {len(meta['description'])} caracteres (ideal ≤ 160)")
+    meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
+    meta["updated"] = meta.get("updated") or meta["date"]
+    md = markdown.Markdown(extensions=["toc", "tables", "attr_list"], extension_configs={"toc": {"toc_depth": "2-3"}})
+    meta["html"] = md.convert(m.group(2))
+    meta["toc"] = md.toc
+    words = len(re.findall(r"\w+", m.group(2)))
+    meta["minutes"] = max(1, math.ceil(words / 220))
+    meta["url"] = f"/biblioteca/{meta['slug']}/"
+    return meta
+
+
+def fmt_date(iso):
+    y, mo, d = iso.split("-")
+    meses = "jan fev mar abr mai jun jul ago set out nov dez".split()
+    return f"{int(d)} {meses[int(mo) - 1]} {y}"
+
+
+CSS = """
+:root{--bg:#000;--card:#0d0d0d;--line:#1f1f1f;--tx:#e9e9e9;--mut:#9a9a9a;--ac:#d4ff3a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}.r{max-width:740px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#000d;backdrop-filter:blur(8px);z-index:9}
+header .w{display:flex;align-items:center;gap:18px;height:62px;overflow-x:auto;white-space:nowrap}
+.logo{font-weight:900;letter-spacing:.04em;color:#fff;text-transform:uppercase;font-size:15px}.logo b{color:var(--ac)}
+nav a{color:var(--mut);font-size:14px;margin-right:14px}nav a:hover{color:#fff}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:.3em 0 .4em;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.25;margin:1.8em 0 .5em;scroll-margin-top:80px}h3{font-size:20px;margin:1.5em 0 .4em;scroll-margin-top:80px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.hero{padding:70px 0 40px;border-bottom:1px solid var(--line)}.hero p{font-size:20px;color:var(--mut);max-width:700px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:24px 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--tx)}
+.card:hover{border-color:var(--ac);text-decoration:none}.card h3{margin:.2em 0 .3em;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.tag{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);font-weight:700}
+.crumbs{font-size:14px;color:var(--mut);margin-top:28px}.crumbs a{color:var(--mut)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:24px 0;font-size:15px}
+.toc ul{margin:.3em 0;padding-left:18px}.toc>div>ul{padding-left:0;list-style:none}
+article table{width:100%;border-collapse:collapse;font-size:15px;margin:1em 0;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left}article th{background:var(--card)}
+blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color:#cfcfcf;background:var(--card)}
+.box{border:1px solid var(--line);border-radius:14px;padding:22px;margin:32px 0;background:var(--card)}
+.cta{border-color:var(--ac)}.btn{display:inline-block;background:var(--ac);color:#000;font-weight:800;padding:12px 20px;border-radius:10px;margin-top:6px}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.warn{border-left:3px solid #ff5a3a}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}
+.src li{font-size:14px;color:var(--mut);margin-bottom:6px;word-break:break-word}
+.ad{margin:28px 0;min-height:100px}
+input[type=search]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:17px}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var(--mut);font-size:14px}footer a{color:var(--mut);margin-right:14px}
+"""
+
+AD_HEAD = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(ADSENSE)}" crossorigin="anonymous"></script>' if ADSENSE else ""
+AD_SLOT = f'<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="{e(ADSENSE)}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>' if ADSENSE else ""
+
+
+def page(path, title, desc, body, ld=None, og_type="website", noindex=False):
+    canon = SITE + path
+    full_title = title if title == NAME else f"{title} | {NAME}"
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    nav = "".join(f'<a href="/categoria/{k}/">{v[0]}</a>' for k, v in CATS.items())
+    doc = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(full_title)}</title><meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'}
+<meta property="og:site_name" content="{NAME}"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
+<style>{CSS}</style>{AD_HEAD}{lds}</head><body>
+<header><div class="w"><a class="logo" href="/">Caverna <b>Biohacker</b></a><nav><a href="/biblioteca/">Biblioteca</a>{nav}<a href="/sobre/">Sobre</a><a href="/busca/">Buscar</a></nav></div></header>
+<main>{body}</main>
+<footer><div class="w"><p><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
+<p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
+</body></html>"""
+    dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(doc, encoding="utf-8")
+
+
+def card(p):
+    return f'<a class="card" href="{p["url"]}"><span class="tag">{CATS[p["category"]][0]}</span><h3>{e(p["title"])}</h3><p>{e(p["description"])}</p></a>'
+
+
+def crumbs(*items):
+    links = " › ".join(f'<a href="{u}">{e(n)}</a>' if u else e(n) for n, u in items)
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": SITE + u} if u else {})} for i, (n, u) in enumerate(items)]}
+    return f'<div class="crumbs">{links}</div>', ld
+
+
+PERSON = {"@type": "Person", **AUTHOR, "jobTitle": "Mentor de performance humana"}
+
+
+def build():
+    posts = sorted((parse(p) for p in (ROOT / "content/posts").glob("*.md")), key=lambda p: (p["updated"], p["date"]), reverse=True)
+    slugs = [p["slug"] for p in posts]
+    assert len(slugs) == len(set(slugs)), "slug duplicado"
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT / "static", OUT)
+
+    # artigos
+    for p in posts:
+        cname = CATS[p["category"]][0]
+        cr, cr_ld = crumbs(("Início", "/"), (cname, f"/categoria/{p['category']}/"), (p["title"], None))
+        rel = sorted((q for q in posts if q is not p),
+                     key=lambda q: (q["category"] == p["category"]) * 2 + len(set(q["tags"]) & set(p["tags"])), reverse=True)[:4]
+        faq_html = ""
+        lds = [cr_ld, {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["description"],
+                       "datePublished": p["date"], "dateModified": p["updated"], "inLanguage": "pt-BR", "author": PERSON,
+                       "publisher": {"@type": "Organization", "name": NAME, "logo": {"@type": "ImageObject", "url": f"{SITE}/favicon.svg"}},
+                       "mainEntityOfPage": SITE + p["url"], "image": f"{SITE}/og.png", "articleSection": cname, "keywords": ", ".join(p["tags"])}]
+        if p["faq"]:
+            faq_html = '<h2 id="perguntas-frequentes">Perguntas frequentes</h2><dl class="faq">' + "".join(
+                f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in p["faq"]) + "</dl>"
+            lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
+        src_html = ""
+        if p["source"]:
+            items = "".join(f'<li>{e(s[0])}{f" — <a href=\"{e(s[1])}\" rel=\"nofollow noopener\" target=\"_blank\">link</a>" if len(s) > 1 else ""}</li>' for s in p["source"])
+            src_html = f'<h2 id="referencias">Referências</h2><ol class="src">{items}</ol>'
+        # anúncio no meio do texto: depois do 2º h2
+        parts = p["html"].split("<h2", 3)
+        body_html = "<h2".join(parts[:3]) + AD_SLOT + "<h2" + "<h2".join(parts[3:]) if len(parts) > 3 else p["html"] + AD_SLOT
+        body = f"""<div class="w r">{cr}<article><span class="tag">{cname}</span><h1>{e(p['title'])}</h1>
+<p class="mut sm">Por <a href="/sobre/" rel="author">Luis Otávio</a> · Atualizado em <time datetime="{p['updated']}">{fmt_date(p['updated'])}</time> · {p['minutes']} min de leitura</p>
+<div class="box warn sm">Conteúdo educativo. Nada aqui é prescrição: qualquer substância deve ser avaliada por um médico com seus exames. <a href="/aviso-medico/">Leia o aviso médico</a>.</div>
+<nav class="toc" aria-label="Sumário"><strong>Neste artigo</strong>{p['toc']}</nav>
+{body_html}{faq_html}
+<div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Falar comigo no Instagram</a></div>
+{src_html}</article>
+<h2>Continue na biblioteca</h2><div class="grid">{''.join(card(q) for q in rel)}</div></div>"""
+        page(p["url"], p["title"], p["description"], body, lds, og_type="article")
+
+    # categorias
+    for k, (cname, cdesc) in CATS.items():
+        items = [p for p in posts if p["category"] == k]
+        cr, cr_ld = crumbs(("Início", "/"), (cname, None))
+        inner = "".join(card(p) for p in items) or '<p class="mut">Novos verbetes chegando em breve.</p>'
+        page(f"/categoria/{k}/", f"{cname}: guia completo", cdesc,
+             f'<div class="w">{cr}<h1>{cname}</h1><p class="mut">{cdesc}</p><div class="grid">{inner}</div></div>',
+             [cr_ld, {"@context": "https://schema.org", "@type": "CollectionPage", "name": cname, "description": cdesc, "url": f"{SITE}/categoria/{k}/"}])
+
+    # biblioteca A-Z
+    az = sorted(posts, key=lambda p: p["title"].lower())
+    cr, cr_ld = crumbs(("Início", "/"), ("Biblioteca", None))
+    page("/biblioteca/", "Biblioteca de A a Z", f"Todos os {len(posts)} verbetes da {NAME}: peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano.",
+         f'<div class="w">{cr}<h1>Biblioteca de A a Z</h1><p class="mut">{len(posts)} verbetes, atualizados continuamente.</p><div class="grid">{"".join(card(p) for p in az)}</div></div>', [cr_ld])
+
+    # home
+    cats_html = "".join(f'<a class="card" href="/categoria/{k}/"><h3>{v[0]}</h3><p>{v[1]}</p><p class="sm" style="margin-top:8px">{sum(p["category"] == k for p in posts)} verbetes →</p></a>' for k, v in CATS.items())
+    page("/", NAME, f"{TAGLINE}. Mecanismos, estudos, riscos e status na Anvisa, explicados sem enrolação.",
+         f'<section class="hero"><div class="w"><span class="tag">Biblioteca de aprimoramento humano</span><h1>{TAGLINE}.</h1><p>Mecanismo, evidência científica, riscos e status legal no Brasil — sem hype e sem enrolação.</p><a class="btn" href="/biblioteca/">Abrir a biblioteca</a></div></section>'
+         f'<div class="w"><h2>Categorias</h2><div class="grid">{cats_html}</div><h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div></div>',
+         [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "pt-BR",
+           "potentialAction": {"@type": "SearchAction", "target": f"{SITE}/busca/?q={{q}}", "query-input": "required name=q"}},
+          {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "founder": PERSON}])
+
+    # páginas fixas
+    for slug, title, desc in (("sobre", "Sobre Luis Otávio", "Quem é Luis Otávio, mentor de performance humana por trás da Caverna Biohacker e do Protocolo Prime."),
+                              ("aviso-medico", "Aviso médico", "Limites do conteúdo da Caverna Biohacker: informação educativa, não prescrição."),
+                              ("privacidade", "Política de privacidade", "Como a Caverna Biohacker trata dados, cookies e anúncios.")):
+        md = markdown.markdown((ROOT / f"content/pages/{slug}.md").read_text(encoding="utf-8"))
+        cr, cr_ld = crumbs(("Início", "/"), (title, None))
+        lds = [cr_ld] + ([{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": PERSON}] if slug == "sobre" else [])
+        page(f"/{slug}/", title, desc, f'<div class="w r">{cr}<article><h1>{title}</h1>{md}</article></div>', lds)
+
+    # busca
+    (OUT / "search.json").write_text(json.dumps([{"t": p["title"], "d": p["description"], "u": p["url"], "c": CATS[p["category"]][0], "k": " ".join(p["tags"])} for p in posts], ensure_ascii=False), encoding="utf-8")
+    page("/busca/", "Buscar na biblioteca", f"Busque qualquer substância na {NAME}.", """<div class="w r"><h1>Buscar</h1>
+<input type="search" id="q" placeholder="Ex.: retatrutida, testosterona, modafinil" aria-label="Buscar" autofocus><div class="grid" id="res"></div></div>
+<script>const n=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();let D=[];const q=document.getElementById('q'),r=document.getElementById('res');
+const h=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function go(){const t=n(q.value.trim());r.innerHTML=D.filter(p=>!t||n(p.t+' '+p.d+' '+p.k+' '+p.c).includes(t)).map(p=>`<a class="card" href="${p.u}"><span class="tag">${h(p.c)}</span><h3>${h(p.t)}</h3><p>${h(p.d)}</p></a>`).join('')||'<p class="mut">Nada encontrado ainda.</p>'}
+fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams(location.search).get('q')||'';go()});q.oninput=go;</script>""", noindex=True)
+    page("/404.html", "Página não encontrada", "Esta página não existe.", '<div class="w r"><h1>Página não encontrada</h1><p><a href="/busca/">Busque na biblioteca</a> ou volte ao <a href="/">início</a>.</p></div>', noindex=True)
+
+    # sitemap, feed, robots
+    today = date.today().isoformat()
+    urls = [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today)]
+    urls += [(f"/categoria/{k}/", max([p["updated"] for p in posts if p["category"] == k], default=today)) for k in CATS]
+    urls += [(p["url"], p["updated"]) for p in posts]
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                     + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "</urlset>", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /busca/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    items = "".join(f"<item><title>{e(p['title'])}</title><link>{SITE}{p['url']}</link><guid>{SITE}{p['url']}</guid><pubDate>{format_datetime(datetime.fromisoformat(p['date']).replace(tzinfo=timezone.utc))}</pubDate><description>{e(p['description'])}</description></item>" for p in posts[:30])
+    (OUT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{NAME}</title><link>{SITE}/</link><description>{e(TAGLINE)}</description><language>pt-BR</language>{items}</channel></rss>', encoding="utf-8")
+    if ADSENSE:
+        (OUT / "ads.txt").write_text(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    print(f"ok: {len(posts)} verbetes, {len(urls)} URLs no sitemap -> {OUT}")
+
+
+if __name__ == "__main__":
+    build()
