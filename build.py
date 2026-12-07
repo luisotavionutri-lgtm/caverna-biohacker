@@ -8,7 +8,7 @@ import markdown
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
-SITE = os.environ.get("SITE_URL", "https://cavernabiohacker.netlify.app").rstrip("/")
+SITE = os.environ.get("SITE_URL", "https://aprimoramentohumano.netlify.app").rstrip("/")
 ADSENSE = os.environ.get("ADSENSE_CLIENT", "").strip()  # ex.: ca-pub-123...; vazio = sem anúncios
 NAME = "Caverna Biohacker"
 TAGLINE = "A biblioteca brasileira de peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano"
