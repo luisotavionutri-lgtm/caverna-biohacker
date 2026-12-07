@@ -52,7 +52,7 @@ No estudo publicado no *New England Journal of Medicine*, 338 adultos com obesid
 
 O programa de fase 3 confirmou os resultados em grupos mais difíceis de tratar:
 
-- **TRIUMPH-1** (divulgado em maio de 2026): perda média de cerca de **30% do peso em 104 semanas** na dose mais alta, faixa comparável à cirurgia bariátrica.
+- **TRIUMPH-1** (divulgado em maio de 2026): 2.339 adultos sem diabetes, por 80 semanas. Contando quem interrompeu o tratamento, a perda média foi de 17,6%, 23,7% e **25,0%** com 4, 9 e 12 mg, contra 3,9% no placebo; em quem seguiu o tratamento, a dose de 12 mg chegou a **28,3%**. Numa extensão até 104 semanas, só com participantes de IMC 35 ou mais, a perda ficou perto de **30%**, faixa comparável à cirurgia bariátrica. Veja a comparação completa em [retatrutida ou tirzepatida](/biblioteca/retatrutida-vs-tirzepatida/).
 - **TRIUMPH-2**: adultos com obesidade e diabetes tipo 2. Em 80 semanas, as doses de 4, 9 e 12 mg levaram a perdas médias de 12,7%, 19,1% e 20,8%, contra 4,0% no placebo. A hemoglobina glicada caiu até 1,6 ponto.
 - **TRIUMPH-3**: adultos com obesidade grave e doença cardiovascular já estabelecida. A perda chegou a 22,6% em 80 semanas, contra 3,2% no placebo.
 
