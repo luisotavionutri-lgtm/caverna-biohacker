@@ -11,7 +11,8 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
 SITE = os.environ.get("SITE_URL", "https://aprimoramentohumano.netlify.app").rstrip("/")
 INDEXNOW_KEY = "70ae5664119fc90f5a4bcf7cb5c205c0"  # chave pública do IndexNow (Bing/Yandex); o arquivo <chave>.txt vai na raiz
-ADSENSE = os.environ.get("ADSENSE_CLIENT", "ca-pub-4775506909572152").strip()  # ex.: ca-pub-123...; vazio = sem anúncios
+ADSENSE = os.environ.get("ADSENSE_CLIENT", "ca-pub-4775506909572152").strip()
+GA_ID = os.environ.get("GA_ID", "").strip()  # ex.: G-XXXXXXXXXX; vazio = sem analytics  # ex.: ca-pub-123...; vazio = sem anúncios
 NAME = "Caverna Biohacker"
 TAGLINE = "A biblioteca brasileira de peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano"
 AUTHOR = {"name": "Luis Otávio", "url": f"{SITE}/sobre/",
@@ -122,6 +123,11 @@ blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;padding:0;cursor:pointer}
 .yt img{width:100%;height:100%;object-fit:cover;opacity:.85}.yt span{position:absolute;inset:0;margin:auto;width:76px;height:54px;border-radius:14px;background:var(--ac);color:#1a1200;font-size:26px;display:grid;place-items:center}
 iframe.yt{border:0;cursor:auto}
+.sld{position:relative}.sldt{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding-bottom:6px}.sldt::-webkit-scrollbar{height:6px}.sldt::-webkit-scrollbar-thumb{background:#ffffff26;border-radius:3px}
+.sldt img{flex:0 0 min(78%,320px);scroll-snap-align:center;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.sldb{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#0b0904e6;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.sldb.p{left:4px}.sldb.n{right:4px}@media(hover:none){.sldb{display:none}}
+.who{display:flex;gap:16px;align-items:flex-start}.who p{margin:.3em 0 0}
 .ebk{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px;transform:translateY(110%);transition:transform .25s}.ebk.on{transform:none}
 .ebkc{position:relative;max-width:560px;margin:0 auto;background:#0e0b06;border:1px solid var(--ac);border-radius:14px;padding:14px 44px 14px 16px;box-shadow:0 -8px 30px #000c;display:grid;gap:4px}
 .ebkc strong{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:26px;color:var(--ac);line-height:1}.ebkc p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}.ebkc .btn{margin-top:6px;text-align:center}
@@ -138,6 +144,8 @@ input[type=search]{width:100%;padding:14px 16px;border-radius:12px;border:1px so
 footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var(--mut);font-size:14px}footer a{color:var(--mut);margin-right:14px;display:inline-block;padding:8px 0}
 """
 
+GA_HEAD = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={e(GA_ID)}"></script>'
+           f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{e(GA_ID)}")</script>') if GA_ID else ""
 AD_HEAD = ("<script>(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';"
            f"s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(ADSENSE)}';document.head.appendChild(s)}}"
            "['scroll','touchstart','mousemove','keydown'].forEach(function(t){addEventListener(t,l,{once:1,passive:1})});setTimeout(l,3500)})()</script>") if ADSENSE else ""
@@ -178,7 +186,7 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 <meta property="og:image" content="{image or SITE + "/og.png"}"><meta property="og:image:width" content="{1200 if image else 1200}"><meta property="og:image:height" content="{675 if image else 630}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
-<link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{AD_HEAD}{lds}</head><body>
+<link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{GA_HEAD}{AD_HEAD}{lds}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
 <header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav class="nv" aria-label="Menu principal"><a href="/biblioteca/">Biblioteca</a><details class="dd"><summary>Categorias</summary><div>{nav}</div></details><details class="dd"><summary>Guias</summary><div>{"".join(f'<a href="{u}">{e(t)}</a>' for u, t in HUBS)}<a href="/glossario/">Glossário</a></div></details><a href="/ferramentas/">Ferramentas</a><a href="/sobre/">Sobre o autor</a></nav><div class="hr"><a class="ib" href="/busca/" aria-label="Buscar na biblioteca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn sm" href="{CTA_URL}" target="_blank" rel="noopener">Consultoria</a><details class="mn"><summary class="ib" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/biblioteca/">Biblioteca de A a Z</a><small>Categorias</small>{nav}<small>Mais</small>{"".join(f'<a href="{u}">Guia: {e(t.split(":")[0].lower())}</a>' for u, t in HUBS)}<a href="/ferramentas/">Ferramentas</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a class="btn" href="{CTA_URL}" target="_blank" rel="noopener" style="text-align:center;margin-top:14px">Consultoria LC TEAM</a></div></details></div></div></header><script>document.addEventListener("click",e=>document.querySelectorAll("header details[open]").forEach(d=>d.contains(e.target)||d.removeAttribute("open")))</script>
 <main>{body}</main>{EBOOK_POP if path == "/" or (path.startswith(("/biblioteca/", "/guia/")) and path != "/biblioteca/") else ""}
@@ -188,6 +196,20 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
     dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(doc, encoding="utf-8")
+
+
+def alunos_html():
+    """Carrossel de antes e depois: usa o que estiver em static/img/alunos/ (vazio = seção some)."""
+    fs = sorted(f.name for f in (ROOT / "static/img/alunos").glob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
+    if not fs:
+        return ""
+    imgs = "".join(f'<img src="/img/alunos/{e(f)}" alt="Antes e depois de aluno do Protocolo Prime" loading="lazy" decoding="async">' for f in fs)
+    return (f'<h2 id="evolucoes">Evoluções reais dos meus alunos</h2><div class="sld">'
+            f'<div class="sldt" id="sldt">{imgs}</div>'
+            '<button class="sldb p" type="button" aria-label="Anterior" onclick="sldg(-1)">‹</button>'
+            '<button class="sldb n" type="button" aria-label="Próximo" onclick="sldg(1)">›</button></div>'
+            '<script>function sldg(d){var t=document.getElementById("sldt");t.scrollBy({left:d*(t.firstElementChild.offsetWidth+12),behavior:"smooth"})}</script>'
+            '<p class="mut sm">Resultados individuais, obtidos com acompanhamento. Não são promessa de resultado.</p>')
 
 
 def video_html(p):
@@ -364,10 +386,26 @@ def build():
          f'<div class="w">{cr}<h1>Biblioteca de A a Z</h1><p class="mut">{len(posts)} verbetes, atualizados continuamente. Dúvida num termo? Veja o <a href="/glossario/">glossário</a>.</p><div class="grid">{"".join(card(p) for p in az)}</div></div>', [cr_ld])
 
     # home
+    vids = []
+    for q in sorted(posts, key=lambda q: (q.get("video") or {}).get("date", ""), reverse=True):
+        v = q.get("video")
+        if v and all(x["id"] != v["id"] for x in vids):
+            vids.append({**v, "url": q["url"]})
+    vids_html = ("<h2>No canal do Luis</h2><div class=\"grid\">" + "".join(
+        f'<a class="card" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">'
+        f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" '
+        'style="width:100%;height:auto;border-radius:10px;margin-bottom:10px">'
+        f'<span class="tag">YouTube</span><h3>{e(v["title"])}</h3></a>' for v in vids[:3])
+        + '</div><p class="mut sm"><a href="/canais/">Ver todos os canais do Luis</a></p>') if vids else ""
+    who_html = ('<div class="box who"><div><span class="tag">Quem escreve</span>'
+                '<h3 style="margin:.3em 0 0">Luis Otávio</h3>'
+                '<p class="mut">Mentor de performance humana, graduado em Nutrição (UFV), autor de três livros e de artigos científicos revisados por pares. '
+                'Sem registro ativo no CRN ou CREF e não médico: aqui não há prescrição, só o que a ciência mostra. '
+                '<a href="/sobre/">Conheça o autor</a>.</p></div></div>')
     cats_html = "".join(f'<a class="card" href="/categoria/{k}/"><h3>{v[0]}</h3><p>{v[1]}</p><p class="sm" style="margin-top:8px">{sum(p["category"] == k for p in posts)} verbetes →</p></a>' for k, v in CATS.items())
     page("/", NAME, f"{TAGLINE}. Mecanismos, estudos, riscos e status na Anvisa, sem achismo e sem enrolação.",
          f'<section class="hero"><div class="w"><span class="tag">Biblioteca de aprimoramento humano</span><h1>{TAGLINE}.</h1><p>Mecanismo, evidência científica, riscos e status legal no Brasil, sem achismo e sem enrolação. O lugar onde a ciência e a prática se encontram.</p><a class="btn" href="/biblioteca/">Abrir a biblioteca</a></div></section>'
-         f'<div class="w"><h2>Categorias</h2><div class="grid">{cats_html}</div>{('<h2>Guias completos</h2><div class="grid">' + ''.join(f'<a class="card" href="{h["url"]}"><span class="tag">Guia completo</span><h3>{e(h["title"])}</h3><p>{e(h["description"])}</p></a>' for h in hubs) + '</div>') if hubs else ''}<h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div></div>',
+         f'<div class="w">{who_html}{vids_html}<h2>Categorias</h2><div class="grid">{cats_html}</div>{('<h2>Guias completos</h2><div class="grid">' + ''.join(f'<a class="card" href="{h["url"]}"><span class="tag">Guia completo</span><h3>{e(h["title"])}</h3><p>{e(h["description"])}</p></a>' for h in hubs) + '</div>') if hubs else ''}<h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div></div>',
          [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "pt-BR",
            "potentialAction": {"@type": "SearchAction", "target": f"{SITE}/busca/?q={{q}}", "query-input": "required name=q"}},
           {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "founder": PERSON}])
@@ -385,6 +423,7 @@ def build():
             terms = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>\s*<p>(.*?)</p>', md, re.S)
             lds.append({"@context": "https://schema.org", "@type": "DefinedTermSet", "name": title, "hasDefinedTerm": [
                 {"@type": "DefinedTerm", "name": html.unescape(n), "description": re.sub(r"<[^>]+>", "", html.unescape(d)), "url": f"{SITE}/glossario/#{i}"} for i, n, d in terms]})
+        md = md.replace("<p>{alunos}</p>", alunos_html()) if slug == "sobre" else md
         page(f"/{slug}/", title, desc, f'<div class="w r">{cr}<article><h1>{title}</h1>{md}</article></div>', lds)
 
     # busca
@@ -417,7 +456,7 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
 <p class="mut sm">Conteúdo educativo. Não substitui consulta médica.</p></div>""")
         page("/obrigado/", "Seu guia está pronto", "Download do Guia de Peptídeos.", f"""<div class="w r"><h1>Seu guia está pronto</h1><p>Obrigado! Clique abaixo para baixar. Em breve a equipe da LC TEAM entra em contato.</p>
 <script>try{{localStorage.setItem("ebk","done")}}catch(x){{}}</script><a class="btn" href="/downloads/guia-peptideos.pdf" download>Baixar o Guia de Peptídeos (PDF)</a>
-<div class="box cta"><strong>Quer aplicar com acompanhamento?</strong><p class="mut">Conheça a consultoria LC TEAM.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria</a></div></div>""", noindex=True)
+{NEWS_BOX}<div class="box cta"><strong>Quer aplicar com acompanhamento?</strong><p class="mut">Conheça a consultoria LC TEAM.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria</a></div></div>""", noindex=True)
         urls.append(("/guia-de-peptideos/", today))
 
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

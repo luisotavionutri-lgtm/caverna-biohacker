@@ -12,6 +12,8 @@ A Caverna Biohacker nasceu de uma frustração: quase tudo o que se fala em port
 
 No meu acompanhamento, o **Protocolo Prime**, eu organizo sono, alimentação, treino, suplementação e rotina a partir dos seus exames e do seu dia a dia, em três fases: Mapa Completo, Ajuste Semanal e Novo Padrão. Tudo o que envolve prescrição de medicamento ou hormônio fica com médico.
 
+{alunos}
+
 ## Onde me acompanhar
 
 - Instagram: [@luisotavioprime](https://www.instagram.com/luisotavioprime/)
