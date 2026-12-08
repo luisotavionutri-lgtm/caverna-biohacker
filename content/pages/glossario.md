@@ -76,6 +76,10 @@ Hormônios do intestino que aumentam a liberação de insulina depois das refei�
 
 Hormônio produzido pela gordura que informa ao cérebro quanta reserva de energia o corpo tem. Em pessoas com obesidade, o cérebro costuma responder menos a ela.
 
+## Lipólise
+
+Quebra do triglicerídeo guardado no adipócito, que libera glicerol e ácidos graxos no sangue. Aumentar a lipólise não significa emagrecer: se o ácido graxo não for oxidado, ele é guardado de novo.
+
 ## Meia-vida
 
 Tempo que o corpo leva para eliminar metade de uma substância do sangue. Remédios de meia-vida longa, como a semaglutida, permitem uma aplicação por semana.

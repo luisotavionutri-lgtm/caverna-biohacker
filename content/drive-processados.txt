@@ -1,2 +1,3 @@
 # IDs de arquivos do Drive (pasta ARTIGOS GPT-CLAUDE) já transformados em artigo, um por linha: <id> <slug>
 1Xl40yTtxdJ69Mqw5_QqWZUY6aMYkK1zR retatrutida-vs-tirzepatida
+1wW5yKZHn2ZLo2hL7Ipsl2duqyKlkpYcq aod-9604-hgh-frag
