@@ -443,7 +443,7 @@ def build():
             vids.append({**v, "url": q["url"]})
     vids_html = ("<h2>No canal do Luis</h2><div class=\"grid\">" + "".join(
         f'<a class="card" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">'
-        f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" '
+        f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" '
         'style="width:100%;height:auto;border-radius:10px;margin-bottom:10px">'
         f'<span class="tag">YouTube</span><h3>{e(v["title"])}</h3></a>' for v in vids[:3])
         + '</div><p class="mut sm"><a href="/canais/">Ver todos os canais do Luis</a></p>') if vids else ""
