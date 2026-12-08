@@ -60,6 +60,10 @@ O "hormônio da fome", produzido principalmente pelo estômago. Sobe antes das r
 
 Exame que mostra a média da glicose dos últimos 2 a 3 meses. É usado para diagnosticar e acompanhar o diabetes.
 
+## Hipogonadismo
+
+Produção insuficiente de testosterona pelos testículos, com sintomas. Primário quando a falha é no testículo; secundário quando é na hipófise ou no hipotálamo.
+
 ## HRV (variabilidade da frequência cardíaca)
 
 Variação no intervalo entre um batimento e outro. HRV mais alta costuma indicar boa recuperação e equilíbrio do sistema nervoso.
@@ -131,6 +135,10 @@ Perda de massa e força muscular com a idade. Treino de força e proteína sufic
 ## Secretagogo
 
 Substância que estimula a liberação de outra. Um secretagogo de GH faz a hipófise liberar mais hormônio do crescimento.
+
+## SHBG
+
+Globulina ligadora de hormônios sexuais: proteína do sangue que prende a testosterona e muda quanto dela fica livre para agir.
 
 ## Subcutânea (SC)
 
