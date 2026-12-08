@@ -45,7 +45,7 @@ Slugs já linkados pelos guias (use exatamente estes ao publicar): liraglutida, 
 Quando um tema acumular 5 ou mais artigos sem guia (ex.: testosterona, sono, longevidade), crie um guia novo em content/hubs/ no mesmo formato.
 
 ## Vídeo do canal no artigo
-Se o Luis tiver vídeo no YouTube (@luisotavioprime, Windsor connector youtube, conta 117264, últimos 30 dias) sobre o mesmo tema, acrescente no cabeçalho:
+Procure SEMPRE um vídeo do canal sobre o mesmo tema (@luisotavioprime, Windsor connector youtube, conta 117264, qualquer data; `get_fields` antes de `get_data`). Se houver, acrescente no cabeçalho:
 `video: <id> | <título do vídeo> | <AAAA-MM-DD da publicação>`
 Prefira vídeos explicativos; evite os que falam de dose, protocolo ou combinação de substância sem registro. Sem vídeo adequado, não ponha o campo.
 
