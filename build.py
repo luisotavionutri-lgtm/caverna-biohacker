@@ -52,6 +52,8 @@ def parse(path, hub=False, tool=False):
             sys.exit(f"{path.name}: campo obrigatório '{req}' vazio")
     if not (hub or tool) and meta["category"] not in CATS:
         sys.exit(f"{path.name}: categoria '{meta['category']}' não existe ({', '.join(CATS)})")
+    if len(meta["title"]) > 60:
+        print(f"aviso: {path.name}: title com {len(meta['title'])} caracteres (o Google corta perto de 60)")
     if len(meta["description"]) > 165:
         print(f"aviso: {path.name}: description com {len(meta['description'])} caracteres (ideal ≤ 160)")
     if meta.get("video"):  # video: <id do YouTube> | <título> | <AAAA-MM-DD>
@@ -196,7 +198,7 @@ HUBS = []  # (url, título curto) dos guias, preenchido no build para o menu
 
 def page(path, title, desc, body, ld=None, og_type="website", noindex=False, image=None):
     canon = SITE + path
-    full_title = title if title == NAME else f"{title} | {NAME}"
+    full_title = title if title == NAME or len(title) > 45 else f"{title} | {NAME}"  # Google corta perto de 60 caracteres
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     nav = "".join(f'<a href="/categoria/{k}/">{v[0]}</a>' for k, v in CATS.items())
     doc = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
@@ -383,7 +385,7 @@ def build():
 <picture><source srcset="/img/{p['slug']}.webp" type="image/webp"><img src="/img/{p['slug']}.jpg" alt="{e(p['title'])}" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></picture>
 {''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{video_html(p)[0]}{faq_html}{tool_html(p, tools)}{EBOOK_BOX}{NEWS_BOX}
 <div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
-{src_html}\n<p class="mut sm">Temas: {' · '.join(f'<a href="/tema/{slugify(t)}/">{e(t)}</a>' for t in p['tags'])}</p>{historico(ROOT / "content/posts" / (p["slug"] + ".md"))}</article>
+{src_html}\n<p class="mut sm">Temas: {' · '.join(f'<a href="/tema/{slugify(t)}/">{e(t)}</a>' if sum(slugify(t) in map(slugify, q['tags']) for q in posts) > 1 else e(t) for t in p['tags'])}</p>{historico(ROOT / "content/posts" / (p["slug"] + ".md"))}</article>
 {'<h2>Continue na biblioteca</h2><div class="grid">' + ''.join(card(q) for q in rel) + '</div>' if rel else ''}</div>"""
         page(p["url"], p["title"], p["description"], body, lds + video_html(p)[1], og_type="article", image=img)
 

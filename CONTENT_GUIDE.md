@@ -29,7 +29,7 @@ O que é · Como funciona · O que a ciência mostra (números: população, dur
 - Cada h2 começa com uma frase que responde o próprio título da seção.
 
 ## SEO
-Palavra-chave no title, description, primeiro parágrafo e num h2. Slug curto sem acento. Não repetir tema já publicado (checar `content/posts/`).
+Title com no máximo 60 caracteres (o Google corta aí). Palavra-chave no title, description, primeiro parágrafo e num h2. Slug curto sem acento. Não repetir tema já publicado (checar `content/posts/`).
 
 O campo `status:` alimenta a tabela de /status-anvisa/. Confira na web no dia e escreva curto, sem dose nem indicação.
 
