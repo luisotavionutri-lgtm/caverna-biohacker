@@ -12,7 +12,7 @@ OUT = ROOT / "dist"
 SITE = os.environ.get("SITE_URL", "https://aprimoramentohumano.netlify.app").rstrip("/")
 INDEXNOW_KEY = "70ae5664119fc90f5a4bcf7cb5c205c0"  # chave pública do IndexNow (Bing/Yandex); o arquivo <chave>.txt vai na raiz
 ADSENSE = os.environ.get("ADSENSE_CLIENT", "ca-pub-4775506909572152").strip()
-GA_ID = os.environ.get("GA_ID", "").strip()  # ex.: G-XXXXXXXXXX; vazio = sem analytics  # ex.: ca-pub-123...; vazio = sem anúncios
+GA_ID = os.environ.get("GA_ID", "G-NFDE92YNEW").strip()  # Google Analytics 4; vazio = sem analytics
 NAME = "Caverna Biohacker"
 TAGLINE = "A biblioteca brasileira de peptídeos, fármacos, nootrópicos, hormônios e aprimoramento humano"
 AUTHOR = {"name": "Luis Otávio", "url": f"{SITE}/sobre/",
