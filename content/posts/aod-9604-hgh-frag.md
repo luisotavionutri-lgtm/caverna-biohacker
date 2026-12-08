@@ -5,6 +5,7 @@ description: AOD-9604 e HGH Frag 176-191, os fragmentos do GH vendidos como quei
 category: peptideos
 resumo: O AOD-9604 e o HGH Frag 176-191 são fragmentos da ponta final do hormônio do crescimento. Em roedores eles aumentaram a lipólise, a oxidação de gordura e reduziram o ganho de peso, mas em humanos o programa clínico do AOD-9604 terminou sem perda de peso superior ao placebo no último estudo, feito com dieta e exercício. Nenhum dos dois tem registro na Anvisa e peptídeos injetáveis sem registro são ilegais no Brasil para qualquer uso, inclusive estético.
 tags: peptídeos, aod-9604, hgh frag 176-191, gordura corporal, lipólise, hormônio do crescimento
+status: Sem registro na Anvisa; peptídeo injetável sem registro é ilegal para qualquer uso, inclusive estético
 date: 2026-12-08
 updated: 2026-12-08
 faq: AOD-9604 emagrece? | Em roedores, sim: reduziu o ganho de peso, aumentou a lipólise e a oxidação de gordura. Em humanos, não se confirmou. O programa clínico teve seis estudos, e no maior deles, com cerca de 500 adultos com obesidade usando a versão oral junto com dieta e exercício, a perda de peso vista nos estudos iniciais desapareceu. O desenvolvimento como medicamento antiobesidade foi abandonado.

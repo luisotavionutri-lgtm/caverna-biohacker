@@ -1,6 +1,6 @@
 """Gera o site estático da Caverna Biohacker: content/posts/*.md -> dist/.
 Uso: python3 build.py   (SITE_URL e ADSENSE_CLIENT opcionais por variável de ambiente)"""
-import html, json, math, os, re, shutil, sys
+import html, json, math, os, re, shutil, subprocess, sys, unicodedata
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -66,6 +66,27 @@ def parse(path, hub=False, tool=False):
     meta["minutes"] = max(1, math.ceil(words / 220))
     meta["url"] = f"/guia/{meta['slug']}/" if hub else f"/ferramentas/{meta['slug']}/" if tool else f"/biblioteca/{meta['slug']}/"
     return meta
+
+
+def slugify(txt):
+    t = unicodedata.normalize("NFD", txt.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", t)).strip("-")
+
+
+def historico(path):
+    """Histórico de mudanças do verbete, direto do git (vazio se o git não estiver disponível)."""
+    try:
+        out = subprocess.run(["git", "log", "--date=short", "--format=%ad\t%s", "--", str(path)],
+                             cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        return ""
+    linhas = [l.split("\t", 1) for l in out.splitlines() if "\t" in l][:8]
+    if not linhas:
+        return ""
+    itens = "".join(f'<li><time datetime="{d}">{fmt_date(d)}</time> — {e(m)}</li>' for d, m in linhas)
+    return ('<details class="box sm"><summary>Histórico de atualizações deste verbete</summary>'
+            f'<ul style="margin:.6em 0 0;padding-left:1.1em">{itens}</ul></details>')
 
 
 def fmt_date(iso):
@@ -188,9 +209,9 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
 <link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{GA_HEAD}{AD_HEAD}{lds}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
-<header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav class="nv" aria-label="Menu principal"><a href="/biblioteca/">Biblioteca</a><details class="dd"><summary>Categorias</summary><div>{nav}</div></details><details class="dd"><summary>Guias</summary><div>{"".join(f'<a href="{u}">{e(t)}</a>' for u, t in HUBS)}<a href="/glossario/">Glossário</a></div></details><a href="/ferramentas/">Ferramentas</a><a href="/sobre/">Sobre o autor</a></nav><div class="hr"><a class="ib" href="/busca/" aria-label="Buscar na biblioteca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn sm" href="{CTA_URL}" target="_blank" rel="noopener">Consultoria</a><details class="mn"><summary class="ib" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/biblioteca/">Biblioteca de A a Z</a><small>Categorias</small>{nav}<small>Mais</small>{"".join(f'<a href="{u}">Guia: {e(t.split(":")[0].lower())}</a>' for u, t in HUBS)}<a href="/ferramentas/">Ferramentas</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a class="btn" href="{CTA_URL}" target="_blank" rel="noopener" style="text-align:center;margin-top:14px">Consultoria LC TEAM</a></div></details></div></div></header><script>document.addEventListener("click",e=>document.querySelectorAll("header details[open]").forEach(d=>d.contains(e.target)||d.removeAttribute("open")))</script>
+<header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav class="nv" aria-label="Menu principal"><a href="/biblioteca/">Biblioteca</a><details class="dd"><summary>Categorias</summary><div>{nav}</div></details><details class="dd"><summary>Guias</summary><div>{"".join(f'<a href="{u}">{e(t)}</a>' for u, t in HUBS)}<a href="/status-anvisa/">Status na Anvisa</a><a href="/glossario/">Glossário</a></div></details><a href="/ferramentas/">Ferramentas</a><a href="/sobre/">Sobre o autor</a></nav><div class="hr"><a class="ib" href="/busca/" aria-label="Buscar na biblioteca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn sm" href="{CTA_URL}" target="_blank" rel="noopener">Consultoria</a><details class="mn"><summary class="ib" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/biblioteca/">Biblioteca de A a Z</a><small>Categorias</small>{nav}<small>Mais</small>{"".join(f'<a href="{u}">Guia: {e(t.split(":")[0].lower())}</a>' for u, t in HUBS)}<a href="/ferramentas/">Ferramentas</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a class="btn" href="{CTA_URL}" target="_blank" rel="noopener" style="text-align:center;margin-top:14px">Consultoria LC TEAM</a></div></details></div></div></header><script>document.addEventListener("click",e=>document.querySelectorAll("header details[open]").forEach(d=>d.contains(e.target)||d.removeAttribute("open")))</script>
 <main>{body}</main>{EBOOK_POP if path == "/" or (path.startswith(("/biblioteca/", "/guia/")) and path != "/biblioteca/") else ""}
-<footer><div class="w"><p><a href="/glossario/">Glossário</a><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
+<footer><div class="w"><p><a href="/status-anvisa/">Status na Anvisa</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></p>
 <p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
 </body></html>"""
     dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
@@ -361,7 +382,7 @@ def build():
 <picture><source srcset="/img/{p['slug']}.webp" type="image/webp"><img src="/img/{p['slug']}.jpg" alt="{e(p['title'])}" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></picture>
 {''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{video_html(p)[0]}{faq_html}{tool_html(p, tools)}{EBOOK_BOX}{NEWS_BOX}
 <div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
-{src_html}</article>
+{src_html}\n<p class="mut sm">Temas: {' · '.join(f'<a href="/tema/{slugify(t)}/">{e(t)}</a>' for t in p['tags'])}</p>{historico(ROOT / "content/posts" / (p["slug"] + ".md"))}</article>
 {'<h2>Continue na biblioteca</h2><div class="grid">' + ''.join(card(q) for q in rel) + '</div>' if rel else ''}</div>"""
         page(p["url"], p["title"], p["description"], body, lds + video_html(p)[1], og_type="article", image=img)
 
@@ -431,7 +452,7 @@ def build():
     cats_html = "".join(f'<a class="card" href="/categoria/{k}/"><h3>{v[0]}</h3><p>{v[1]}</p><p class="sm" style="margin-top:8px">{sum(p["category"] == k for p in posts)} verbetes →</p></a>' for k, v in CATS.items())
     page("/", NAME, f"{TAGLINE}. Mecanismos, estudos, riscos e status na Anvisa, sem achismo e sem enrolação.",
          f'<section class="hero"><div class="w"><span class="tag">Biblioteca de aprimoramento humano</span><h1>{TAGLINE}.</h1><p>Mecanismo, evidência científica, riscos e status legal no Brasil, sem achismo e sem enrolação. O lugar onde a ciência e a prática se encontram.</p><a class="btn" href="/biblioteca/">Abrir a biblioteca</a></div></section>'
-         f'<div class="w">{who_html}{vids_html}<h2>Categorias</h2><div class="grid">{cats_html}</div>{('<h2>Guias completos</h2><div class="grid">' + ''.join(f'<a class="card" href="{h["url"]}"><span class="tag">Guia completo</span><h3>{e(h["title"])}</h3><p>{e(h["description"])}</p></a>' for h in hubs) + '</div>') if hubs else ''}<h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div></div>',
+         f'<div class="w">{who_html}{vids_html}<h2>Categorias</h2><div class="grid">{cats_html}</div>{('<h2>Guias completos</h2><div class="grid">' + ''.join(f'<a class="card" href="{h["url"]}"><span class="tag">Guia completo</span><h3>{e(h["title"])}</h3><p>{e(h["description"])}</p></a>' for h in hubs) + '</div>') if hubs else ''}<h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div>{NEWS_BOX}</div>',
          [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "pt-BR",
            "potentialAction": {"@type": "SearchAction", "target": f"{SITE}/busca/?q={{q}}", "query-input": "required name=q"}},
           {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "founder": PERSON}])
@@ -452,6 +473,42 @@ def build():
         md = md.replace("<p>{alunos}</p>", alunos_html()) if slug == "sobre" else md
         page(f"/{slug}/", title, desc, f'<div class="w r">{cr}<article><h1>{title}</h1>{md}</article></div>', lds)
 
+    extra_urls = []
+    # páginas por tema (tags com 2 ou mais verbetes)
+    temas = {}
+    for q in posts:
+        for t in q["tags"]:
+            temas.setdefault(slugify(t), {"nome": t, "posts": []})["posts"].append(q)
+    for sl, t in sorted(temas.items()):
+        if len(t["posts"]) < 2:
+            continue
+        cr, cr_ld = crumbs(("Início", "/"), ("Biblioteca", "/biblioteca/"), (t["nome"], None))
+        page(f"/tema/{sl}/", f"{t['nome'].capitalize()}: todos os verbetes",
+             f"Todos os verbetes da {NAME} sobre {t['nome']}: mecanismo, estudos, riscos e status no Brasil.",
+             f'<div class="w">{cr}<h1>{e(t["nome"].capitalize())}</h1>'
+             f'<p class="mut">{len(t["posts"])} verbetes sobre {e(t["nome"])}, com estudos e status regulatório conferidos.</p>'
+             f'<div class="grid">{"".join(card(q) for q in t["posts"])}</div>{NEWS_BOX}</div>', [cr_ld])
+        extra_urls.append((f"/tema/{sl}/", max(q["updated"] for q in t["posts"])))
+
+    # status na Anvisa: tabela viva, montada pelo campo status: dos verbetes
+    com_status = [q for q in posts if q.get("status")]
+    if com_status:
+        linhas = "".join(
+            f'<tr><td><a href="{q["url"]}">{e(q["title"].split(":")[0])}</a></td><td>{e(CATS[q["category"]][0])}</td>'
+            f'<td>{e(q["status"])}</td><td><time datetime="{q["updated"]}">{fmt_date(q["updated"])}</time></td></tr>'
+            for q in sorted(com_status, key=lambda q: q["title"].lower()))
+        cr, cr_ld = crumbs(("Início", "/"), ("Status na Anvisa", None))
+        page("/status-anvisa/", "Status na Anvisa: o que é aprovado e o que é irregular no Brasil",
+             "Tabela atualizada do status na Anvisa de peptídeos, canetas emagrecedoras, nootrópicos e hormônios: o que tem registro, o que não tem e o que é proibido.",
+             f'<div class="w r">{cr}<article><h1>Status na Anvisa</h1>'
+             '<p class="mut">O que cada substância da biblioteca é hoje perante a Anvisa. Conferimos a cada atualização do verbete; '
+             'a coluna da direita mostra a data da última checagem. Registro pode mudar: clique no verbete para ver a fonte.</p>'
+             '<div class="box warn sm">Produto sem registro na Anvisa não tem garantia de identidade, pureza ou segurança, e não pode ser vendido no Brasil. '
+             'Nada aqui é indicação de uso: medicamento e hormônio exigem prescrição médica.</div>'
+             '<table><thead><tr><th>Substância</th><th>Categoria</th><th>Status no Brasil</th><th>Conferido em</th></tr></thead>'
+             f'<tbody>{linhas}</tbody></table>{EBOOK_BOX}{NEWS_BOX}</article></div>', [cr_ld])
+        extra_urls.append(("/status-anvisa/", max(q["updated"] for q in com_status)))
+
     # busca
     (OUT / "search.json").write_text(json.dumps([{"t": p["title"], "d": p["description"], "u": p["url"], "c": CATS[p["category"]][0], "k": " ".join(p["tags"])} for p in posts], ensure_ascii=False), encoding="utf-8")
     page("/busca/", "Buscar na biblioteca", f"Busque qualquer substância na {NAME}.", """<div class="w r"><h1>Buscar</h1>
@@ -464,7 +521,7 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
 
     # sitemap, feed, robots
     today = date.today().isoformat()
-    urls = [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today), ("/canais/", today), ("/glossario/", today)]
+    urls = extra_urls + [("/", posts[0]["updated"] if posts else today), ("/biblioteca/", posts[0]["updated"] if posts else today), ("/sobre/", today), ("/canais/", today), ("/glossario/", today)]
     urls += [(f"/categoria/{k}/", max([p["updated"] for p in posts if p["category"] == k], default=today)) for k in CATS]
     urls += [(p["url"], p["updated"]) for p in posts]
     urls += [("/ferramentas/", today)] + [(t["url"], t["updated"]) for t in tools]

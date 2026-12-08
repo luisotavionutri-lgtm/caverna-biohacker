@@ -11,6 +11,7 @@ description: 140 a 160 caracteres, palavra-chave no começo.
 category: peptideos | farmacos | nootropicos | hormonios | aprimoramento
 resumo: 2 a 3 frases que respondem direto a pergunta do título, com o número principal e o status no Brasil.
 tags: tag1, tag2, tag3
+status: uma linha curta com a situação na Anvisa (ex.: Sem registro na Anvisa; Aprovado para obesidade desde 2023). Só em verbete de substância; comparações não levam.
 date: AAAA-MM-DD
 updated: AAAA-MM-DD
 faq: Pergunta? | Resposta direta.
@@ -29,6 +30,8 @@ O que é · Como funciona · O que a ciência mostra (números: população, dur
 
 ## SEO
 Palavra-chave no title, description, primeiro parágrafo e num h2. Slug curto sem acento. Não repetir tema já publicado (checar `content/posts/`).
+
+O campo `status:` alimenta a tabela de /status-anvisa/. Confira na web no dia e escreva curto, sem dose nem indicação.
 
 ## Limites
 - Não publicar sobre esteroides anabolizantes, SARMs nem drogas ilícitas.

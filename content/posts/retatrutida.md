@@ -5,6 +5,7 @@ description: Retatrutida, o agonista triplo GLP-1, GIP e glucagon da Lilly: como
 category: peptideos
 resumo: A retatrutida é um remédio injetável semanal da Lilly que age em três hormônios (GLP-1, GIP e glucagon) e levou a perdas médias de até 25% a 28% do peso em 80 semanas no estudo de fase 3 TRIUMPH-1. Ela ainda é experimental: não tem registro na Anvisa nem em nenhum outro país, e qualquer produto vendido hoje com esse nome é irregular.
 tags: retatrutida, canetas emagrecedoras, glp-1, obesidade, lilly
+status: Sem registro na Anvisa e em nenhum outro país; produto vendido como retatrutida é irregular
 date: 2026-12-07
 updated: 2026-12-07
 faq: A retatrutida já é aprovada no Brasil? | Não. Até a data desta atualização, a retatrutida não tem registro na Anvisa nem em nenhum outro país. Qualquer produto vendido hoje como retatrutida no Brasil é irregular.
