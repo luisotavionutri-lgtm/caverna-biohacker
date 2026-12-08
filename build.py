@@ -198,6 +198,32 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
     dest.write_text(doc, encoding="utf-8")
 
 
+TOOL_HINTS = (  # (palavras no tema do artigo, slug da ferramenta, chamada)
+    (("canetas emagrecedoras", "glp-1", "obesidade", "emagrecimento", "gordura corporal", "jejum"),
+     "calculadora-de-imc-e-gordura", "Calcule seu IMC e seu percentual de gordura"),
+    (("massa magra", "músculo", "musculação", "proteína", "sarcopenia", "treino"),
+     "calculadora-de-proteina", "Calcule quanta proteína você precisa por dia"),
+    (("metabolismo", "gasto energético", "lipólise", "déficit", "calorias", "tireoide"),
+     "calculadora-de-gasto-calorico", "Calcule seu gasto calórico e suas calorias do dia"),
+    (("hidratação", "creatina", "eletrólitos", "sauna", "calor"),
+     "calculadora-de-agua", "Calcule quanta água beber por dia"),
+)
+
+
+def tool_html(p, tools):
+    """Sugere a calculadora que combina com o tema do artigo (a 1ª regra que casar)."""
+    alvo = " ".join(p["tags"] + [p["title"], p["category"]]).lower()
+    # mais palavras em comum ganha; empate decidido pelo slug, para não repetir sempre a mesma
+    ranked = sorted(((sum(k in alvo for k in chaves), -(sum(map(ord, p["slug"])) + i) % 4, chaves, slug, chamada)
+                     for i, (chaves, slug, chamada) in enumerate(TOOL_HINTS)), reverse=True)
+    for pontos, _, chaves, slug, chamada in ranked:
+        if pontos and any(t["slug"] == slug for t in tools):
+            t = next(t for t in tools if t["slug"] == slug)
+            return (f'<div class="box cta"><span class="tag">Ferramenta grátis</span><strong>{e(chamada)}</strong>'
+                    f'<p class="mut">{e(t["description"])}</p><a class="btn" href="{t["url"]}">Abrir a {e(t["title"].split(":")[0].lower())}</a></div>')
+    return ""
+
+
 def alunos_html():
     """Carrossel de antes e depois: usa o que estiver em static/img/alunos/ (vazio = seção some)."""
     fs = sorted(f.name for f in (ROOT / "static/img/alunos").glob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
@@ -296,6 +322,7 @@ def build():
         hubs.append(h)
     for p in posts:
         p["hubs"] = [h for h in hubs if p in h["posts"]]
+    tools = [parse(f, tool=True) for f in sorted((ROOT / "content/tools").glob("*.md"))]
     HUBS[:] = [(h["url"], h["title"].split(":")[0]) for h in hubs]
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -332,7 +359,7 @@ def build():
 {f'<div class="box cta"><strong>Resposta rápida</strong><p style="margin:.4em 0 0">{e(p["resumo"])}</p></div>' if p.get("resumo") else ''}
 <nav class="toc" aria-label="Sumário"><strong>Neste artigo</strong>{p['toc']}</nav>
 <picture><source srcset="/img/{p['slug']}.webp" type="image/webp"><img src="/img/{p['slug']}.jpg" alt="{e(p['title'])}" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></picture>
-{''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{video_html(p)[0]}{faq_html}{EBOOK_BOX}{NEWS_BOX}
+{''.join(f'<div class="box sm">Este artigo faz parte do <a href="{h["url"]}"><strong>{e(h["title"])}</strong></a>.</div>' for h in p["hubs"])}{body_html}{video_html(p)[0]}{faq_html}{tool_html(p, tools)}{EBOOK_BOX}{NEWS_BOX}
 <div class="box cta"><strong>Quer aplicar isso no seu corpo com acompanhamento?</strong><p class="mut">No Protocolo Prime eu organizo sono, dieta, treino e suplementação a partir dos seus exames e da sua rotina — com a parte médica sempre com médico.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
 {src_html}</article>
 {'<h2>Continue na biblioteca</h2><div class="grid">' + ''.join(card(q) for q in rel) + '</div>' if rel else ''}</div>"""
@@ -352,7 +379,6 @@ def build():
               *video_html(h)[1], {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + p["url"]} for i, p in enumerate(h["posts"])]}],
              og_type="article", image=himg)
 
-    tools = [parse(f, tool=True) for f in sorted((ROOT / "content/tools").glob("*.md"))]
     for t in tools:
         cr, cr_ld = crumbs(("Início", "/"), ("Ferramentas", "/ferramentas/"), (t["title"], None))
         lds = [cr_ld, {"@context": "https://schema.org", "@type": "WebApplication", "name": t["title"], "description": t["description"], "url": SITE + t["url"],
@@ -364,7 +390,7 @@ def build():
         src = "".join(f"<li>{e(x[0])}</li>" for x in t["source"])
         page(t["url"], t["title"], t["description"], f"""<div class="w r">{cr}<article><span class="tag">Ferramenta grátis</span><h1>{e(t['title'])}</h1>{t['html']}{faq_html}
 <div class="box cta"><strong>Quer o plano montado para você?</strong><p class="mut">Na consultoria LC TEAM eu ajusto calorias, proteína, treino e suplementação a partir dos seus exames e da sua rotina.</p><a class="btn" href="{CTA_URL}" rel="noopener" target="_blank">Conhecer a consultoria LC TEAM</a></div>
-{f'<h2 id="referencias">Referências</h2><ol class="src">{src}</ol>' if src else ''}{NEWS_BOX}</article></div>""", lds)
+{f'<h2 id="referencias">Referências</h2><ol class="src">{src}</ol>' if src else ''}{EBOOK_BOX}{NEWS_BOX}</article></div>""", lds)
     cr, cr_ld = crumbs(("Início", "/"), ("Ferramentas", None))
     page("/ferramentas/", "Ferramentas e calculadoras grátis", "Calculadoras grátis de proteína, gasto calórico, IMC, percentual de gordura e água, baseadas em equações validadas.",
          f'<div class="w">{cr}<h1>Ferramentas grátis</h1><p class="mut">Calculadoras rápidas, baseadas nas equações usadas em estudos.</p><div class="grid">'
