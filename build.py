@@ -118,6 +118,7 @@ blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color
 .warn{border-left:3px solid #ff5a3a}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}
 .src li{font-size:14px;color:var(--mut);margin-bottom:6px;word-break:break-word}
 .ad{margin:28px 0;min-height:280px}
+.ad:has(ins[data-ad-status="unfilled"]){display:none}
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;padding:0;cursor:pointer}
 .yt img{width:100%;height:100%;object-fit:cover;opacity:.85}.yt span{position:absolute;inset:0;margin:auto;width:76px;height:54px;border-radius:14px;background:var(--ac);color:#1a1200;font-size:26px;display:grid;place-items:center}
 iframe.yt{border:0;cursor:auto}
