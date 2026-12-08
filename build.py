@@ -149,6 +149,7 @@ iframe.yt{border:0;cursor:auto}
 .sldb{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#0b0904e6;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
 .sldb.p{left:4px}.sldb.n{right:4px}@media(hover:none){.sldb{display:none}}
 .who{display:flex;gap:16px;align-items:flex-start}.who p{margin:.3em 0 0}
+.ebk[hidden]{display:none}
 .ebk{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px;transform:translateY(110%);transition:transform .25s}.ebk.on{transform:none}
 .ebkc{position:relative;max-width:560px;margin:0 auto;background:#0e0b06;border:1px solid var(--ac);border-radius:14px;padding:14px 44px 14px 16px;box-shadow:0 -8px 30px #000c;display:grid;gap:4px}
 .ebkc strong{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:26px;color:var(--ac);line-height:1}.ebkc p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}.ebkc .btn{margin-top:6px;text-align:center}
@@ -444,15 +445,10 @@ def build():
         'style="width:100%;height:auto;border-radius:10px;margin-bottom:10px">'
         f'<span class="tag">YouTube</span><h3>{e(v["title"])}</h3></a>' for v in vids[:3])
         + '</div><p class="mut sm"><a href="/canais/">Ver todos os canais do Luis</a></p>') if vids else ""
-    who_html = ('<div class="box who"><div><span class="tag">Quem escreve</span>'
-                '<h3 style="margin:.3em 0 0">Luis Otávio</h3>'
-                '<p class="mut">Mentor de performance humana, graduado em Nutrição (UFV), autor de três livros e de artigos científicos revisados por pares. '
-                'Sem registro ativo no CRN ou CREF e não médico: aqui não há prescrição, só o que a ciência mostra. '
-                '<a href="/sobre/">Conheça o autor</a>.</p></div></div>')
     cats_html = "".join(f'<a class="card" href="/categoria/{k}/"><h3>{v[0]}</h3><p>{v[1]}</p><p class="sm" style="margin-top:8px">{sum(p["category"] == k for p in posts)} verbetes →</p></a>' for k, v in CATS.items())
     page("/", NAME, f"{TAGLINE}. Mecanismos, estudos, riscos e status na Anvisa, sem achismo e sem enrolação.",
          f'<section class="hero"><div class="w"><span class="tag">Biblioteca de aprimoramento humano</span><h1>{TAGLINE}.</h1><p>Mecanismo, evidência científica, riscos e status legal no Brasil, sem achismo e sem enrolação. O lugar onde a ciência e a prática se encontram.</p><a class="btn" href="/biblioteca/">Abrir a biblioteca</a></div></section>'
-         f'<div class="w">{who_html}{vids_html}<h2>Categorias</h2><div class="grid">{cats_html}</div>{('<h2>Guias completos</h2><div class="grid">' + ''.join(f'<a class="card" href="{h["url"]}"><span class="tag">Guia completo</span><h3>{e(h["title"])}</h3><p>{e(h["description"])}</p></a>' for h in hubs) + '</div>') if hubs else ''}<h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div>{NEWS_BOX}</div>',
+         f'<div class="w">{vids_html}<h2>Categorias</h2><div class="grid">{cats_html}</div>{('<h2>Guias completos</h2><div class="grid">' + ''.join(f'<a class="card" href="{h["url"]}"><span class="tag">Guia completo</span><h3>{e(h["title"])}</h3><p>{e(h["description"])}</p></a>' for h in hubs) + '</div>') if hubs else ''}<h2>Atualizados recentemente</h2><div class="grid">{"".join(card(p) for p in posts[:9])}</div>{NEWS_BOX}</div>',
          [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "inLanguage": "pt-BR",
            "potentialAction": {"@type": "SearchAction", "target": f"{SITE}/busca/?q={{q}}", "query-input": "required name=q"}},
           {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "founder": PERSON}])
