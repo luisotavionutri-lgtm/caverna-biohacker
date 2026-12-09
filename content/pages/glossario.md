@@ -124,6 +124,10 @@ Cadeia curta de aminoácidos. Muitos hormônios são peptídeos, como a insulina
 
 Substância sem efeito ativo usada como comparação nos estudos. Serve para separar o efeito real do tratamento do efeito da expectativa.
 
+## Polissonografia
+
+Exame do sono feito em laboratório, com sensores de ondas cerebrais, movimento dos olhos, tônus muscular, respiração e oxigênio. É o padrão de referência para medir as fases do sono, inclusive o sono profundo.
+
 ## Receptor
 
 Proteína na célula onde um hormônio ou remédio se encaixa para transmitir um sinal, como uma fechadura para uma chave.
@@ -143,6 +147,10 @@ Substância que estimula a liberação de outra. Um secretagogo de GH faz a hip�
 ## SHBG
 
 Globulina ligadora de hormônios sexuais: proteína do sangue que prende a testosterona e muda quanto dela fica livre para agir.
+
+## Sono profundo
+
+Fase do sono não REM também chamada de sono de ondas lentas (estágio N3), em que o eletroencefalograma mostra ondas grandes e lentas. É a fase mais difícil de acordar e a que diminui com a idade.
 
 ## Subcutânea (SC)
 
