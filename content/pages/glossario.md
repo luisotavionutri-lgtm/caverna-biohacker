@@ -28,6 +28,10 @@ Fração de uma substância que realmente chega ao sangue depois de tomada. Um c
 
 Comer menos calorias do que o corpo gasta. É a condição para perder gordura. Veja a [calculadora de gasto calórico](/ferramentas/calculadora-de-gasto-calorico/).
 
+## DXA
+
+Exame de raio X de baixa dose (densitometria de corpo inteiro) que separa massa de gordura, massa magra e osso. A "massa magra" inclui músculo, água, glicogênio e órgãos, então não mede só músculo.
+
 ## Ensaio clínico randomizado
 
 Estudo em que os participantes são sorteados para receber o tratamento ou um controle, como placebo. É o tipo de estudo mais confiável para saber se algo funciona.
