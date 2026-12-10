@@ -7,14 +7,18 @@ resumo: A retatrutida é um remédio injetável semanal da Lilly que age em trê
 tags: retatrutida, canetas emagrecedoras, glp-1, obesidade, lilly
 status: Sem registro na Anvisa e em nenhum outro país; produto vendido como retatrutida é irregular
 date: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 faq: A retatrutida já é aprovada no Brasil? | Não. Até a data desta atualização, a retatrutida não tem registro na Anvisa nem em nenhum outro país. Qualquer produto vendido hoje como retatrutida no Brasil é irregular.
 faq: Quanto peso a retatrutida fez perder nos estudos? | No estudo de fase 2, a maior dose levou a uma perda média de cerca de 24% do peso em 48 semanas. Nos estudos de fase 3 TRIUMPH-2 e TRIUMPH-3, a perda chegou a cerca de 21% a 23% em 80 semanas, em pessoas com diabetes ou doença cardiovascular.
 faq: Qual a diferença entre retatrutida e tirzepatida? | A tirzepatida age em dois receptores (GLP-1 e GIP). A retatrutida age em três: GLP-1, GIP e glucagon. O glucagon é o que pode aumentar o gasto de energia e reduzir a gordura do fígado.
+faq: Qual é o próximo passo da retatrutida até a aprovação? | A Lilly está concluindo o pacote de dados de fabricação e controle de qualidade (CMC) e planeja protocolar o pedido de licença (BLA) na FDA no primeiro trimestre de 2027. Depois disso a agência decide se aceita o pedido para análise e, só então, avalia. Não há data oficial de decisão.
 faq: Quando a retatrutida deve chegar às farmácias? | A Lilly informou que planeja pedir aprovação à FDA, nos Estados Unidos, no primeiro trimestre de 2027. A chegada ao Brasil depende de pedido e análise da Anvisa, o que costuma levar mais tempo.
 source: Jastreboff AM et al. Triple-Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial. N Engl J Med. 2023;389:514-526. | https://www.nejm.org/doi/full/10.1056/NEJMoa2301972
 source: Eli Lilly and Company. Lilly's triple agonist retatrutide successful in two additional Phase 3 trials (TRIUMPH-2 e TRIUMPH-3). Comunicado de 23 jul. 2026. | https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-successful-two-additional
 source: Sanyal AJ et al. Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial. Nat Med. 2024.
+source: Eli Lilly and Company. Retatrutide delivered weight loss of up to 28.7% in TRIUMPH-4 (osteoartrite de joelho). Comunicado de 11 dez. 2025. | https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-weight-loss-average
+source: CNN Brasil. Retatrutida não está aprovada para uso em nenhum país, alerta Anvisa. 24 jul. 2026. | https://www.cnnbrasil.com.br/saude/retatrutida-nao-esta-aprovada-para-uso-em-nenhum-pais-alerta-anvisa/
+source: O Povo. Anvisa proíbe tirzepatida e retatrutida sem registro. 26 nov. 2026. | https://www.opovo.com.br/noticias/saude/2026/11/26/anvisa-proibe-tirzepatida-e-retatrutida-sem-registro.html
 source: ClinicalTrials.gov. TRIUMPH-2 (NCT05929079) e TRIUMPH-3 (NCT05882045). | https://clinicaltrials.gov/study/NCT05929079
 video: J_6tK24O8m4 | RETATRUTIDA: A Super Caneta Emagrecedora! | 2026-06-23
 ---
@@ -65,11 +69,29 @@ Pessoas com diabetes costumam perder menos peso com qualquer tratamento, então 
 
 Em um subestudo de fase 2a publicado na *Nature Medicine* em 2024, a retatrutida reduziu de forma expressiva a gordura no fígado em pessoas com esteatose (MASLD). Esse é um dos pontos em que o receptor de glucagon faz diferença.
 
+## Linha do tempo: do primeiro estudo ao pedido de aprovação
+
+A retatrutida vem de um caminho de quatro anos, e o próximo marco já tem data prevista:
+
+| Data | Marco | Resultado |
+|---|---|---|
+| 2022 | Primeira prova de conceito em humanos (*Cell Metabolism*) | Mostrou a segurança inicial e a ação nos três receptores |
+| Jun. 2023 | Fase 2 de obesidade (*NEJM*) | Cerca de 24% de perda de peso em 48 semanas com a maior dose |
+| 11 dez. 2025 | TRIUMPH-4 (445 adultos com obesidade e artrose de joelho, sem diabetes) | Até 28,7% de perda de peso em 68 semanas (cenário de eficácia) e queda da dor no joelho; 18,2% interromperam com 12 mg por efeitos adversos, contra 4,0% no placebo |
+| 21 mai. 2026 | TRIUMPH-1 | 25,0% com 12 mg em 80 semanas |
+| 23 jul. 2026 | TRIUMPH-2 e TRIUMPH-3 | Perdas de até 20,8% (diabetes) e 22,6% (doença cardiovascular) |
+| 7 dez. 2026 | TRIUMPH-5, comparação direta com a tirzepatida | Veja [retatrutida ou tirzepatida](/biblioteca/retatrutida-vs-tirzepatida/) |
+| 1º tri. 2027 | Pedido de licença (BLA) à FDA, previsto pela Lilly | Ainda não protocolado |
+
+O que falta para chegar às farmácias é a parte menos visível: a Lilly informou que está concluindo o pacote de química, fabricação e controles (CMC), que mostra à agência o que será fabricado e com que consistência. Depois do protocolo, a FDA decide se o pedido pode ser analisado e então revisa os dados. A empresa não divulgou data de decisão, e uma data de protocolo não permite calcular um mês de aprovação. O calendário do Brasil é separado: cada país analisa o seu pedido.
+
 ## Riscos e efeitos colaterais da retatrutida
 
 O perfil é parecido com o das outras canetas, com alguns pontos de atenção:
 
 - **Gastrointestinais:** náusea, diarreia, prisão de ventre, vômitos e perda de apetite são os mais comuns, principalmente no começo e nos aumentos de dose. No TRIUMPH-3, a diarreia apareceu em 24% a 30% de quem usou retatrutida.
+- **Disestesia:** sensação anormal e desagradável na pele (formigamento, ardência, dor ao toque). No TRIUMPH-4 ocorreu em 20,9% com 12 mg, contra 0,7% no placebo; segundo a Lilly, em geral leve e raramente levou a parar o tratamento.
+- **Interrupções:** nos estudos de fase 3, de 3,8% a 18,2% dos participantes pararam por efeitos adversos, conforme a dose e a população. No TRIUMPH-4 a taxa subiu com o IMC mais alto.
 - **Frequência cardíaca:** nos estudos houve aumento da frequência cardíaca em repouso, efeito já conhecido da classe e que precisa ser acompanhado.
 - **Perda de massa magra:** perder peso rápido também tira músculo. Sem proteína suficiente e [treino de força](/biblioteca/treino-de-forca-e-longevidade/), parte do peso perdido é músculo.
 - **Eventos cardiovasculares:** os estudos não foram desenhados para provar redução de infarto ou AVC. No TRIUMPH-3 os números de eventos foram parecidos entre retatrutida e placebo, sem conclusão definitiva.
@@ -79,7 +101,7 @@ O perfil é parecido com o das outras canetas, com alguns pontos de atenção:
 
 Até a data desta atualização, **a retatrutida não está aprovada em nenhum país**. A Lilly informou que pretende pedir a aprovação à FDA no primeiro trimestre de 2027.
 
-No Brasil ela **não tem registro na Anvisa**. Isso significa que qualquer frasco ou caneta vendido como "retatrutida" em sites, redes sociais ou "farmácias de pesquisa" é produto irregular, sem garantia do que tem dentro, da quantidade, da esterilidade ou da conservação. O risco não é só de não funcionar: é de injetar algo contaminado ou diferente do rótulo.
+No Brasil ela **não tem registro na Anvisa**. Em julho de 2026 a agência reforçou que a Lilly não pediu registro nem no Brasil nem em qualquer outra agência internacional, e em 26 de novembro determinou a apreensão de mais um produto vendido como retatrutida sem registro. Isso significa que qualquer frasco ou caneta vendido como "retatrutida" em sites, redes sociais ou "farmácias de pesquisa" é produto irregular, sem garantia do que tem dentro, da quantidade, da esterilidade ou da conservação. O risco não é só de não funcionar: é de injetar algo contaminado ou diferente do rótulo.
 
 Quem precisa de tratamento hoje tem opções aprovadas, como a [tirzepatida](/biblioteca/tirzepatida/) e a semaglutida, sempre com prescrição médica.
 
