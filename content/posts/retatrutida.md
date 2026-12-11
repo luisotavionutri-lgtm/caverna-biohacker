@@ -7,13 +7,16 @@ resumo: A retatrutida é um remédio injetável semanal da Lilly que age em trê
 tags: retatrutida, canetas emagrecedoras, glp-1, obesidade, lilly
 status: Sem registro na Anvisa e em nenhum outro país; produto vendido como retatrutida é irregular
 date: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-11
 faq: A retatrutida já é aprovada no Brasil? | Não. Até a data desta atualização, a retatrutida não tem registro na Anvisa nem em nenhum outro país. Qualquer produto vendido hoje como retatrutida no Brasil é irregular.
 faq: Quanto peso a retatrutida fez perder nos estudos? | No estudo de fase 2, a maior dose levou a uma perda média de cerca de 24% do peso em 48 semanas. Nos estudos de fase 3 TRIUMPH-2 e TRIUMPH-3, a perda chegou a cerca de 21% a 23% em 80 semanas, em pessoas com diabetes ou doença cardiovascular.
 faq: Qual a diferença entre retatrutida e tirzepatida? | A tirzepatida age em dois receptores (GLP-1 e GIP). A retatrutida age em três: GLP-1, GIP e glucagon. O glucagon é o que pode aumentar o gasto de energia e reduzir a gordura do fígado.
 faq: Qual é o próximo passo da retatrutida até a aprovação? | A Lilly está concluindo o pacote de dados de fabricação e controle de qualidade (CMC) e planeja protocolar o pedido de licença (BLA) na FDA no primeiro trimestre de 2027. Depois disso a agência decide se aceita o pedido para análise e, só então, avalia. Não há data oficial de decisão.
 faq: Quando a retatrutida deve chegar às farmácias? | A Lilly informou que planeja pedir aprovação à FDA, nos Estados Unidos, no primeiro trimestre de 2027. A chegada ao Brasil depende de pedido e análise da Anvisa, o que costuma levar mais tempo.
+faq: O que os estudos mostram sobre doses baixas de retatrutida? | Só há dados de ensaios clínicos, não de uso por conta própria. Com 1 mg semanal em adultos com obesidade, a perda média foi de 7,2% em 24 semanas e 8,7% em 48, contra 1,6% e 2,1% no placebo. Com 0,5 mg em diabetes tipo 2, a perda foi de 3,19% em 36 semanas, contra 3,00% no placebo. Nenhum desses estudos define uma dose segura ou eficaz para uso fora de pesquisa, e a substância não tem registro na Anvisa.
 source: Jastreboff AM et al. Triple-Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial. N Engl J Med. 2023;389:514-526. | https://www.nejm.org/doi/full/10.1056/NEJMoa2301972
+source: Rosenstock J et al. Retatrutide, a GIP, GLP-1 and glucagon receptor agonist, for people with type 2 diabetes: a randomised, double-blind, placebo and active-controlled, parallel-group, phase 2 trial conducted in the USA. Lancet. 2023;402(10401):529-544. | https://doi.org/10.1016/S0140-6736(23)01053-X
+source: Coskun T et al. LY3437943, a novel triple glucagon, GIP, and GLP-1 receptor agonist for glycemic control and weight loss: From discovery to clinical proof of concept. Cell Metab. 2022;34(9):1234-1247. | https://doi.org/10.1016/j.cmet.2022.07.013
 source: Eli Lilly and Company. Lilly's triple agonist retatrutide successful in two additional Phase 3 trials (TRIUMPH-2 e TRIUMPH-3). Comunicado de 23 jul. 2026. | https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-successful-two-additional
 source: Sanyal AJ et al. Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial. Nat Med. 2024.
 source: Eli Lilly and Company. Retatrutide delivered weight loss of up to 28.7% in TRIUMPH-4 (osteoartrite de joelho). Comunicado de 11 dez. 2025. | https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-weight-loss-average
@@ -68,6 +71,23 @@ Pessoas com diabetes costumam perder menos peso com qualquer tratamento, então 
 ### Fígado
 
 Em um subestudo de fase 2a publicado na *Nature Medicine* em 2024, a retatrutida reduziu de forma expressiva a gordura no fígado em pessoas com esteatose (MASLD). Esse é um dos pontos em que o receptor de glucagon faz diferença.
+
+## O que os estudos mostram sobre doses menores
+
+Os estudos de fase 2 incluíram braços de dose baixa, e os resultados são dados de pesquisa, não orientação de uso. Eles mostram uma relação dose-resposta clara, mas não definem uma dose mínima eficaz ou segura para uso fora de ensaio.
+
+| Estudo | Braço de dose baixa | Resultado de peso | Placebo |
+|---|---|---|---|
+| Obesidade sem diabetes (fase 2, 338 adultos) | 1 mg semanal | -7,2% em 24 semanas; -8,7% em 48 semanas | -1,6% e -2,1% |
+| Diabetes tipo 2 (fase 2, 281 adultos) | 0,5 mg semanal | -3,19% em 36 semanas | -3,00% |
+
+Três pontos importantes:
+
+- **A resposta cresce com a dose.** No estudo de obesidade, as perdas em 48 semanas foram de 17,1%, 22,8% e 24,2% nos grupos de doses maiores, bem acima dos 8,7% do braço de 1 mg.
+- **No diabetes, o braço de 0,5 mg ficou praticamente igual ao placebo.** A diferença de peso foi de 0,19 ponto percentual, e a queda da hemoglobina glicada (0,43%) não superou a do placebo de forma significativa.
+- **Dose menor não significa risco zero.** No estudo de obesidade, os efeitos gastrointestinais foram dose-relacionados e diminuíram quando a dose inicial era mais baixa, e a frequência cardíaca subiu de forma dose-dependente, com pico na semana 24. Nenhum estudo avaliou o uso prolongado de doses muito pequenas.
+
+Em estudo anterior (fase 1, publicado em 2022), uma única aplicação já reduziu o peso por até 43 dias, e o perfil farmacocinético sustentou o uso semanal. Isso explica o desenho dos ensaios, mas não valida nenhum uso fora deles.
 
 ## Linha do tempo: do primeiro estudo ao pedido de aprovação
 
