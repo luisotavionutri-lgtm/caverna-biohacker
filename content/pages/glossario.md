@@ -8,6 +8,10 @@ Substância que se liga a um receptor e o ativa, imitando o efeito de um hormôn
 
 Substância que se liga a um receptor e o bloqueia, impedindo que o sinal natural aja.
 
+## Aromatase
+
+Enzima que converte testosterona em estradiol. Está na gordura corporal, nos ossos, no cérebro e nos testículos.
+
 ## AMPK
 
 Sensor de energia das células. É ativada quando falta energia, por exemplo no exercício, e estimula a queima de gordura e glicose.
