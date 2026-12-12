@@ -1,13 +1,13 @@
 ---
 title: Retatrutida: o que é, como age, estudos de fase 3 e riscos
 slug: retatrutida
-description: Retatrutida, o agonista triplo GLP-1, GIP e glucagon da Lilly: como age, o que os estudos de fase 3 mostraram, riscos e status no Brasil.
+description: Retatrutida, o agonista triplo de GLP-1, GIP e glucagon da Lilly: como age, o que os estudos de fase 3 mostraram, os riscos e o status no Brasil.
 category: peptideos
 resumo: A retatrutida é um remédio injetável semanal da Lilly que age em três hormônios (GLP-1, GIP e glucagon) e levou a perdas médias de até 25% a 28% do peso em 80 semanas no estudo de fase 3 TRIUMPH-1. Ela ainda é experimental: não tem registro na Anvisa nem em nenhum outro país, e qualquer produto vendido hoje com esse nome é irregular.
 tags: retatrutida, canetas emagrecedoras, glp-1, obesidade, lilly
 status: Sem registro na Anvisa e em nenhum outro país; produto vendido como retatrutida é irregular
 date: 2026-12-07
-updated: 2026-12-11
+updated: 2026-12-12
 faq: A retatrutida já é aprovada no Brasil? | Não. Até a data desta atualização, a retatrutida não tem registro na Anvisa nem em nenhum outro país. Qualquer produto vendido hoje como retatrutida no Brasil é irregular.
 faq: Quanto peso a retatrutida fez perder nos estudos? | No estudo de fase 2, a maior dose levou a uma perda média de cerca de 24% do peso em 48 semanas. Nos estudos de fase 3 TRIUMPH-2 e TRIUMPH-3, a perda chegou a cerca de 21% a 23% em 80 semanas, em pessoas com diabetes ou doença cardiovascular.
 faq: Qual a diferença entre retatrutida e tirzepatida? | A tirzepatida age em dois receptores (GLP-1 e GIP). A retatrutida age em três: GLP-1, GIP e glucagon. O glucagon é o que pode aumentar o gasto de energia e reduzir a gordura do fígado.

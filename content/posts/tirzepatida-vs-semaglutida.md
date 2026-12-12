@@ -1,12 +1,12 @@
 ---
-title: Tirzepatida ou semaglutida: qual emagrece mais? Comparação completa
+title: Tirzepatida ou semaglutida: qual emagrece mais?
 slug: tirzepatida-vs-semaglutida
 description: Tirzepatida ou semaglutida? Compare Mounjaro e Wegovy/Ozempic: mecanismo, perda de peso no estudo direto SURMOUNT-5, efeitos colaterais e status no Brasil.
 category: farmacos
 resumo: A tirzepatida emagrece mais: no estudo frente a frente SURMOUNT-5, a perda média foi de 20,2% contra 13,7% da semaglutida em 72 semanas. A semaglutida, por outro lado, tem benefício cardiovascular comprovado (estudo SELECT) e ficou mais barata no Brasil após a queda da patente em 2026. A escolha depende do caso e é do médico.
 tags: canetas emagrecedoras, glp-1, tirzepatida, semaglutida, comparação, obesidade
 date: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-12
 faq: Qual emagrece mais, tirzepatida ou semaglutida? | No único estudo que comparou as duas diretamente, o SURMOUNT-5, a tirzepatida levou a uma perda média de 20,2% do peso em 72 semanas, contra 13,7% com a semaglutida, nas doses máximas toleradas.
 faq: Mounjaro e Ozempic são a mesma coisa? | Não. O Mounjaro tem tirzepatida, que age nos receptores GLP-1 e GIP. O Ozempic e o Wegovy têm semaglutida, que age só no receptor GLP-1.
 faq: Qual tem mais efeitos colaterais? | Os dois causam principalmente náusea, diarreia, vômitos e prisão de ventre, mais no começo e nos aumentos de dose. No SURMOUNT-5 o perfil foi parecido entre os grupos, com a maioria dos efeitos leves a moderados.
@@ -35,7 +35,7 @@ video: fl5XBGU-Dmk | Bimagrumabe: derrete gordura e constrói músculos (com tir
 
 A **semaglutida** imita o GLP-1, hormônio que o intestino libera depois de comer. Ela reduz o apetite no cérebro, deixa o esvaziamento do estômago mais lento e melhora o controle da glicose.
 
-A **tirzepatida** faz o mesmo e ainda ativa o receptor de **GIP**, outro hormônio intestinal. Os dois sinais juntos potencializam a redução do apetite e o efeito sobre a glicose. Por isso ela é chamada de agonista duplo. Veja o mecanismo das três gerações no [guia de canetas emagrecedoras](/guia/canetas-emagrecedoras/).
+A **tirzepatida** faz o mesmo e ainda ativa o receptor de **GIP**, outro hormônio intestinal. Os dois sinais juntos potencializam a redução do apetite e o efeito sobre a glicose. Por isso ela é chamada de agonista duplo. Veja os detalhes no verbete da [tirzepatida](/biblioteca/tirzepatida/) e o mecanismo das três gerações no [guia de canetas emagrecedoras](/guia/canetas-emagrecedoras/).
 
 ## O que a ciência mostra: o estudo frente a frente
 

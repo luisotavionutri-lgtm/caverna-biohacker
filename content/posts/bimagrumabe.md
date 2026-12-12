@@ -1,7 +1,7 @@
 ---
-title: Bimagrumabe: o que mostram os estudos sobre gordura e músculo
+title: Bimagrumabe: o que os estudos mostram
 slug: bimagrumabe
-description: Bimagrumabe com semaglutida: o que mostrou o estudo BELIEVE sobre perda de gordura e massa magra, os efeitos colaterais e por que ainda não tem registro na Anvisa.
+description: Bimagrumabe com semaglutida: o que o estudo BELIEVE mostrou sobre perda de gordura e massa magra, os efeitos colaterais e o status na Anvisa.
 category: farmacos
 resumo: O bimagrumabe é um anticorpo experimental que bloqueia os receptores de activina tipo II. No estudo de fase 2 BELIEVE (507 adultos, 48 semanas), a associação com semaglutida levou a perda média de 17,8 kg, contra 14,2 kg da semaglutida sozinha e 3,3 kg do placebo (Heymsfield et al., Nature Medicine, 2026). Não tem registro na Anvisa nem aprovação em nenhum país, e os dados de função muscular ainda são fracos.
 tags: bimagrumabe, canetas emagrecedoras, glp-1, semaglutida, massa magra, obesidade

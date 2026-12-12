@@ -1,13 +1,13 @@
 ---
 title: Cafeína e L-teanina: o que a ciência diz sobre foco
 slug: cafeina-e-l-teanina
-description: Cafeína e L-teanina juntas melhoram foco e atenção? Mecanismo, estudos com placebo, metanálise, riscos e status no Brasil da dupla do chá.
+description: Cafeína e L-teanina juntas melhoram o foco e a atenção? Mecanismo, estudos com placebo, metanálise, riscos e o status no Brasil da dupla do chá.
 category: nootropicos
 resumo: Cafeína e L-teanina são as duas substâncias ativas do chá, e juntas melhoram atenção e alerta por algumas horas, segundo uma metanálise de 11 estudos controlados com placebo (Camfield et al., Nutrition Reviews, 2014). O efeito é moderado e a maior parte dele vem da cafeína. No Brasil, a L-teanina é ingrediente autorizado em suplementos alimentares para adultos desde a IN 318/2024 da Anvisa.
 tags: nootrópicos, cafeína, l-teanina, foco, atenção, chá verde
 status: L-teanina autorizada em suplemento alimentar para maiores de 19 anos (IN 318/2024); cafeína presente em alimentos e bebidas
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-12
 video: wtT5j8XROV4 | Masterclass Nootrópicos: a fronteira da performance cognitiva (parte 1) | 2026-08-27
 faq: Cafeína com L-teanina funciona mesmo? | Funciona de forma modesta. Uma metanálise de 11 estudos controlados com placebo encontrou efeito moderado da combinação sobre o alerta percebido e a precisão na troca de tarefas nas duas primeiras horas. Não é um salto de inteligência: é atenção um pouco mais estável durante tarefas exigentes.
 faq: A L-teanina sozinha melhora o foco? | Os dados são fracos. Nos estudos que testaram a L-teanina isolada, o efeito sobre o desempenho foi pequeno ou ausente, e em um deles ela até piorou uma tarefa de cálculo. O que aparece com mais consistência é um aumento das ondas alfa no eletroencefalograma, associado a um estado relaxado e acordado.

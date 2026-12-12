@@ -1,5 +1,5 @@
 ---
-title: AOD-9604 e HGH Frag 176-191: o que os estudos realmente mostram
+title: AOD-9604 e HGH Frag 176-191: o que se sabe
 slug: aod-9604-hgh-frag
 description: AOD-9604 e HGH Frag 176-191, os fragmentos do GH vendidos como queimadores de gordura: mecanismo, estudos em animais, fracasso em humanos e status no Brasil.
 category: peptideos
@@ -7,7 +7,7 @@ resumo: O AOD-9604 e o HGH Frag 176-191 são fragmentos da ponta final do hormô
 tags: peptídeos, aod-9604, hgh frag 176-191, gordura corporal, lipólise, hormônio do crescimento
 status: Sem registro na Anvisa; peptídeo injetável sem registro é ilegal para qualquer uso, inclusive estético
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-12
 faq: AOD-9604 emagrece? | Em roedores, sim: reduziu o ganho de peso, aumentou a lipólise e a oxidação de gordura. Em humanos, não se confirmou. O programa clínico teve seis estudos, e no maior deles, com cerca de 500 adultos com obesidade usando a versão oral junto com dieta e exercício, a perda de peso vista nos estudos iniciais desapareceu. O desenvolvimento como medicamento antiobesidade foi abandonado.
 faq: AOD-9604 e HGH Frag 176-191 são a mesma coisa? | Não. O HGH Frag 176-191 é o pedaço final da molécula do GH. O AOD-9604 é um análogo descrito como Tyr-hGH(177-191): os 15 aminoácidos finais mais uma tirosina acrescentada na ponta. Rótulos comerciais tratam tudo como sinônimo, mas as moléculas estudadas na literatura não são idênticas.
 faq: O AOD-9604 queima gordura localizada? | Não existe estudo mostrando perda de gordura no local da aplicação. Depósitos de gordura diferentes têm proporções diferentes de receptores adrenérgicos, o que explica por que algumas regiões respondem menos, mas aplicar o peptídeo na barriga não cria efeito local comprovado.
