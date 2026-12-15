@@ -160,6 +160,10 @@ Fase do sono não REM também chamada de sono de ondas lentas (estágio N3), em 
 
 Aplicação no tecido gorduroso logo abaixo da pele, como a das canetas de insulina e de GLP-1.
 
+## TSH (hormônio estimulante da tireoide)
+
+Hormônio da hipófise que manda a tireoide trabalhar. Quando a tireoide rende pouco, o TSH sobe para compensar. Por isso é o primeiro exame pedido para avaliar a função da tireoide.
+
 ## Testosterona livre
 
 Parte da testosterona que não está presa a proteínas do sangue e, por isso, está disponível para agir nos tecidos.
