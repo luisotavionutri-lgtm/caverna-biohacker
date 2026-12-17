@@ -32,6 +32,10 @@ Fator neurotrófico derivado do cérebro: proteína que ajuda neurônios a sobre
 
 Fração de uma substância que realmente chega ao sangue depois de tomada. Um comprimido pode ter biodisponibilidade baixa porque parte é destruída no estômago ou no fígado.
 
+## Cortisol
+
+Hormônio esteroide das glândulas suprarrenais que regula glicose, pressão e a resposta ao estresse. Sobe de manhã e cai ao longo do dia. Veja o verbete [cortisol](/biblioteca/cortisol/).
+
 ## Déficit calórico
 
 Comer menos calorias do que o corpo gasta. É a condição para perder gordura. Veja a [calculadora de gasto calórico](/ferramentas/calculadora-de-gasto-calorico/).
