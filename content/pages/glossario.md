@@ -8,6 +8,10 @@ Substância que se liga a um receptor e o ativa, imitando o efeito de um hormôn
 
 Substância que se liga a um receptor e o bloqueia, impedindo que o sinal natural aja.
 
+## Apoptose
+
+Morte celular programada: a célula se desmonta de forma ordenada, sem inflamação. É diferente da necrose, que é a morte por lesão. Alguns tratamentos experimentais de gordura localizada, como o CBL-514, buscam induzir apoptose dos adipócitos.
+
 ## Aromatase
 
 Enzima que converte testosterona em estradiol. Está na gordura corporal, nos ossos, no cérebro e nos testículos.
