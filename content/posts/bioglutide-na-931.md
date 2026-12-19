@@ -1,13 +1,13 @@
 ---
 title: Bioglutide (NA-931): o que se sabe e o que não
 slug: bioglutide-na-931
-description: Bioglutide (NA-931) é um peptídeo oral experimental contra a obesidade. Veja o que o estudo de fase 2 divulgado mostra, os limites dos dados e o status no Brasil.
+description: Bioglutide (NA-931) é um peptídeo oral experimental contra a obesidade. Veja o que o estudo de fase 2 mostra, os limites dos dados e o status no Brasil.
 category: peptideos
 resumo: O Bioglutide (NA-931) é um composto oral experimental da Biomed Industries, apresentado como agonista de GLP-1, GIP, glucagon e IGF-1. Em fase 2 (ensaio NCT06564753, cerca de 125 adultos, 13 semanas), a empresa divulgou perda média máxima de 13,8% a 14,8% do peso, mas sem artigo revisado por pares e sem dados claros de músculo. Não tem registro na Anvisa nem aprovação em nenhum país.
 tags: bioglutide, na-931, peptídeos, canetas emagrecedoras, glp-1, obesidade, massa magra
 status: Experimental; sem registro na Anvisa (não localizado em busca em 15/12/2026) e sem aprovação em nenhum país
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 video: i1_udYy0W14 | Como não perder músculos usando as canetinhas (tirzepatida e retatrutida) | 2026-11-17
 faq: O que é o Bioglutide (NA-931)? | É um composto oral experimental da Biomed Industries, em desenvolvimento para obesidade. A empresa o descreve como agonista quádruplo de GLP-1, GIP, glucagon e IGF-1. Essa descrição vem da própria desenvolvedora e dos registros do ensaio; não encontrei caracterização independente publicada.
 faq: O Bioglutide emagrece quanto? | Em um estudo de fase 2 de 13 semanas, a empresa divulgou perda média máxima de 13,8% a 14,8% do peso na maior dose, contra cerca de 1,6% no placebo, conforme a fonte. Os números divergem entre comunicados e não há artigo revisado por pares. São resultados preliminares de curto prazo, sem comparação direta com outras canetas.
@@ -82,7 +82,7 @@ Qualquer medicamento para obesidade exige avaliação e acompanhamento de médic
 
 O Bioglutide **não tem registro na Anvisa**. Não localizei o composto em busca feita em 15/12/2026, e ele também não é aprovado pela FDA ou por outra agência. No ClinicalTrials.gov, os ensaios aparecem com locais na Austrália, Nova Zelândia e Estados Unidos, nenhum no Brasil.
 
-Para o contexto regulatório do que existe de fato, veja o [guia de canetas emagrecedoras](/biblioteca/canetas-emagrecedoras/). A situação das aprovadas muda com frequência, então confira sempre a data deste verbete.
+Para o contexto regulatório do que existe de fato, veja o [guia de canetas emagrecedoras](/guia/canetas-emagrecedoras/). A situação das aprovadas muda com frequência, então confira sempre a data deste verbete.
 
 ## Veredito da Caverna
 

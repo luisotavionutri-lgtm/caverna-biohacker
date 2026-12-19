@@ -7,7 +7,7 @@ resumo: A retatrutida é um remédio injetável semanal da Lilly que age em trê
 tags: retatrutida, canetas emagrecedoras, glp-1, obesidade, lilly
 status: Sem registro na Anvisa e em nenhum outro país; produto vendido como retatrutida é irregular
 date: 2026-12-07
-updated: 2026-12-16
+updated: 2026-12-19
 faq: A retatrutida já é aprovada no Brasil? | Não. Até a data desta atualização, a retatrutida não tem registro na Anvisa nem em nenhum outro país. Qualquer produto vendido hoje como retatrutida no Brasil é irregular.
 faq: Quanto peso a retatrutida fez perder nos estudos? | No estudo de fase 2, a maior dose levou a uma perda média de cerca de 24% do peso em 48 semanas. Nos estudos de fase 3 TRIUMPH-2 e TRIUMPH-3, a perda chegou a cerca de 21% a 23% em 80 semanas, em pessoas com diabetes ou doença cardiovascular.
 faq: Quantas pessoas perderam 30% do peso ou mais no TRIUMPH-1? | Segundo os dados divulgados pela Lilly e relatados pela imprensa especializada, 45,3% dos participantes que usaram 12 mg chegaram a perder pelo menos 30% do peso em 80 semanas, e 65,3% terminaram com IMC abaixo de 30. São resultados de quem seguiu o tratamento, não uma garantia individual.
@@ -117,7 +117,7 @@ O perfil é parecido com o das outras canetas, com alguns pontos de atenção:
 - **TRIUMPH-1, efeitos adversos:** náusea em 28,6% a 42,4% (placebo 14,8%), diarreia em 25,2% a 32,0% (13,5%), vômitos em 10,6% a 25,3% (4,8%), disestesia em 5,1% a 12,5% (0,9%) e infecção urinária em cerca de 8% (5,3%). Pararam por efeito adverso 4,1%, 6,9% e 11,3% com 4, 9 e 12 mg, contra 4,9% no placebo.
 - **Interrupções:** nos estudos de fase 3, de 3,8% a 18,2% dos participantes pararam por efeitos adversos, conforme a dose e a população. No TRIUMPH-4 a taxa subiu com o IMC mais alto.
 - **Frequência cardíaca:** nos estudos houve aumento da frequência cardíaca em repouso, efeito já conhecido da classe e que precisa ser acompanhado.
-- **Perda de massa magra:** perder peso rápido também tira músculo. Sem proteína suficiente e [treino de força](/biblioteca/treino-de-forca-e-longevidade/), parte do peso perdido é músculo.
+- **Perda de massa magra:** perder peso rápido também tira músculo. Sem proteína suficiente e treino de força, parte do peso perdido é músculo.
 - **Eventos cardiovasculares:** os estudos não foram desenhados para provar redução de infarto ou AVC. No TRIUMPH-3 os números de eventos foram parecidos entre retatrutida e placebo, sem conclusão definitiva.
 - **Contraindicações da classe:** histórico de pancreatite, histórico pessoal ou familiar de câncer medular de tireoide, gravidez e amamentação são pontos que o médico avalia em qualquer agonista de GLP-1.
 

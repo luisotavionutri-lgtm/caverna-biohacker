@@ -7,7 +7,7 @@ resumo: O alfa-GPC (colina alfoscerato, glicerilfosforilcolina) é uma fonte de 
 tags: nootrópicos, alfa-gpc, colina, alfoscerato, memória, cognição, AVC
 status: Não confirmei registro de medicamento com colina alfoscerato na Anvisa; enquadramento dos produtos vendidos não confirmado
 date: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 faq: Alfa-GPC melhora a memória? | Em pacientes com doença cerebral e queixa cognitiva, a metanálise de 2023 (8 estudos, 861 pessoas) viu melhora em testes como o MMSE, mas com heterogeneidade muito alta. Em 100 pessoas com comprometimento cognitivo leve, um ensaio de 12 semanas viu queda de 2,34 pontos no ADAS-cog, melhor que o placebo. Em quem é saudável, este verbete não encontrou base suficiente para prometer ganho.
 faq: Alfa-GPC aumenta o risco de AVC? | Um estudo coreano com 12.008.977 pessoas com 50 anos ou mais associou o uso a mais AVC (razão de risco ajustada 1,43; IC 95%: 1,41 a 1,46). É um estudo observacional: quem usava era mais velho (68,3 contra 61,6 anos) e pode ter risco de base maior. Outro estudo coreano, com pessoas com comprometimento cognitivo leve, viu menos AVC entre usuários que não evoluíram para demência. A pergunta continua em aberto.
 faq: Alfa-GPC e citicolina são a mesma coisa? | Não. São duas fontes de colina, com moléculas e estudos diferentes. Não encontrei ensaio direto comparando as duas, então não dá para dizer qual é melhor.
@@ -22,7 +22,7 @@ source: Agência Europeia de Medicamentos (EMA). Choline alfoscerate: list of na
 
 **Alfa-GPC** (colina alfoscerato ou glicerilfosforilcolina) é uma fonte de colina vendida como remédio em alguns países e como suplemento em outros. A pergunta mais comum é se ele melhora memória e foco. A resposta curta: há sinal em pacientes com doença cerebral, mas os estudos são pequenos e desiguais, e um grande estudo de saúde pública acendeu um alerta sobre AVC.
 
-Este verbete é irmão do da [citicolina](/biblioteca/citicolina/) e complementa o [guia de nootrópicos](/biblioteca/nootropicos/), junto com [piracetam](/biblioteca/piracetam/) e [creatina no cérebro](/biblioteca/creatina-no-cerebro/).
+Este verbete é irmão do da [citicolina](/biblioteca/citicolina/) e complementa o [guia de nootrópicos](/guia/nootropicos/), junto com [piracetam](/biblioteca/piracetam/) e [creatina no cérebro](/biblioteca/creatina-no-cerebro/).
 
 ## O que é o alfa-GPC
 

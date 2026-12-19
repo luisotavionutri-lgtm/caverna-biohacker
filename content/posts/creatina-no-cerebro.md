@@ -7,7 +7,7 @@ resumo: A creatina pode melhorar levemente a memória de adultos saudáveis, e o
 tags: nootrópicos, creatina, memória, cognição, privação de sono, suplementos
 status: Creatina é suplemento alimentar notificado à Anvisa (RDC 843/2024 e IN 281/2024); sem alegação de saúde cognitiva aprovada
 date: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-19
 video: wtT5j8XROV4 | Masterclass Nootrópicos: a fronteira da performance cognitiva (parte 1) | 2026-08-27
 faq: Creatina melhora a memória? | Um pouco, e principalmente em idosos. Uma metanálise de 8 ensaios clínicos randomizados encontrou melhora geral de memória (diferença padronizada de 0,29) e um efeito maior em adultos de 66 a 76 anos (0,88). Em jovens de 11 a 31 anos o efeito foi praticamente zero.
 faq: Creatina deixa mais inteligente? | Não há prova disso. Uma revisão sistemática de 6 ensaios com 281 pessoas sugeriu possível melhora de memória de curto prazo e raciocínio, mas outros domínios, como atenção e tempo de reação, tiveram resultados conflitantes. No maior ensaio, o teste de raciocínio (matrizes de Raven) não mudou de forma significativa.
@@ -28,7 +28,7 @@ source: Anvisa. Creatinas: Anvisa divulga resultados de análise em suplementos.
 
 **Creatina no cérebro** é um dos usos mais curiosos de um suplemento que nasceu na academia. O cérebro gasta muita energia, e a creatina ajuda a reciclar o ATP, a "moeda" energética das células. A pergunta é se tomar creatina muda o que você consegue pensar, lembrar e sustentar. A resposta honesta: talvez um pouco, em situações específicas.
 
-Este verbete mostra o mecanismo, o que os ensaios com [placebo](/glossario/#placebo) encontraram e onde o efeito some. É um tema que complementa o [guia de nootrópicos](/biblioteca/nootropicos/) e o verbete sobre [cafeína e L-teanina](/biblioteca/cafeina-e-l-teanina/).
+Este verbete mostra o mecanismo, o que os ensaios com [placebo](/glossario/#placebo) encontraram e onde o efeito some. É um tema que complementa o [guia de nootrópicos](/guia/nootropicos/) e o verbete sobre [cafeína e L-teanina](/biblioteca/cafeina-e-l-teanina/).
 
 ## O que é a creatina
 
@@ -82,4 +82,4 @@ Pontos de atenção:
 
 **Creatina para o cérebro é uma aposta de baixo risco com ganho provavelmente pequeno.** Para um adulto jovem, saudável e que dorme bem, a evidência não sustenta esperar nada notável. Para idosos, vegetarianos e pessoas sob privação de sono, o sinal é mais promissor, mas ainda vem de estudos pequenos que precisam de confirmação.
 
-Se o objetivo é foco, o básico rende mais: dormir, treinar e, se quiser um estimulante, o par [cafeína e L-teanina](/biblioteca/cafeina-e-l-teanina/) tem uma metanálise própria. Se mesmo assim quiser testar creatina, converse antes com um médico, sobretudo se tem problema renal ou usa remédios. Para ver o quadro geral, volte ao [guia de nootrópicos](/biblioteca/nootropicos/).
+Se o objetivo é foco, o básico rende mais: dormir, treinar e, se quiser um estimulante, o par [cafeína e L-teanina](/biblioteca/cafeina-e-l-teanina/) tem uma metanálise própria. Se mesmo assim quiser testar creatina, converse antes com um médico, sobretudo se tem problema renal ou usa remédios. Para ver o quadro geral, volte ao [guia de nootrópicos](/guia/nootropicos/).

@@ -7,7 +7,7 @@ resumo: O piracetam é um medicamento registrado na Anvisa e vendido sob prescri
 tags: nootrópicos, piracetam, racetams, memória, cognição, demência
 status: Registrado na Anvisa como medicamento (MS 1.1213.0015); venda sob prescrição médica
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-19
 video: wtT5j8XROV4 | Masterclass Nootrópicos: a fronteira da performance cognitiva (parte 1) | 2026-08-27
 faq: Piracetam melhora a memória? | Não há prova disso. A revisão Cochrane sobre demência e comprometimento cognitivo achou melhora na impressão global de mudança (razão de chances de 3,55; IC 95%: 2,45 a 5,16), mas nenhuma medida específica de cognição melhorou, e os autores disseram que os dados não sustentam o uso. Em pessoas saudáveis, não existe ensaio robusto que mostre ganho.
 faq: Piracetam é vendido no Brasil? | Sim, como medicamento registrado na Anvisa (por exemplo, o Nootron, registro MS 1.1213.0015), com venda sob prescrição médica, segundo a bula. Isso vale para o medicamento registrado, não para produtos importados ou manipulados sem controle de origem.
@@ -25,7 +25,7 @@ source: Bula do Nootron (piracetam) comprimidos: indicações, contraindicaçõe
 
 **Piracetam** é o primeiro dos chamados [nootrópicos](/glossario/#nootrópico) e o mais antigo da família dos racetams. Muita gente o associa a "pílula da inteligência". Na prática, é um medicamento de receita, estudado sobretudo em idosos e em doenças do cérebro, e a evidência de que melhore memória ou foco é fraca.
 
-Este verbete mostra como o piracetam age, o que as revisões mais sólidas encontraram e quais são os riscos. Ele complementa o [guia de nootrópicos](/biblioteca/nootropicos/), o verbete sobre [creatina no cérebro](/biblioteca/creatina-no-cerebro/) e o de [cafeína e L-teanina](/biblioteca/cafeina-e-l-teanina/).
+Este verbete mostra como o piracetam age, o que as revisões mais sólidas encontraram e quais são os riscos. Ele complementa o [guia de nootrópicos](/guia/nootropicos/), o verbete sobre [creatina no cérebro](/biblioteca/creatina-no-cerebro/) e o de [cafeína e L-teanina](/biblioteca/cafeina-e-l-teanina/).
 
 ## O que é o piracetam
 

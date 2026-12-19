@@ -1,13 +1,13 @@
 ---
 title: Citicolina: funciona para memória e foco? Estudos
 slug: citicolina
-description: Citicolina melhora memória e foco? Veja o que mostram os ensaios em AVC e trauma, a revisão Cochrane em idosos, os dados em saudáveis, riscos e o status no Brasil.
+description: Citicolina melhora memória e foco? Veja o que mostram os ensaios em AVC e trauma, a revisão Cochrane, os dados em saudáveis, riscos e o status no Brasil.
 category: nootropicos
 resumo: A citicolina (CDP-colina) é um precursor de fosfolipídios das membranas das células cerebrais, vendida no Brasil como medicamento sob prescrição. Dois grandes ensaios com placebo, ICTUS (2.298 pessoas com AVC; razão de chances 1,03) e COBRIT (1.213 pessoas com trauma de crânio; razão de chances 0,98), não mostraram benefício. Em idosos com comprometimento cognitivo de origem vascular, a revisão Cochrane de 2005 viu algum ganho em memória e comportamento, mas com estudos curtos e heterogêneos.
 tags: nootrópicos, citicolina, cdp-colina, colina, memória, cognição, AVC
 status: Registrada na Anvisa como medicamento (Somazina, MS 1.0082.0138); venda sob prescrição médica
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-19
 video: wtT5j8XROV4 | Masterclass Nootrópicos: a fronteira da performance cognitiva (parte 1) | 2026-08-27
 faq: Citicolina melhora a memória? | Em idosos com problemas cognitivos de origem vascular, a revisão Cochrane de 2005 (14 estudos) encontrou evidência de benefício em memória e comportamento no curto e médio prazo, sem efeito sobre atenção. Em idosos saudáveis com queixa leve de memória, um ensaio com 100 pessoas ligado ao fabricante do suplemento viu melhora em memória episódica após 12 semanas. Faltam estudos independentes e mais longos.
 faq: A citicolina funciona depois de um AVC ou trauma de crânio? | Não nos grandes ensaios. O ICTUS, com 2.298 pacientes com AVC isquêmico, foi interrompido por futilidade (razão de chances 1,03; IC 95%: 0,86 a 1,25). O COBRIT, com 1.213 pacientes com trauma de crânio, também não mostrou diferença para placebo (razão de chances 0,98; IC 95%: 0,83 a 1,15).
@@ -24,7 +24,7 @@ source: Bula do Somazina (citicolina) comprimidos revestidos: indicações, cont
 
 **Citicolina** (também chamada CDP-colina) é um dos [nootrópicos](/glossario/#nootrópico) mais antigos usados em neurologia. Na prática, é um medicamento de receita estudado em AVC, trauma de crânio e perda de memória em idosos. Em pessoas saudáveis, a evidência é pequena e vem principalmente de estudos ligados ao fabricante.
 
-Este verbete mostra o que a citicolina é, o que os ensaios maiores encontraram e quais são os limites. Ele complementa o [guia de nootrópicos](/biblioteca/nootropicos/) e os verbetes de [piracetam](/biblioteca/piracetam/), [creatina no cérebro](/biblioteca/creatina-no-cerebro/) e [cafeína com L-teanina](/biblioteca/cafeina-e-l-teanina/).
+Este verbete mostra o que a citicolina é, o que os ensaios maiores encontraram e quais são os limites. Ele complementa o [guia de nootrópicos](/guia/nootropicos/) e os verbetes de [piracetam](/biblioteca/piracetam/), [creatina no cérebro](/biblioteca/creatina-no-cerebro/) e [cafeína com L-teanina](/biblioteca/cafeina-e-l-teanina/).
 
 ## O que é a citicolina
 
