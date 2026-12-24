@@ -7,11 +7,12 @@ resumo: O AOD-9604 e o HGH Frag 176-191 são fragmentos da ponta final do hormô
 tags: peptídeos, aod-9604, hgh frag 176-191, gordura corporal, lipólise, hormônio do crescimento
 status: Sem registro na Anvisa; peptídeo injetável sem registro é ilegal para qualquer uso, inclusive estético
 date: 2026-12-08
-updated: 2026-12-12
+updated: 2026-12-24
 faq: AOD-9604 emagrece? | Em roedores, sim: reduziu o ganho de peso, aumentou a lipólise e a oxidação de gordura. Em humanos, não se confirmou. O programa clínico teve seis estudos, e no maior deles, com cerca de 500 adultos com obesidade usando a versão oral junto com dieta e exercício, a perda de peso vista nos estudos iniciais desapareceu. O desenvolvimento como medicamento antiobesidade foi abandonado.
 faq: AOD-9604 e HGH Frag 176-191 são a mesma coisa? | Não. O HGH Frag 176-191 é o pedaço final da molécula do GH. O AOD-9604 é um análogo descrito como Tyr-hGH(177-191): os 15 aminoácidos finais mais uma tirosina acrescentada na ponta. Rótulos comerciais tratam tudo como sinônimo, mas as moléculas estudadas na literatura não são idênticas.
 faq: O AOD-9604 queima gordura localizada? | Não existe estudo mostrando perda de gordura no local da aplicação. Depósitos de gordura diferentes têm proporções diferentes de receptores adrenérgicos, o que explica por que algumas regiões respondem menos, mas aplicar o peptídeo na barriga não cria efeito local comprovado.
 faq: O AOD-9604 aumenta o IGF-1 como o GH? | Nos estudos com animais, não. Em camundongos obesos o AOD-9604 reduziu o ganho de peso sem causar hiperglicemia e sem competir pelo receptor clássico do GH, o que indica que ele não age como um "mini-GH". Isso não dispensa acompanhamento médico nem torna o uso seguro.
+faq: O HGH Frag 176-191 sobe a glicose? | Em ratos normais, sim, de forma breve. Um estudo de 1978 testou fragmentos C-terminais do hGH, incluindo o 176-191, e viu aumento passageiro da glicose, aumento mais duradouro da insulina e menor sensibilidade à insulina após uma dose única. Já o AOD-9604, nos estudos com camundongos, não causou hiperglicemia. Por isso os dois não devem ser tratados como a mesma coisa.
 faq: AOD-9604 é liberado no Brasil? | Não. Não há medicamento com AOD-9604 ou com o fragmento 176-191 registrado na Anvisa. A Anvisa afirma que peptídeos injetáveis sem registro são ilegais para qualquer uso em saúde, inclusive estético, e que suplemento no Brasil só pode ser de uso oral. No esporte, a WADA classifica o AOD-9604 como substância proibida.
 source: Wu Z, Ng FM. Antilipogenic action of synthetic C-terminal sequence 177-191 of human growth hormone. Biochem Mol Biol Int. 1993;30(1):187-96. | https://pubmed.ncbi.nlm.nih.gov/8358331/
 source: Wijaya E, Ng FM. Effect of an antilipogenic fragment of human growth hormone on glucose transport in rat adipocytes. Biochem Mol Biol Int. 1993;31(3):543-52. | https://pubmed.ncbi.nlm.nih.gov/8118430/
@@ -20,6 +21,8 @@ source: Heffernan MA et al. Increase of fat oxidation and weight loss in obese m
 source: Heffernan M et al. The effects of human GH and its lipolytic fragment (AOD9604) on lipid metabolism following chronic treatment in obese mice and beta(3)-AR knock-out mice. Endocrinology. 2001;142(12):5182-9. | https://doi.org/10.1210/endo.142.12.8522
 source: Moré MI, Kenley D. Safety and Metabolism of AOD9604, a Novel Nutraceutical Ingredient for Improved Metabolic Health. J Endocrinol Metab. 2014;4(3):64-77. | https://doi.org/10.14740/jem213w
 source: Stier H, Vos E, Kenley D. Safety and Tolerability of the Hexadecapeptide AOD9604 in Humans. J Endocrinol Metab. 2013;3(1):7-15. | https://jofem.org/index.php/jofem/article/view/157
+source: Ng FM, Bornstein J. Hyperglycemic action of synthetic C-terminal fragments of human growth hormone. Am J Physiol. 1978;234(5):E521-6. | https://doi.org/10.1152/ajpendo.1978.234.5.E521
+source: Dominikowski A et al. The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis: bridging the gap between clinical evidence and patient self-administration. Front Endocrinol. 2026;17:1822475. | https://doi.org/10.3389/fendo.2026.1822475
 source: Anvisa. Checamos: peptídeos que prometem milagres NÃO estão registrados na Anvisa. 2 jul. 2026. | https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/checamos-peptideos-que-prometem-milagres-nao-estao-registrados-na-anvisa
 source: FDA. Certain Bulk Drug Substances for Use in Compounding that May Present Significant Safety Risks. | https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks
 source: Australian Football League. Supplement at centre of scandal banned: WADA. | https://www.afl.com.au/news/451833/supplement-at-centre-of-scandal-banned-wada
@@ -85,6 +88,10 @@ Essa é a lição que vale levar embora:
 É exatamente o contrário do que acontece com as [canetas emagrecedoras](/biblioteca/tirzepatida-vs-semaglutida/), que agem sobre a ingestão de comida e por isso produzem perda de peso robusta, ou com a [retatrutida](/biblioteca/retatrutida/), que soma ingestão e gasto energético.
 
 ## Riscos e efeitos colaterais
+
+**Atualização de dezembro de 2026.** Um estudo antigo mostra que o fragmento 176-191 nem sempre é "neutro" para a glicose. Em ratos normais, os fragmentos C-terminais do hGH, incluindo o 176-191, provocaram uma subida breve da glicose, uma subida mais prolongada da insulina e, com uma dose única, menor sensibilidade à insulina ([Ng e Bornstein, 1978](https://doi.org/10.1152/ajpendo.1978.234.5.E521)). É dado de roedor, não de pessoas, mas contradiz a ideia de que todo fragmento preserva a insulina. A preservação foi descrita para o AOD-9604 em camundongos obesos.
+
+Uma revisão de 2026 em endocrinologia classificou o AOD-9604 entre os peptídeos do eixo GH-IGF-1 vendidos como "compostos de pesquisa". Os autores apontam que não há aprovação regulatória para uso estético ou de desempenho e que a composição, a dose e as combinações de produtos sem controle são incertas. Entre os efeitos descritos para esse grupo de peptídeos estão alterações endócrinas e metabólicas, retenção de líquido, dores musculares e articulares e reações no local da injeção ([Dominikowski et al., 2026](https://doi.org/10.3389/fendo.2026.1822475)). Os dados vêm de uma revisão narrativa do grupo todo, não de um estudo do AOD-9604 isolado.
 
 Nos estudos humanos publicados, o AOD-9604 foi descrito como bem tolerado, sem padrão de toxicidade relevante e sem reproduzir o perfil diabetogênico do GH. Isso, porém, diz respeito ao material usado nesses ensaios, com pureza controlada, em vias de administração oral e intravenosa. O que se vende hoje é outra coisa:
 
