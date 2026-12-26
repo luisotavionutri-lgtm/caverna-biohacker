@@ -1,13 +1,13 @@
 ---
 title: Peptídeos: o que são, tipos, riscos e como avaliar
 slug: peptideos-guia
-description: Peptídeos: o que são, como agem, o que é aprovado ou experimental, riscos de qualidade e sinais de alerta no marketing. Guia de leitura crítica e a regra no Brasil.
+description: Peptídeos: o que são, como agem, o que é aprovado ou experimental, riscos de qualidade e alertas de marketing. Guia de leitura crítica e a regra no Brasil.
 category: peptideos
 resumo: Peptídeos são cadeias curtas de aminoácidos que funcionam como hormônios e mensageiros no corpo. Mais de 80 peptídeos já viraram medicamento, como a insulina, segundo uma revisão de 2021 na Nature Reviews Drug Discovery, mas isso não torna seguro o que é vendido como "peptídeo" na internet: muitos são experimentais, têm evidência só em células ou animais e chegam sem prova de identidade, pureza ou esterilidade. No Brasil, a Anvisa proibiu em 6/10/2026 a venda de peptídeos sem registro oferecidos em sites irregulares. Uso de qualquer um deles exige médico.
 tags: peptídeos, peptídeos experimentais, qualidade, antidopagem, Anvisa, evidência
 status: Varia por molécula: alguns são medicamentos aprovados; os vendidos como "pesquisa" não têm registro na Anvisa
 date: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-26
 faq: O que são peptídeos? | São cadeias curtas de aminoácidos ligados entre si. No corpo, atuam como hormônios, mensageiros entre células, enzimas e defesa. A insulina é o exemplo mais conhecido.
 faq: Todo peptídeo é aprovado ou seguro? | Não. Aprovação vale para uma indicação, população e formulação específicas. Muitos peptídeos vendidos em catálogos são experimentais, com evidência só em células ou animais. Ser produzido naturalmente no corpo também não garante segurança quando usado como medicamento.
 faq: Peptídeo vendido como "uso em pesquisa" pode ser usado em pessoas? | Não. O rótulo de pesquisa significa que não há aprovação para uso humano. Em 6/10/2026 a Anvisa proibiu a venda de peptídeos sem registro oferecidos em sites irregulares, com indício de uso humano.

@@ -1,13 +1,13 @@
 ---
 title: GH e envelhecimento: o hormônio do crescimento funciona?
 slug: gh-e-envelhecimento
-description: GH e envelhecimento: o que a revisão de 31 estudos mostra sobre massa magra, gordura e efeitos adversos em idosos saudáveis, os riscos e o status do GH no Brasil.
+description: GH e envelhecimento: o que a revisão de 31 estudos mostra sobre massa magra, gordura e efeitos adversos em idosos saudáveis, mais riscos e regra no Brasil.
 category: hormonios
 resumo: O GH (hormônio do crescimento) não é recomendado como terapia antienvelhecimento: uma revisão sistemática de 31 artigos (18 populações, 220 pessoas tratadas) mostrou menos 2,1 kg de gordura e mais 2,1 kg de massa magra em idosos saudáveis, mas com mais edema, dor articular, síndrome do túnel do carpo e tendência a diabetes. No Brasil, a somatropina tem registro na Anvisa e é vendida só com receita retida, para deficiência comprovada de GH; a bula não traz uso para envelhecimento e avisa que pode causar doping.
 tags: gh, hormônio do crescimento, somatropina, igf-1, envelhecimento, hormônios, longevidade
 status: Somatropina registrada na Anvisa, venda sob prescrição com retenção de receita, para deficiência de GH comprovada. Uso antienvelhecimento não consta na bula.
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-26
 faq: GH retarda o envelhecimento? | Não há prova disso. A revisão sistemática de 2007 em idosos saudáveis concluiu que o GH não pode ser recomendado como terapia antienvelhecimento: houve pequenas mudanças na composição corporal e mais eventos adversos.
 faq: O GH aumenta massa muscular em idoso? | Aumenta a massa magra, em média 2,1 kg na revisão de 31 artigos, mas massa magra não é o mesmo que força. No ensaio de 26 semanas com 131 idosos, a força só subiu de forma marginal, e só em homens que também usaram testosterona.
 faq: Quais os riscos do GH em quem não tem deficiência? | Edema, dor nas articulações, síndrome do túnel do carpo, ginecomastia e piora da glicemia. No ensaio de 26 semanas, diabetes ou intolerância à glicose ocorreu em 18 homens tratados contra 7 sem GH. A bula também alerta para hipertensão intracraniana e cuidado com tumores.
