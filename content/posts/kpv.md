@@ -8,6 +8,7 @@ tags: peptídeos, kpv, inflamação, intestino, colite, nf-kb, Anvisa
 status: Experimental; sem registro na Anvisa (não localizado em busca em 26/12/2026) e sem aprovação como medicamento em nenhum país
 date: 2026-12-26
 updated: 2026-12-26
+video: iC2Q49qaoQ0 | EUA LIBEROU PEPTÍDEOS: Entenda TUDO! | 2026-10-26
 faq: O KPV funciona para doenças inflamatórias do intestino? | Não se sabe. Os resultados positivos vêm de células e de camundongos com colite induzida por substâncias químicas. Não localizei ensaio clínico com KPV em pessoas, então não há dado de eficácia em colite ulcerativa ou doença de Crohn.
 faq: O KPV ajuda a engordar ou a tolerar mais comida em fase de ganho de massa? | Não há estudo que teste isso. É uma hipótese que circula entre atletas: menos inflamação intestinal poderia deixar a dieta mais tolerável. Nenhum ensaio mediu tolerância alimentar, massa muscular ou desempenho com KPV, e ele não é uma enzima digestiva.
 faq: O KPV é permitido no Brasil? | Não localizei registro de medicamento na Anvisa. Em 3/7/2026 a agência alertou que peptídeos injetáveis para colágeno, cicatrização ou recuperação muscular não têm registro e que suplemento alimentar só pode ser oral. O alerta não citou o KPV.
