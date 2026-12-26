@@ -1,6 +1,8 @@
 [build]
   command = "python3 build.py"
   publish = "dist"
+  # exit 1 = sempre construir; sobrepõe qualquer "ignore build" configurado no painel
+  ignore = "exit 1"
 
 [build.environment]
   PYTHON_VERSION = "3.12"
