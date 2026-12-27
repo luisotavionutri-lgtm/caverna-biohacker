@@ -105,6 +105,9 @@ Um artigo entra num guia se tiver pelo menos uma tag do guia. Use estas tags sem
 Slugs já linkados pelos guias (use exatamente estes ao publicar): liraglutida, semaglutida, tirzepatida, creatina-no-cerebro, piracetam, semax-e-selank.
 Quando um tema acumular 5 ou mais artigos sem guia (ex.: testosterona, sono, longevidade), crie um guia novo em content/hubs/ no mesmo formato.
 
+## Ritmo (decidido pelo Luis em 27/12/2026)
+2 artigos novos por dia, mais 3 artigos antigos renovados por dia pela fila `content/renovar.txt`, até a fila acabar. Se algum texto de tarefa disser 3 artigos novos por dia, vale este ritmo.
+
 ## Vídeo novo manda na pauta (pedido do Luis em 27/12/2026)
 `content/canal.json` traz os 3 vídeos longos mais recentes do canal (atualizado todo dia às 20h17). Vídeo dos últimos 7 dias que não está em `content/videos-processados.txt` tem prioridade sobre toda a pauta: o próximo artigo é sobre o assunto dele, com as referências da pasta ARTIGOS GPT-CLAUDE do Drive. Depois, registre `<id do vídeo> <slug>` em `videos-processados.txt`.
 
