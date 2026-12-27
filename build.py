@@ -182,11 +182,11 @@ AD_SLOT = f'<div class="ad"><ins class="adsbygoogle" style="display:block" data-
 
 
 EBOOK = (ROOT / "static/downloads/guia-peptideos.pdf").exists()  # isca só entra no ar quando o PDF estiver no repositório
-EBOOK_BOX = ('<div class="box cta"><strong>Baixe grátis o Guia de Peptídeos</strong><p class="mut">O e-book do Luis Otávio com o que a ciência mostra sobre os principais peptídeos. Grátis, direto no seu e-mail.</p>'
+EBOOK_BOX = ('<div class="box cta"><strong>Baixe grátis o Guia de Peptídeos</strong><p class="mut">O e-book do Luis Otávio com o que a ciência mostra sobre os principais peptídeos. Grátis, com download na hora.</p>'
              '<a class="btn" href="/guia-de-peptideos/">Quero o guia grátis</a></div>') if EBOOK else ""
 # aviso do e-book: faixa no rodapé no celular (após metade da leitura), janela ao sair no computador; some por 7 dias ao fechar
 EBOOK_POP = """<div id="ebk" class="ebk" hidden role="dialog" aria-modal="false" aria-labelledby="ebkt"><div class="ebkc"><button type="button" class="ebkx" aria-label="Fechar">×</button>
-<span class="tag">E-book grátis</span><strong id="ebkt">Guia de Peptídeos</strong><p>O que a ciência mostra sobre 20 peptídeos e compostos, com referências. Direto no seu e-mail.</p>
+<span class="tag">E-book grátis</span><strong id="ebkt">Guia de Peptídeos</strong><p>O que a ciência mostra sobre 20 peptídeos e compostos, com referências. Download na hora.</p>
 <a class="btn" href="/guia-de-peptideos/">Quero o guia grátis</a></div></div>
 <script>(function(){var K="ebk",b=document.getElementById(K),now=Date.now(),v;try{v=localStorage.getItem(K)}catch(x){}
 if(v==="done"||(v&&now-+v<6048e5))return;var shown=0;function show(){if(shown)return;shown=1;b.hidden=false;requestAnimationFrame(function(){b.classList.add("on")})}
