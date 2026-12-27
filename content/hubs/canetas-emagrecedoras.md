@@ -33,4 +33,6 @@ Até a data desta atualização, a Anvisa aprova para obesidade a liraglutida, a
 - **Efeito rebote:** os estudos mostram que boa parte do peso volta quando o remédio é suspenso sem mudança de rotina.
 - **Produtos irregulares:** canetas manipuladas sem registro ou "de pesquisa" não têm garantia de conteúdo, dose ou esterilidade.
 
+Quer ver os números no seu caso? A [calculadora Mounjaro e Ozempic](/ferramentas/calculadora-perda-de-peso-canetas/) mostra quantos quilos a perda média de cada estudo representa no seu peso.
+
 Use a lista abaixo para ir direto ao ponto que você procura. Novos artigos entram neste guia automaticamente.

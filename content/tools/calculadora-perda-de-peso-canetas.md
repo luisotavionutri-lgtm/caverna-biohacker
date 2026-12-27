@@ -1,9 +1,9 @@
 ---
-title: Calculadora: quanto peso esperar com cada caneta emagrecedora
+title: Calculadora Mounjaro e Ozempic: quantos quilos esperar
 slug: calculadora-perda-de-peso-canetas
-description: Calculadora grátis: veja quantos quilos a perda média dos estudos de semaglutida, tirzepatida, liraglutida e retatrutida representa no seu peso.
+description: Calculadora grátis: veja quantos quilos a perda média dos estudos com Mounjaro (tirzepatida), Wegovy e Ozempic (semaglutida) e outras representa no seu peso.
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-27
 faq: Qual caneta emagrece mais nos estudos? | Entre as aprovadas, a tirzepatida tem a maior média: 20,9% em 72 semanas no SURMOUNT-1 e 20,2% contra 13,7% da semaglutida no estudo que comparou as duas diretamente, o SURMOUNT-5. A retatrutida chegou a 25% em 80 semanas, mas ainda não é aprovada em nenhum país.
 faq: Vou perder exatamente esse peso? | Não. Os números são médias de grupos grandes em estudos clínicos, com dieta e acompanhamento. A variação individual é enorme: parte das pessoas perde bem mais que a média e parte perde muito menos ou não responde.
 faq: Posso usar isso para escolher a minha caneta? | Não. A escolha depende do seu caso, de doenças associadas, de contraindicações, de custo e de disponibilidade, e é decisão do seu médico. Esta calculadora serve para entender a ordem de grandeza do que os estudos mostraram.
@@ -33,7 +33,7 @@ const h=+$('ch').value;
 let t='<table><thead><tr><th>Molécula</th><th>Perda média</th><th>No seu peso</th><th>Peso final médio</th></tr></thead><tbody>';
 for(const[n,p,e,u]of M){const kg=w*p/100,fim=w-kg;
 t+='<tr><td>'+n+'</td><td>'+p.toFixed(1).replace('.',',')+'%<br><span class="mut sm">'+e+'</span></td><td><b>'+kg.toFixed(1).replace('.',',')+' kg</b></td><td>'+fim.toFixed(1).replace('.',',')+' kg'+(h>=130?'<br><span class="mut sm">IMC '+(fim/((h/100)*(h/100))).toFixed(1).replace('.',',')+'</span>':'')+'</td></tr>'}
-t+='</tbody></table><p class="mut sm">Médias de grupos em estudos clínicos, todos com dieta e acompanhamento. Metade das pessoas perde mais que a média, metade perde menos, e parte não responde.</p>';
+t+='</tbody></table><p class="mut sm">Médias de grupos em estudos clínicos, todos com dieta e acompanhamento. Parte das pessoas perde mais que a média, parte perde menos, e algumas não respondem.</p>';
 $('co').innerHTML=t}
 $('cc').addEventListener('input',go);go()})();
 </script>

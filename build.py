@@ -231,7 +231,9 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 
 
 TOOL_HINTS = (  # (palavras no tema do artigo, slug da ferramenta, chamada)
-    (("canetas emagrecedoras", "glp-1", "obesidade", "emagrecimento", "gordura corporal", "jejum"),
+    (("canetas emagrecedoras", "glp-1", "mounjaro", "ozempic"),
+     "calculadora-perda-de-peso-canetas", "Quantos quilos cada caneta fez perder nos estudos, no seu peso"),
+    (("obesidade", "emagrecimento", "gordura corporal", "jejum"),
      "calculadora-de-imc-e-gordura", "Calcule seu IMC e seu percentual de gordura"),
     (("massa magra", "músculo", "musculação", "proteína", "sarcopenia", "treino"),
      "calculadora-de-proteina", "Calcule quanta proteína você precisa por dia"),
