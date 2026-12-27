@@ -1,0 +1,3 @@
+# Vídeos longos do canal cujo tema já virou artigo novo ou atualização, um por linha: <id do vídeo> <slug>
+p1P2L1KkTCQ retatrutida
+DbcL4KGHwuQ retatrutida-vs-tirzepatida

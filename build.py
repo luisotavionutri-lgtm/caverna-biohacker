@@ -4,6 +4,7 @@ import html, json, math, os, re, shutil, subprocess, sys, unicodedata
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
+import figuras
 import markdown
 from PIL import Image, ImageDraw, ImageFont
 
@@ -62,7 +63,7 @@ def parse(path, hub=False, tool=False):
     meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
     meta["updated"] = meta.get("updated") or meta["date"]
     md = markdown.Markdown(extensions=["toc", "tables", "attr_list"], extension_configs={"toc": {"toc_depth": "2-3"}})
-    meta["html"] = md.convert(m.group(2))
+    meta["html"] = md.convert(figuras.render(m.group(2), path.name))
     meta["toc"] = md.toc
     words = len(re.findall(r"\w+", m.group(2)))
     meta["minutes"] = max(1, math.ceil(words / 220))
@@ -217,7 +218,7 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 <meta property="og:image" content="{image or SITE + "/og.png"}"><meta property="og:image:width" content="{1200 if image else 1200}"><meta property="og:image:height" content="{675 if image else 630}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
-<link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{GA_HEAD}{'' if noindex or path == '/guia-de-peptideos/' else AD_HEAD}{lds}</head><body>
+<link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}{figuras.CSS if 'class="fg"' in body else ""}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{GA_HEAD}{'' if noindex or path == '/guia-de-peptideos/' else AD_HEAD}{lds}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
 <header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav class="nv" aria-label="Menu principal"><a href="/biblioteca/">Biblioteca</a><details class="dd"><summary>Categorias</summary><div>{nav}</div></details><details class="dd"><summary>Guias</summary><div>{"".join(f'<a href="{u}">{e(t)}</a>' for u, t in HUBS)}<a href="/status-anvisa/">Status na Anvisa</a><a href="/glossario/">Glossário</a></div></details><a href="/ferramentas/">Ferramentas</a><a href="/sobre/">Sobre o autor</a></nav><div class="hr"><a class="ib" href="/busca/" aria-label="Buscar na biblioteca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn sm" href="{CTA_URL}" target="_blank" rel="noopener">Consultoria</a><details class="mn"><summary class="ib" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/biblioteca/">Biblioteca de A a Z</a><small>Categorias</small>{nav}<small>Mais</small>{"".join(f'<a href="{u}">Guia: {e(t.split(":")[0].lower())}</a>' for u, t in HUBS)}<a href="/ferramentas/">Ferramentas</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a class="btn" href="{CTA_URL}" target="_blank" rel="noopener" style="text-align:center;margin-top:14px">Consultoria LC TEAM</a></div></details></div></div></header><script>document.addEventListener("click",e=>document.querySelectorAll("header details[open]").forEach(d=>d.contains(e.target)||d.removeAttribute("open")))</script>
 <main>{body}</main>{EBOOK_POP if path == "/" or (path.startswith(("/biblioteca/", "/guia/")) and path != "/biblioteca/") else ""}
