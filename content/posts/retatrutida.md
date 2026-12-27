@@ -236,7 +236,8 @@ Depois do protocolo, a FDA decide se aceita analisar o pedido e só então revis
 
 ## Riscos e efeitos colaterais da retatrutida
 
-O perfil é parecido com o das outras canetas, com alguns pontos de atenção:
+O perfil é parecido com o das outras canetas, com alguns pontos de atenção. A análise completa, com o mecanismo da náusea e os números por dose, está em [efeitos colaterais da retatrutida](/biblioteca/retatrutida-efeitos-colaterais/).
+
 
 - **Gastrointestinais:** náusea, diarreia, prisão de ventre, vômitos e perda de apetite são os mais comuns, principalmente no começo e nos aumentos de dose. No TRIUMPH-3, a diarreia apareceu em 24% a 30% de quem usou retatrutida.
 - **Disestesia:** sensação anormal e desagradável na pele (formigamento, ardência, dor ao toque). No TRIUMPH-4 ocorreu em 20,9% com 12 mg, contra 0,7% no placebo; segundo a Lilly, em geral leve e raramente levou a parar o tratamento.
