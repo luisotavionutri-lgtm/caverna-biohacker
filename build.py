@@ -132,6 +132,7 @@ h2{font-size:34px;line-height:1.25;margin:1.8em 0 .5em;scroll-margin-top:80px}h3
 .tag{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);font-weight:700}
 .crumbs{font-size:14px;color:var(--mut);margin-top:28px}.crumbs a{color:var(--mut)}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:24px 0;font-size:15px}
+.toc .toc{border:0;padding:0;margin:0;background:none}.toc a{display:inline-block;padding:5px 0}
 .toc ul{margin:.3em 0;padding-left:18px}.toc>div>ul{padding-left:0;list-style:none}
 article table{width:100%;border-collapse:collapse;font-size:15px;margin:1em 0;display:block;overflow-x:auto}
 article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left}article th{background:var(--card)}
@@ -139,6 +140,7 @@ blockquote{margin:1.2em 0;padding:4px 18px;border-left:3px solid var(--ac);color
 .box{border:1px solid var(--line);border-radius:14px;padding:22px;margin:32px 0;background:var(--card)}
 .cta{border-color:var(--ac);box-shadow:0 0 40px #ffc21a18}.btn{display:inline-block;background:linear-gradient(180deg,#ffd84d,#f5b301);color:#1a1200;font-weight:700;padding:13px 24px;border-radius:12px;margin-top:6px;border:1px solid #ffe28a;box-shadow:0 0 24px #f5b30155}
 .btn:hover{text-decoration:none;filter:brightness(1.1)}
+.box>.tag{display:block}.warn a,.calc label a{text-decoration:underline}main>.w>.tag:first-child,main>.w>h1:first-child{margin-top:32px}
 .warn{border-left:3px solid #ff5a3a}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}
 .src li{font-size:14px;color:var(--mut);margin-bottom:6px;word-break:break-word}
 .ad{margin:28px 0;min-height:280px}
@@ -162,17 +164,20 @@ iframe.yt{border:0;cursor:auto}
 .calc input,.calc select{font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#000;color:#fff;min-height:48px}
 .out{border:1px solid var(--ac);border-radius:14px;padding:20px;margin:20px 0;background:var(--card)}.out b{color:var(--ac);font-size:28px;font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em}
 .grid,.src,.faq,footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
+@media(max-width:640px){.st,.st tbody,.st tr,.st td{display:block}.st thead{display:none}.st tr{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin-bottom:12px}
+article .st td{border:0;padding:0}.st td:nth-child(1){font-size:18px;font-weight:700}.st td:nth-child(1) a{display:block;padding:4px 0}.st td:nth-child(2),.st td:nth-child(4){font-size:13px;color:var(--mut)}.st td:nth-child(3){padding:4px 0 6px}.st td:nth-child(4)::before{content:"Conferido em "}}
 @media(max-width:640px){body{font-size:16.5px}.w{padding:0 16px}.hero{padding:44px 0 30px}.hero p{font-size:18px}h2{font-size:30px}.box{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 input[type=search]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:17px}
 footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var(--mut);font-size:14px}footer a{color:var(--mut);margin-right:14px;display:inline-block;padding:8px 0}
 """
 
-GA_HEAD = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={e(GA_ID)}"></script>'
-           f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{e(GA_ID)}")</script>') if GA_ID else ""
+GA_HEAD = (f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{e(GA_ID)}");'
+           f'addEventListener("load",function(){{var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id={e(GA_ID)}";document.head.appendChild(s)}})</script>') if GA_ID else ""
 AD_HEAD = ("<script>(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';"
            f"s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(ADSENSE)}';document.head.appendChild(s)}}"
-           "['scroll','touchstart','mousemove','keydown'].forEach(function(t){addEventListener(t,l,{once:1,passive:1})});setTimeout(l,3500)})()</script>") if ADSENSE else ""
+           "function q(){window.requestIdleCallback?requestIdleCallback(l,{timeout:2000}):setTimeout(l,200)}"
+           "['scroll','touchstart','mousemove','keydown'].forEach(function(t){addEventListener(t,q,{once:1,passive:1})});setTimeout(q,3500)})()</script>") if ADSENSE else ""
 AD_SLOT = f'<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="{e(ADSENSE)}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>' if ADSENSE else ""
 
 
@@ -190,7 +195,9 @@ b.querySelector(".ebkx").onclick=hide;b.onclick=function(e){if(e.target===b)hide
 if(matchMedia("(min-width:901px) and (pointer:fine)").matches){setTimeout(function(){document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<12)show()})},5000)}
 else{addEventListener("scroll",function f(){var h=document.documentElement;if(h.scrollTop/(h.scrollHeight-h.clientHeight)>.5){show();removeEventListener("scroll",f)}},{passive:true})}})()</script>""" if EBOOK else ""
 NEWS_BOX = (f'<div class="box cta"><strong>Receba a Caverna Biohacker no seu e-mail</strong><p class="mut">Um resumo semanal com os estudos que importam sobre peptídeos, hormônios, nootrópicos e longevidade. Grátis.</p>'
-            f'<iframe src="{NEWSLETTER}/embed" title="Assinar a newsletter" loading="lazy" style="width:100%;height:150px;border:0;background:transparent" scrolling="no"></iframe></div>') if NEWSLETTER else ""
+            f'<iframe id="nws" data-src="{NEWSLETTER}/embed" title="Assinar a newsletter" style="width:100%;height:150px;border:0;background:transparent" scrolling="no"></iframe>'
+            f'<noscript><a class="btn" href="{NEWSLETTER}/subscribe">Assinar grátis</a></noscript></div>'
+            '<script>(function(){var f=document.getElementById("nws");new IntersectionObserver(function(x,o){if(x.some(function(i){return i.isIntersecting})){o.disconnect();f.src=f.dataset.src}},{rootMargin:"300px"}).observe(f)})()</script>') if NEWSLETTER else ""
 
 
 HUBS = []  # (url, título curto) dos guias, preenchido no build para o menu
@@ -210,11 +217,11 @@ def page(path, title, desc, body, ld=None, og_type="website", noindex=False, ima
 <meta property="og:image" content="{image or SITE + "/og.png"}"><meta property="og:image:width" content="{1200 if image else 1200}"><meta property="og:image:height" content="{675 if image else 630}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
-<link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{GA_HEAD}{AD_HEAD}{lds}</head><body>
+<link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>{GA_HEAD}{'' if noindex or path == '/guia-de-peptideos/' else AD_HEAD}{lds}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a800"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0904"/><path d="M5 55 23 17l8 11 9-16 19 43z" fill="url(#lgg)"/><path d="M21 55V45a11 11 0 0 1 22 0v10z" fill="#0b0904"/><path d="M34.5 36 26 47.5h5.5L29 56l9.5-12.5H33z" fill="#ffd84d"/></symbol></defs></svg>
 <header><div class="w"><a class="logo" href="/" aria-label="Caverna Biohacker, início"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Caverna <b>Biohacker</b></span></a><nav class="nv" aria-label="Menu principal"><a href="/biblioteca/">Biblioteca</a><details class="dd"><summary>Categorias</summary><div>{nav}</div></details><details class="dd"><summary>Guias</summary><div>{"".join(f'<a href="{u}">{e(t)}</a>' for u, t in HUBS)}<a href="/status-anvisa/">Status na Anvisa</a><a href="/glossario/">Glossário</a></div></details><a href="/ferramentas/">Ferramentas</a><a href="/sobre/">Sobre o autor</a></nav><div class="hr"><a class="ib" href="/busca/" aria-label="Buscar na biblioteca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn sm" href="{CTA_URL}" target="_blank" rel="noopener">Consultoria</a><details class="mn"><summary class="ib" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/biblioteca/">Biblioteca de A a Z</a><small>Categorias</small>{nav}<small>Mais</small>{"".join(f'<a href="{u}">Guia: {e(t.split(":")[0].lower())}</a>' for u, t in HUBS)}<a href="/ferramentas/">Ferramentas</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais</a><a href="/sobre/">Sobre o autor</a><a class="btn" href="{CTA_URL}" target="_blank" rel="noopener" style="text-align:center;margin-top:14px">Consultoria LC TEAM</a></div></details></div></div></header><script>document.addEventListener("click",e=>document.querySelectorAll("header details[open]").forEach(d=>d.contains(e.target)||d.removeAttribute("open")))</script>
 <main>{body}</main>{EBOOK_POP if path == "/" or (path.startswith(("/biblioteca/", "/guia/")) and path != "/biblioteca/") else ""}
-<footer><div class="w"><p><a href="/status-anvisa/">Status na Anvisa</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><button id="push-btn" type="button" hidden style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline">Receber aviso de novos artigos</button><a href="/sitemap.xml">Sitemap</a></p>
+<footer><div class="w"><p><a href="/status-anvisa/">Status na Anvisa</a><a href="/glossario/">Glossário</a><a href="/canais/">Canais e consultoria</a><a href="/sobre/">Sobre o autor</a><a href="/aviso-medico/">Aviso médico</a><a href="/privacidade/">Privacidade</a><a href="/feed.xml">RSS</a><button id="push-btn" type="button" hidden style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:8px 0;margin-right:14px;text-decoration:underline">Receber aviso de novos artigos</button><a href="/sitemap.xml">Sitemap</a></p>
 <p>© {date.today().year} {NAME}. Conteúdo educativo; não substitui consulta com médico. Não vendemos nem indicamos onde comprar substâncias.</p></div></footer>
 <script src="/push.js" defer></script></body></html>"""
     dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
@@ -244,7 +251,7 @@ def tool_html(p, tools):
         if pontos and any(t["slug"] == slug for t in tools):
             t = next(t for t in tools if t["slug"] == slug)
             return (f'<div class="box cta"><span class="tag">Ferramenta grátis</span><strong>{e(chamada)}</strong>'
-                    f'<p class="mut">{e(t["description"])}</p><a class="btn" href="{t["url"]}">Abrir a {e(t["title"].split(":")[0].lower())}</a></div>')
+                    f'<p class="mut">{e(t["description"])}</p><a class="btn" href="{t["url"]}">Abrir a {e(t["title"][0].lower() + t["title"].split(":")[0][1:])}</a></div>')
     return ""
 
 
@@ -503,7 +510,7 @@ def build():
              'a coluna da direita mostra a data da última checagem. Registro pode mudar: clique no verbete para ver a fonte.</p>'
              '<div class="box warn sm">Produto sem registro na Anvisa não tem garantia de identidade, pureza ou segurança, e não pode ser vendido no Brasil. '
              'Nada aqui é indicação de uso: medicamento e hormônio exigem prescrição médica.</div>'
-             '<table><thead><tr><th>Substância</th><th>Categoria</th><th>Status no Brasil</th><th>Conferido em</th></tr></thead>'
+             '<table class="st"><thead><tr><th>Substância</th><th>Categoria</th><th>Status no Brasil</th><th>Conferido em</th></tr></thead>'
              f'<tbody>{linhas}</tbody></table>{EBOOK_BOX}{NEWS_BOX}</article></div>', [cr_ld])
         extra_urls.append(("/status-anvisa/", max(q["updated"] for q in com_status)))
 
@@ -532,7 +539,7 @@ fetch('/search.json').then(x=>x.json()).then(d=>{D=d;q.value=new URLSearchParams
 <label>Nome<input name="nome" autocomplete="given-name" required></label>
 <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
 <label>WhatsApp (com DDD)<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9()+ -]{{10,20}}" required></label>
-<label style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px"><input type="checkbox" name="consentimento" value="sim" required style="min-height:auto;margin-top:5px"> Aceito receber o guia e contatos da consultoria LC TEAM por e-mail e WhatsApp. Posso cancelar quando quiser. <a href="/privacidade/">Privacidade</a></label>
+<label style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px"><input type="checkbox" name="consentimento" value="sim" required style="min-height:auto;margin-top:5px;flex:none;width:20px;height:20px"><span>Aceito receber o guia e contatos da consultoria LC TEAM por e-mail e WhatsApp. Posso cancelar quando quiser. <a href="/privacidade/">Privacidade</a></span></label>
 <button class="btn" type="submit" style="grid-column:1/-1;font:inherit;font-weight:700;cursor:pointer">Quero o guia grátis</button></form>
 <p class="mut sm">Conteúdo educativo. Não substitui consulta médica.</p></div>""")
         page("/obrigado/", "Seu guia está pronto", "Download do Guia de Peptídeos.", f"""<div class="w r"><h1>Seu guia está pronto</h1><p>Obrigado! Clique abaixo para baixar. Em breve a equipe da LC TEAM entra em contato.</p>
