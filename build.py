@@ -443,16 +443,12 @@ def build():
          f'<div class="w">{cr}<h1>Biblioteca de A a Z</h1><p class="mut">{len(posts)} verbetes, atualizados continuamente. Dúvida num termo? Veja o <a href="/glossario/">glossário</a>.</p><div class="grid">{"".join(card(p) for p in az)}</div></div>', [cr_ld])
 
     # home
-    vids = []
-    for q in sorted(posts, key=lambda q: (q.get("video") or {}).get("date", ""), reverse=True):
-        v = q.get("video")
-        if v and all(x["id"] != v["id"] for x in vids):
-            vids.append({**v, "url": q["url"]})
+    vids = json.loads((ROOT / "content/videos.json").read_text(encoding="utf-8"))  # atualizado por videos.py
     vids_html = ("<h2>No canal do Luis</h2><div class=\"grid\">" + "".join(
         f'<a class="card" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">'
         f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" '
         'style="width:100%;height:auto;border-radius:10px;margin-bottom:10px">'
-        f'<span class="tag">YouTube</span><h3>{e(v["title"])}</h3></a>' for v in vids[:3])
+        f'<span class="tag">YouTube</span><h3>{e(v["title"])}</h3></a>' for v in vids)
         + '</div><p class="mut sm"><a href="/canais/">Ver todos os canais do Luis</a></p>') if vids else ""
     cats_html = "".join(f'<a class="card" href="/categoria/{k}/"><h3>{v[0]}</h3><p>{v[1]}</p><p class="sm" style="margin-top:8px">{sum(p["category"] == k for p in posts)} verbetes →</p></a>' for k, v in CATS.items())
     page("/", NAME, f"{TAGLINE}. Mecanismos, estudos, riscos e status na Anvisa, sem achismo e sem enrolação.",
