@@ -85,7 +85,7 @@ Essa é a lição que vale levar embora:
 
 > Lipólise não é emagrecimento. O triglicerídeo precisa ser quebrado, o ácido graxo transportado, levado à mitocôndria, oxidado — e tudo isso dentro de um déficit de energia. Se qualquer etapa falhar, a gordura volta para onde estava.
 
-É exatamente o contrário do que acontece com as [canetas emagrecedoras](/biblioteca/tirzepatida-vs-semaglutida/), que agem sobre a ingestão de comida e por isso produzem perda de peso robusta, ou com a [retatrutida](/biblioteca/retatrutida/), que soma ingestão e gasto energético.
+É exatamente o contrário do que acontece com as [canetas emagrecedoras](/biblioteca/tirzepatida-vs-semaglutida/), que agem sobre a ingestão de comida e por isso produzem perda de peso robusta, ou com a [retatrutida](/biblioteca/retatrutida/), que soma ingestão e gasto energético. O [CBL-514](/biblioteca/cbl-514/) segue um terceiro caminho: induz a morte da própria célula de gordura na área aplicada.
 
 ## Riscos e efeitos colaterais
 

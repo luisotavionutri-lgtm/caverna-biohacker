@@ -44,7 +44,7 @@ O bimagrumabe age em duas frentes: no músculo, onde libera o crescimento, e na 
 
 Em células humanas de músculo, o anticorpo reverteu a inibição da diferenciação causada por miostatina ou activina A ([Lach-Trifilieff et al., 2014](https://doi.org/10.1128/MCB.01307-13)). Em camundongos obesos, a associação com semaglutida preservou a massa magra e aumentou a perda de gordura ([Nunn et al., 2024](https://doi.org/10.1016/j.molmet.2024.101880)). São dados pré-clínicos: mostram o mecanismo, não o resultado em pessoas.
 
-A semaglutida entra por outro caminho: o [GLP-1](/glossario/#glp-1) reduz a fome. A ideia da associação é que a semaglutida reduza o que se come, enquanto o bimagrumabe proteja o músculo e puxe mais gordura. Para os agonistas de GLP-1 já aprovados, veja [tirzepatida](/biblioteca/tirzepatida/) e [retatrutida](/biblioteca/retatrutida/).
+A semaglutida entra por outro caminho: o [GLP-1](/glossario/#glp-1) reduz a fome. A ideia da associação é que a semaglutida reduza o que se come, enquanto o bimagrumabe proteja o músculo e puxe mais gordura. Para os agonistas de GLP-1 já aprovados, veja [tirzepatida](/biblioteca/tirzepatida/) e [retatrutida](/biblioteca/retatrutida/). Outro candidato que promete poupar músculo, com provas bem mais fracas, é o [Bioglutide (NA-931)](/biblioteca/bioglutide-na-931/).
 
 ## O que a ciência mostra sobre o bimagrumabe
 
@@ -84,7 +84,7 @@ Na associação, a gordura respondeu por 92,2% do peso perdido. A massa magra ca
 
 **Músculo e função.** Aqui o resultado esfria. Em 24 homens saudáveis com a perna imobilizada, o volume muscular da coxa se recuperou mais rápido com o anticorpo, mas a força voltou ao mesmo ritmo do placebo. Em 180 idosos com [sarcopenia](/glossario/#sarcopenia), a massa magra subiu 7% contra 1%, porém o desempenho físico não melhorou além do placebo (escore SPPB: +1,34 contra +1,03; P = 0,13).
 
-Um cuidado ao ler tudo isso: a massa magra medida por [DXA](/glossario/#dxa) inclui água e órgãos, não só músculo. Ganho no exame não é o mesmo que ganho de força. Para o comparativo entre as canetas já testadas frente a frente, veja [retatrutida ou tirzepatida](/biblioteca/retatrutida-vs-tirzepatida/).
+Um cuidado ao ler tudo isso: a massa magra medida por [DXA](/glossario/#dxa) inclui água e órgãos, não só músculo. Ganho no exame não é o mesmo que ganho de força. Para o comparativo entre as canetas já testadas frente a frente, veja [retatrutida ou tirzepatida](/biblioteca/retatrutida-vs-tirzepatida/). Para um injetável experimental que mira só a gordura localizada, sem agir no apetite, veja o [CBL-514](/biblioteca/cbl-514/).
 
 ## Riscos e efeitos colaterais do bimagrumabe
 

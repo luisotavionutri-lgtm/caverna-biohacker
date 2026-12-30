@@ -21,7 +21,7 @@ source: NPR. A cheap drug may slow down aging. A study will determine if it work
 
 **Metformina e longevidade** é um dos temas mais citados quando o assunto é viver mais com saúde. A pergunta é simples: um remédio barato de diabetes pode retardar o envelhecimento em quem não tem a doença? A resposta curta: há sinais interessantes, mas nenhum ensaio grande provou isso, e um estudo mostrou que ela pode atrapalhar os ganhos do treino.
 
-Este verbete complementa o [guia de longevidade](/guia/longevidade/), junto com [treino de força e longevidade](/biblioteca/treino-de-forca-e-longevidade/), [VO2máx](/biblioteca/vo2max/) e [jejum intermitente](/biblioteca/jejum-intermitente/). Para outro fármaco metabólico, veja a [tirzepatida](/biblioteca/tirzepatida/).
+Este verbete complementa o [guia de longevidade](/guia/longevidade/), junto com [treino de força e longevidade](/biblioteca/treino-de-forca-e-longevidade/), [VO2máx](/biblioteca/vo2max/) e [jejum intermitente](/biblioteca/jejum-intermitente/). Para outro fármaco metabólico, veja a [tirzepatida](/biblioteca/tirzepatida/). Para o remédio que freia a via mTOR, veja a [rapamicina](/biblioteca/rapamicina/).
 
 ## O que é a metformina
 

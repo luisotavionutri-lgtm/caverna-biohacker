@@ -40,7 +40,7 @@ Parte dessas ações passa por neurônios sensoriais do intestino e do fígado, 
 
 ## Do hormônio ao remédio
 
-Os agonistas do receptor de GLP-1 são moléculas modificadas para escapar da DPP-4 e durar de horas a dias. A [semaglutida](/biblioteca/semaglutida/) e a liraglutida só ativam o receptor de GLP-1. A [tirzepatida](/biblioteca/tirzepatida/) soma o GIP. A [retatrutida](/biblioteca/retatrutida/), ainda experimental, soma o glucagon. O panorama completo está no guia de [canetas emagrecedoras](/guia/canetas-emagrecedoras/).
+Os agonistas do receptor de GLP-1 são moléculas modificadas para escapar da DPP-4 e durar de horas a dias. A [semaglutida](/biblioteca/semaglutida/) e a liraglutida só ativam o receptor de GLP-1. A [tirzepatida](/biblioteca/tirzepatida/) soma o GIP. A [retatrutida](/biblioteca/retatrutida/), ainda experimental, soma o glucagon. Já a [amycretin](/biblioteca/amycretin-zenagamtida/), também experimental, junta GLP-1 e amilina na mesma molécula. O panorama completo está no guia de [canetas emagrecedoras](/guia/canetas-emagrecedoras/).
 
 ## O que a ciência mostra
 
@@ -60,4 +60,4 @@ Não existe "GLP-1" para comprar como suplemento. Os agonistas aprovados pela An
 
 ## Veredito da Caverna
 
-O GLP-1 é um dos hormônios mais bem estudados da última década e a base de remédios com resultado real em peso, glicose e, em alguns casos, coração. Mas o hormônio em si não é o produto: o produto é uma molécula desenhada, com riscos e indicação médica. Quem procura "aumentar o GLP-1" por conta própria vai encontrar promessa, não evidência. Leia também [tirzepatida ou semaglutida](/biblioteca/tirzepatida-vs-semaglutida/).
+O GLP-1 é um dos hormônios mais bem estudados da última década e a base de remédios com resultado real em peso, glicose e, em alguns casos, coração. Mas o hormônio em si não é o produto: o produto é uma molécula desenhada, com riscos e indicação médica. Quem procura "aumentar o GLP-1" por conta própria vai encontrar promessa, não evidência. Leia também [tirzepatida ou semaglutida](/biblioteca/tirzepatida-vs-semaglutida/). E, se a dúvida é sobre a ceia e as festas, veja [peptídeos no fim de ano](/biblioteca/peptideos-fim-de-ano/).

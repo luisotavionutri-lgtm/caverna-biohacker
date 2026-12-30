@@ -49,7 +49,7 @@ Cintura, pressão sistólica, triglicerídeos e colesterol não-HDL também melh
 
 **Pode ajudar a manter o peso após a caneta.** No ATTAIN-MAINTAIN, quem já tinha perdido peso com tirzepatida (205 pessoas) manteve 74,7% da perda com orforglipron, contra 49,2% com placebo. Entre quem veio da semaglutida (171 pessoas), foram 79,3% contra 37,6%. O estudo durou um ano e não teve braço que continuasse a injeção, então não diz se o comprimido é tão bom quanto manter a caneta.
 
-Para o contexto das injeções, veja [tirzepatida ou semaglutida](/biblioteca/tirzepatida-vs-semaglutida/).
+Para o contexto das injeções, veja [tirzepatida ou semaglutida](/biblioteca/tirzepatida-vs-semaglutida/). Entre os experimentais que também têm versão oral estão a [amycretin](/biblioteca/amycretin-zenagamtida/) e o [Bioglutide (NA-931)](/biblioteca/bioglutide-na-931/), este ainda sem artigo revisado por pares.
 
 ## Riscos e efeitos colaterais
 

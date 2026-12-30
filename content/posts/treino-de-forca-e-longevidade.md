@@ -72,6 +72,6 @@ Treino de força não é substância nem produto regulado: não há registro na 
 
 ## Veredito da Caverna
 
-O treino de força é um dos hábitos mais baratos e mais bem sustentados por dados para viver mais e com autonomia. A dose que os estudos apontam é modesta, de 30 a 60 minutos por semana, e ela soma com o aeróbico, o [sono](/biblioteca/sono-profundo/) e o resto do estilo de vida. Proteína ajuda pouco além do treino.
+O treino de força é um dos hábitos mais baratos e mais bem sustentados por dados para viver mais e com autonomia. A dose que os estudos apontam é modesta, de 30 a 60 minutos por semana, e ela soma com o aeróbico, o [sono](/biblioteca/sono-profundo/) e o resto do estilo de vida. Proteína ajuda pouco além do treino. E cuidado com a imersão em água gelada logo depois da sessão: num ensaio de 12 semanas ela atrapalhou o ganho de músculo, como mostra o verbete de [exposição ao frio](/biblioteca/exposicao-ao-frio/).
 
 Lembre dos limites: os dados são observacionais, o benefício não cresce sempre com o volume e o esforço intenso pede avaliação médica antes. Este conteúdo é informativo e não substitui consulta médica nem orientação de profissional de educação física. O autor não é médico, nutricionista nem educador físico.

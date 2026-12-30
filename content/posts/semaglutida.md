@@ -165,7 +165,7 @@ No FLOW, a semaglutida de 1 mg reduziu em 24% o risco do desfecho renal composto
 
 No ESSENCE, a semaglutida de 2,4 mg melhorou a fibrose, sem piora da inflamação, em 36,8% contra 22,4% com placebo. O estudo segue até 240 semanas, e a resposta sobre desfechos clínicos ainda virá. Para ver como sua saúde metabólica aparece nos exames, leia sobre [ApoB](/biblioteca/apob/).
 
-A comparação direta com a tirzepatida está em [tirzepatida ou semaglutida](/biblioteca/tirzepatida-vs-semaglutida/). Para a história do hormônio, veja [GLP-1 explicado](/biblioteca/glp-1-explicado/), e para a geração anterior da mesma família, a [liraglutida](/biblioteca/liraglutida/).
+A comparação direta com a tirzepatida está em [tirzepatida ou semaglutida](/biblioteca/tirzepatida-vs-semaglutida/). Para a história do hormônio, veja [GLP-1 explicado](/biblioteca/glp-1-explicado/), e para a geração anterior da mesma família, a [liraglutida](/biblioteca/liraglutida/). Sobre apetite, álcool e ganho de peso nas festas, veja [peptídeos no fim de ano](/biblioteca/peptideos-fim-de-ano/).
 
 ## Riscos e efeitos colaterais da semaglutida
 

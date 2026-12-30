@@ -53,7 +53,7 @@ Para o Selank, a hipótese é um efeito ansiolítico por interação com o siste
 
 **No AVC, o sinal é interessante e ainda frágil.** O estudo de 110 pacientes comparou grupos com e sem Semax durante a reabilitação, mas sem o rigor de um grande ensaio duplo-cego internacional. Para ansiedade, os trabalhos sobre o Selank também são pequenos e russos.
 
-Se o objetivo é foco, a base é outra: sono, [cafeína com L-teanina](/biblioteca/cafeina-e-l-teanina/) e [creatina para o cérebro](/biblioteca/creatina-no-cerebro/) têm mais estudo. Já o [piracetam](/biblioteca/piracetam/), este sim registrado no Brasil, mostra como um nootrópico antigo também decepciona nas revisões.
+Se o objetivo é foco, a base é outra: sono, [cafeína com L-teanina](/biblioteca/cafeina-e-l-teanina/) e [creatina para o cérebro](/biblioteca/creatina-no-cerebro/) têm mais estudo. Já o [piracetam](/biblioteca/piracetam/), este sim registrado no Brasil, mostra como um nootrópico antigo também decepciona nas revisões. Os dois peptídeos também aparecem, em versões modificadas, em misturas como o [IllumiNeuro](/biblioteca/illumineuro/), para a qual não encontrei ensaio clínico.
 
 ## Riscos e efeitos colaterais
 

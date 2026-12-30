@@ -25,7 +25,7 @@ source: ICTQ. Peptídeos ganham espaço na estética, apesar do uso injetável n
 
 **GHK-Cu** é um [peptídeo](/glossario/#peptideo) de cobre muito citado em cosméticos e em conversas sobre pele, cicatrização e até flacidez depois de emagrecer. A resposta curta: há mecanismo plausível em laboratório e um sinal pequeno em rugas do rosto, mas nada que prove efeito em flacidez do corpo, e a versão injetável não é permitida no Brasil.
 
-Este verbete conversa com o de [retatrutida](/biblioteca/retatrutida/), porque o público costuma ligar os dois, e com o [GLP-1 explicado](/biblioteca/glp-1-explicado/).
+Este verbete conversa com o de [retatrutida](/biblioteca/retatrutida/), porque o público costuma ligar os dois, e com o [GLP-1 explicado](/biblioteca/glp-1-explicado/). Outro peptídeo de três aminoácidos é o [KPV](/biblioteca/kpv/), estudado contra inflamação em células e camundongos. Para a visão geral, veja [o que são peptídeos](/biblioteca/peptideos-guia/).
 
 ## O que é o GHK-Cu
 

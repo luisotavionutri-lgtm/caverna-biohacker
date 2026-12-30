@@ -63,4 +63,4 @@ Sauna não é produto sob registro da Anvisa. A segurança depende do local: ven
 
 Sauna é um bom complemento, não um substituto. O benefício mais bem sustentado é a sensação de relaxamento e, junto com exercício, uma queda modesta da pressão. A ideia de que ela prolonga a vida ainda vem de observação.
 
-Se a meta é longevidade, o que tem mais peso é [VO2máx](/biblioteca/vo2max/), [sono profundo](/biblioteca/sono-profundo/) e controle de [ApoB](/biblioteca/apob/). Sauna entra depois deles. Se você tem doença cardíaca ou toma remédio para pressão, converse com seu médico antes de usar.
+Se a meta é longevidade, o que tem mais peso é [VO2máx](/biblioteca/vo2max/), [sono profundo](/biblioteca/sono-profundo/) e controle de [ApoB](/biblioteca/apob/). Sauna entra depois deles. Para o extremo oposto, veja o que se sabe sobre a [exposição ao frio](/biblioteca/exposicao-ao-frio/). Se você tem doença cardíaca ou toma remédio para pressão, converse com seu médico antes de usar.

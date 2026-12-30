@@ -28,7 +28,7 @@ source: Edinger JD et al. Behavioral and psychological treatments for chronic in
 
 **Epitalon** é um [peptídeo](/glossario/#peptideo) sintético muito citado em conversas sobre longevidade, sono e telômeros. A resposta curta: há sinais interessantes em células e em animais, quase nada em pessoas, e nenhum ensaio mostra que ele trate insônia, aumente o sono profundo ou prolongue a vida humana.
 
-Este verbete conversa com os de [melatonina](/biblioteca/melatonina/), [sono profundo](/biblioteca/sono-profundo/) e [semax e selank](/biblioteca/semax-e-selank/), outro grupo de peptídeos de origem russa.
+Este verbete conversa com os de [melatonina](/biblioteca/melatonina/), [sono profundo](/biblioteca/sono-profundo/) e [semax e selank](/biblioteca/semax-e-selank/), outro grupo de peptídeos de origem russa. Para uma mistura que leva Pinealon, Semax e Selank, veja o [IllumiNeuro](/biblioteca/illumineuro/). Se o assunto é novo para você, comece pelo [guia sobre o que são peptídeos](/biblioteca/peptideos-guia/).
 
 ## O que é o epitalon
 

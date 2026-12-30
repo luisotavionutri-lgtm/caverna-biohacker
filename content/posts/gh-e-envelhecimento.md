@@ -31,7 +31,7 @@ O nível de GH e de [IGF-1](/glossario/#igf-1) cai com a idade, fenômeno às ve
 
 ## Como o GH funciona
 
-O GH age em boa parte pelo fígado, que responde a ele produzindo IGF-1. Juntos, estimulam o crescimento dos tecidos, aumentam a quebra de gordura e reduzem a sensibilidade à insulina.
+O GH age em boa parte pelo fígado, que responde a ele produzindo IGF-1. Juntos, estimulam o crescimento dos tecidos, aumentam a quebra de gordura e reduzem a sensibilidade à insulina. O que o exame diz, e por que valor alto não é sinônimo de bom, está no verbete de [IGF-1](/biblioteca/igf-1/).
 
 Esse último efeito explica parte dos riscos: a bula da somatropina diz que ela reduz a sensibilidade à insulina e, raramente, pode causar diabetes tipo 2. Para entender o que a [resistência à insulina](/glossario/#resistencia-a-insulina) faz no corpo, veja o glossário.
 

@@ -72,7 +72,7 @@ Os efeitos relatados são os esperados em remédios que agem no GLP-1: náusea, 
 O que não se sabe pesa mais que o que se sabe:
 
 - **Segurança de longo prazo:** 13 semanas não mostram risco raro, nem efeito sobre coração, pâncreas ou glicemia ao longo de anos.
-- **Eixo IGF-1:** se o composto de fato aumentar a sinalização de IGF-1, um sinal "anabólico" não é necessariamente benéfico. Efeitos prolongados desse eixo precisam de estudo específico.
+- **Eixo IGF-1:** se o composto de fato aumentar a sinalização de IGF-1, um sinal "anabólico" não é necessariamente benéfico. Efeitos prolongados desse eixo precisam de estudo específico. O que se sabe sobre níveis altos e baixos está em [IGF-1](/biblioteca/igf-1/).
 - **Combinações:** o ensaio com tirzepatida é de pesquisa. Misturar o NA-931 com GH, IGF-1, secretagogos ou outros peptídeos, como o [AOD-9604 e HGH Frag](/biblioteca/aod-9604-hgh-frag/), não tem estudo nenhum. Ausência de evento relatado não é ausência de risco.
 - **Produtos vendidos online:** sem registro, não há garantia de que o frasco contenha o que o rótulo diz.
 

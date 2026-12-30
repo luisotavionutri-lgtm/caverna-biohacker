@@ -24,7 +24,7 @@ source: Bula do Somazina (citicolina) comprimidos revestidos: indicações, cont
 
 **Citicolina** (também chamada CDP-colina) é um dos [nootrópicos](/glossario/#nootrópico) mais antigos usados em neurologia. Na prática, é um medicamento de receita estudado em AVC, trauma de crânio e perda de memória em idosos. Em pessoas saudáveis, a evidência é pequena e vem principalmente de estudos ligados ao fabricante.
 
-Este verbete mostra o que a citicolina é, o que os ensaios maiores encontraram e quais são os limites. Ele complementa o [guia de nootrópicos](/guia/nootropicos/) e os verbetes de [piracetam](/biblioteca/piracetam/), [creatina no cérebro](/biblioteca/creatina-no-cerebro/) e [cafeína com L-teanina](/biblioteca/cafeina-e-l-teanina/).
+Este verbete mostra o que a citicolina é, o que os ensaios maiores encontraram e quais são os limites. Ele complementa o [guia de nootrópicos](/guia/nootropicos/) e os verbetes de [piracetam](/biblioteca/piracetam/), [creatina no cérebro](/biblioteca/creatina-no-cerebro/) e [cafeína com L-teanina](/biblioteca/cafeina-e-l-teanina/). Para o cogumelo que virou moda na mesma prateleira, veja [Lion's Mane](/biblioteca/lions-mane/).
 
 ## O que é a citicolina
 

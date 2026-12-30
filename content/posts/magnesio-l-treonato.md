@@ -23,7 +23,7 @@ source: Prefeitura de São Paulo, Vigilância Sanitária. Recolhimento do Magné
 
 **Magnésio L-treonato** é um sal de magnésio desenvolvido para elevar o magnésio no cérebro. Virou nootrópico popular por prometer memória e sono melhores. A resposta curta: os primeiros estudos em humanos são positivos, porém pequenos, curtos e com produto de marca, e no Brasil ele não é permitido como suplemento.
 
-Ele entra no [guia de nootrópicos](/guia/nootropicos/) ao lado da [citicolina](/biblioteca/citicolina/), do [alfa-GPC](/biblioteca/alfa-gpc/) e do [ômega-3 DHA](/biblioteca/omega-3-dha/).
+Ele entra no [guia de nootrópicos](/guia/nootropicos/) ao lado da [citicolina](/biblioteca/citicolina/), do [alfa-GPC](/biblioteca/alfa-gpc/) e do [ômega-3 DHA](/biblioteca/omega-3-dha/). Outro muito procurado para memória é o [Lion's Mane](/biblioteca/lions-mane/).
 
 ## O que é o magnésio L-treonato
 

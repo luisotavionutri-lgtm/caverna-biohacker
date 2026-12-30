@@ -45,7 +45,7 @@ Tamanho pequeno não quer dizer efeito fraco nem uso seguro. Uma troca de um ún
 | Lipidado ou peguilado | Modificado para ficar mais tempo na circulação |
 | Peptidomimético | Imita um peptídeo, mas pode não ser um peptídeo de verdade |
 
-Pela origem, há os endógenos (o corpo produz), os análogos sintéticos, os fragmentos de proteínas maiores, os recombinantes e os experimentais, sem uso clínico consolidado. Um exemplo de fragmento é o [AOD-9604 e o HGH Frag](/biblioteca/aod-9604-hgh-frag/). Um tripeptídeo é o [GHK-Cu](/biblioteca/ghk-cu/).
+Pela origem, há os endógenos (o corpo produz), os análogos sintéticos, os fragmentos de proteínas maiores, os recombinantes e os experimentais, sem uso clínico consolidado. Um exemplo de fragmento é o [AOD-9604 e o HGH Frag](/biblioteca/aod-9604-hgh-frag/). Um tripeptídeo é o [GHK-Cu](/biblioteca/ghk-cu/). Outro é o [KPV](/biblioteca/kpv/), para o qual não encontrei ensaio em pessoas.
 
 Também há confusão de nome: catálogos misturam aminoácidos, coenzimas e pequenas moléculas sob o rótulo "peptídeo". Cada classe tem regras próprias de evidência, qualidade e risco.
 
